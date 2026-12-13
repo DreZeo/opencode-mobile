@@ -124,8 +124,9 @@ internal fun SubagentToolView(call: OpenCodeToolCall, subagents: Map<String, Tra
     val child = childID?.let { subagents[it] }
     val isKnown = child?.isKnown == true
     val name = AgentDisplayName.of(child?.agent ?: call.input.obj?.get("agent")?.string) ?: TranscriptNoticeKind.Source.Subagent.title
-    val running = call.isRunningOrStreaming() || child?.isRunning == true
-    val failed = call.status == OpenCodeToolCall.Status.Error
+    val interrupted = call.errorType == "aborted"
+    val running = !interrupted && (call.isRunningOrStreaming() || child?.isRunning == true)
+    val failed = !interrupted && call.status == OpenCodeToolCall.Status.Error
     val phase = when {
         failed -> AgentGlyphState.Phase.Failed
         running -> if (call.status == OpenCodeToolCall.Status.Streaming || childID == null) AgentGlyphState.Phase.Spawning else AgentGlyphState.Phase.Running
@@ -135,6 +136,7 @@ internal fun SubagentToolView(call: OpenCodeToolCall, subagents: Map<String, Tra
     val failedLabel = stringResource(R.string.transcript_tool_failed)
     val runningLabel = stringResource(R.string.transcript_tool_running)
     val completedLabel = stringResource(R.string.transcript_tool_completed)
+    val interruptedLabel = stringResource(ai.opencode.server.R.string.server_run_error_aborted)
     Row(
         modifier
             .fillMaxWidth()
@@ -145,7 +147,7 @@ internal fun SubagentToolView(call: OpenCodeToolCall, subagents: Map<String, Tra
                 if (childID != null) context.send(TranscriptAction.SubagentTapped(childID))
             }
             .semantics(mergeDescendants = true) {
-                stateDescription = if (failed) failedLabel else if (running) runningLabel else completedLabel
+                stateDescription = if (interrupted) interruptedLabel else if (failed) failedLabel else if (running) runningLabel else completedLabel
             }
             .padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -159,7 +161,9 @@ internal fun SubagentToolView(call: OpenCodeToolCall, subagents: Map<String, Tra
             (child?.title ?: call.input.obj?.get("description")?.string)?.let {
                 Text(it, style = OpenCodeTextStyles.subheadline, color = colors.secondaryText)
             }
-            if (failed) {
+            if (interrupted) {
+                Text(interruptedLabel, style = OpenCodeTextStyles.caption1, color = colors.secondaryText)
+            } else if (failed) {
                 Text(failedLabel, style = OpenCodeTextStyles.caption1.copy(fontWeight = FontWeight.Medium), color = colors.danger)
             }
         }
@@ -314,12 +318,39 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
 private fun InlineToolRowView(entry: TranscriptEntry, row: InlineToolRow, subagents: Map<String, TranscriptSubagent>, isAlone: Boolean) {
     when (val kind = row.kind) {
         // The subagent card stays a card, in the band.
-        is InlineToolRow.Kind.Tool if kind.call.isSubagent() ->
+        is InlineToolRow.Kind.Tool if kind.call.isSubagent() -> {
             SubagentToolView(kind.call, subagents, Modifier.padding(vertical = InlineRowMetrics.rowPadding))
+            ScriptLinks(entry, row)
+        }
         is InlineToolRow.Kind.Notice -> InlineRowLabel(row, Modifier.semantics(mergeDescendants = true) {})
         is InlineToolRow.Kind.Tool -> InlineRowDisclosure(entry, row, listOf(row.id to kind.call))
         is InlineToolRow.Kind.Reads -> InlineRowDisclosure(entry, row, row.memberIDs.zip(kind.calls))
         is InlineToolRow.Kind.Thought -> InlineRowDisclosure(entry, row, emptyList(), thought = kind, isAlone = isAlone)
+    }
+}
+
+@Composable
+private fun ScriptLinks(entry: TranscriptEntry, row: InlineToolRow) {
+    val disclosure = LocalTranscriptRowContext.current.disclosure
+    // The output belongs to the script, not the last tool it called.
+    val items = (entry as? TranscriptEntry.ToolGroup)?.tools.orEmpty()
+    for (source in items) {
+        if (source !is OpenCodeTranscriptItem.Tool || source.call.name != "execute") continue
+        if (row.memberIDs.none { it.startsWith(source.id + ":") }) continue
+        val script = source.call
+        val key = "${row.id}:script:${source.id}"
+        val open = disclosure.isOpen(Kind, key)
+        val state = stringResource(if (open) R.string.transcript_expanded else R.string.transcript_collapsed)
+        Text(
+            script.displayName,
+            Modifier
+                .heightIn(min = TranscriptMetrics.minimumHitSide)
+                .rowHitTarget(target = Modifier.rowClickable(role = Role.Button) { disclosure.toggle(Kind, key, entry.id) })
+                .semantics { stateDescription = state },
+            style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
+            color = OpenCodeTheme.colors.secondaryText,
+        )
+        if (open) ToolBody(entry, key, script.copy(metadata = emptyMap()))
     }
 }
 
@@ -395,27 +426,8 @@ private fun InlineRowDisclosure(
             } else {
                 Column(Modifier.padding(top = TranscriptMetrics.compact), verticalArrangement = Arrangement.spacedBy(TranscriptMetrics.clustered)) {
                     val headerDetail = if (bodies.size == 1 && detailFits) row.detail else null
-                    // The output belongs to the script, not the last tool it called.
-                    val items = (entry as? TranscriptEntry.ToolGroup)?.tools.orEmpty()
                     for ((id, call) in bodies) ToolBody(entry, id, call, headerDetail)
-                    for (source in items) {
-                        if (source !is OpenCodeTranscriptItem.Tool || source.call.name != "execute") continue
-                        if (bodies.none { it.first.startsWith(source.id + ":") }) continue
-                        val script = source.call
-                        val key = "${row.id}:script:${source.id}"
-                        val open = disclosure.isOpen(Kind, key)
-                        val state = if (open) expandedLabel else collapsedLabel
-                        Text(
-                            script.displayName,
-                            Modifier
-                                .heightIn(min = TranscriptMetrics.minimumHitSide)
-                                .rowHitTarget(target = Modifier.rowClickable(role = Role.Button) { disclosure.toggle(Kind, key, entry.id) })
-                                .semantics { stateDescription = state },
-                            style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
-                            color = OpenCodeTheme.colors.secondaryText,
-                        )
-                        if (open) ToolBody(entry, key, script.copy(metadata = emptyMap()))
-                    }
+                    ScriptLinks(entry, row)
                 }
             }
         }

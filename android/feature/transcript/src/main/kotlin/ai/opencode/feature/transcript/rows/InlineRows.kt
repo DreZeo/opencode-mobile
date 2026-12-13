@@ -277,7 +277,7 @@ data class InlineToolRow(
             return when (call.name) {
                 "execute" -> {
                     val calls = (call.metadata["toolCalls"] as? OpenCodeJSONValue.Array)?.values
-                    if (calls != null) {
+                    if (!calls.isNullOrEmpty()) {
                         val counts = calls.mapNotNull { value ->
                             val row = value.obj ?: return@mapNotNull null
                             val tool = row["tool"]?.string?.nonEmpty ?: return@mapNotNull null

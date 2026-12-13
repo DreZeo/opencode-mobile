@@ -130,6 +130,13 @@ class InlineRowsTests {
         fun calls(vararg values: OpenCodeJSONValue) = "toolCalls" to OpenCodeJSONValue.Array(values.toList())
         fun shown(item: OpenCodeTranscriptItem) = InlineToolRow.flattened(listOf(item)).map { (it as OpenCodeTranscriptItem.Tool).call }
 
+        val syntax = call("execute", mapOf("code" to str("await tools.read({")), OpenCodeToolCall.Status.Error)
+        assertEquals("read", InlineToolRow.detail(syntax.copy(metadata = mapOf(calls()))))
+        val interrupted = script(OpenCodeToolCall.Status.Running, calls(inner("agent", "interrupted")))
+        val agentRow = InlineToolRow.rows(InlineToolRow.flattened(listOf(interrupted))).single()
+        assertFalse(agentRow.isFailed)
+        assertEquals("Interrupted", shown(interrupted).single().error)
+
         val poll = inner("shell", "completed", "command" to str("gh pr checks"))
         val done = script(
             OpenCodeToolCall.Status.Completed,
