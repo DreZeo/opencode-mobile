@@ -16,6 +16,7 @@ import ai.opencode.feature.drawer.InboxSidebarRow
 import ai.opencode.feature.drawer.R
 import ai.opencode.feature.drawer.catchUpSessions
 import ai.opencode.feature.drawer.inboxSidebarRows
+import ai.opencode.feature.drawer.motion.DrawerSearchState
 import ai.opencode.feature.drawer.style.DrawerHeaderScrollState
 import ai.opencode.feature.drawer.style.DrawerTunables
 import androidx.compose.foundation.background
@@ -92,12 +93,18 @@ internal fun InboxSidebarList(
     held: (String) -> Unit,
     openCatchUp: () -> Unit,
     openArchived: () -> Unit,
+    searchState: DrawerSearchState,
+    newSessionEnabled: Boolean,
+    newSession: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val rows by store.observe { it.inboxSidebarRows() }
     val archivedCount by store.observe { it.inboxSidebarStatus.archived.size }
     val catchUpCount by store.observe { it.catchUpSessions.size }
+    val search by store.observe { it.search }
     val snapshotLoaded by store.observe { it.snapshotLoaded }
+    val searchActive = searchState.isSearching || searchState.isFocused
+    val showsNewSession = search.isEmpty() && !searchActive
     val catchUpSessionCount = pluralStringResource(R.plurals.drawer_catch_up_session_count, catchUpCount, catchUpCount)
     // Ages tick over on the minute.
     var now by remember { mutableStateOf(Instant.now()) }
@@ -118,6 +125,8 @@ internal fun InboxSidebarList(
     }
     val firstKey = when {
         catchUpCount > 0 -> "inbox-catch-up"
+        archivedCount > 0 -> "inbox-archived"
+        showsNewSession -> "inbox-new-session"
         else -> rows.firstOrNull()?.id
     }
     val shownFirstKey = remember { arrayOfNulls<String>(1) }
@@ -160,6 +169,11 @@ internal fun InboxSidebarList(
             if (archivedCount > 0) {
                 item(key = "inbox-archived") {
                     ArchivedEntryRow(archivedCount, regularList = false, onClick = openArchived)
+                }
+            }
+            if (showsNewSession) {
+                item(key = "inbox-new-session") {
+                    NewSessionEntryRow(enabled = newSessionEnabled, onClick = newSession)
                 }
             }
             items(rows, key = { it.id }) { row ->

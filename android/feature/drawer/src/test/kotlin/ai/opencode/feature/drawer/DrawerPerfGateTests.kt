@@ -13,6 +13,7 @@ import ai.opencode.feature.drawer.list.DrawerListModelHolder
 import ai.opencode.feature.drawer.list.DrawerListSection
 import ai.opencode.feature.drawer.list.DrawerOtherServer
 import ai.opencode.feature.drawer.list.DrawerSessionListOptions
+import ai.opencode.feature.drawer.motion.DrawerSearchState
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeProject
@@ -47,14 +48,46 @@ class DrawerPerfGateTests {
         state: HomeFeature.State,
         sessionList: DrawerSessionListOptions? = null,
         now: Instant = Instant.ofEpochSecond(100),
+        searchState: DrawerSearchState? = null,
+        newSessionEnabled: Boolean = true,
     ) = DrawerListModel.build(
         state = state,
-        inputs = DrawerListInputs(selectedSessionID = null, reducedMotion = false, increasedContrast = false, sessionList = sessionList),
+        inputs = DrawerListInputs(
+            selectedSessionID = null,
+            reducedMotion = false,
+            increasedContrast = false,
+            sessionList = sessionList,
+            searchState = searchState,
+            newSessionEnabled = newSessionEnabled,
+        ),
         liftedID = null,
         now = now,
         timestamp = { _, _ -> "" },
         project = { session, listed -> if (sessionList == null) null else OpenCodeProject.resolved(session, listed) },
     )
+
+    @Test fun newSessionQuickActionFollowsArchivedAndHidesDuringSearch() {
+        val archived = session("archived", updated = 2)
+        val state = home(listOf(session("s", updated = 3), archived)).let {
+            it.copy(inboxSidebarStatus = it.inboxSidebarStatus.copy(archived = listOf(archived)))
+        }
+        val withArchived = build(state).sections[DrawerListSection.top].orEmpty()
+        assertEquals(
+            "New Session sits directly below Archived",
+            withArchived.indexOf(DrawerListItem.NewSession),
+            withArchived.indexOf(DrawerListItem.Archived) + 1,
+        )
+
+        val withoutArchived = build(state.copy(inboxSidebarStatus = state.inboxSidebarStatus.copy(archived = emptyList())))
+            .sections[DrawerListSection.top].orEmpty()
+        assertFalse(withoutArchived.contains(DrawerListItem.Archived))
+        assertEquals(DrawerListItem.NewSession, withoutArchived.last())
+
+        val search = DrawerSearchState().apply { isFocused = true }
+        assertFalse(build(state, searchState = search).sections[DrawerListSection.top].orEmpty().contains(DrawerListItem.NewSession))
+        assertFalse(build(state.copy(search = "s")).sections[DrawerListSection.top].orEmpty().contains(DrawerListItem.NewSession))
+        assertFalse(build(state, newSessionEnabled = false).newSessionEnabled)
+    }
 
     // Drawer list
 

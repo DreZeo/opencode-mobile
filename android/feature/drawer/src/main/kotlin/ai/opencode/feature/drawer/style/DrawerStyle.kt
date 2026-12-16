@@ -6,10 +6,13 @@ import ai.opencode.core.ui.AppTheme
 import ai.opencode.core.ui.OpenCodeColors
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconSize
+import ai.opencode.core.ui.OpenCodeShape
+import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.drawer.R
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -44,6 +47,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
@@ -580,6 +584,19 @@ private fun EmptyPinHeader(progress: Float, headerHeight: Dp) {
     } else {
         Spacer(Modifier.height(headerHeight))
     }
+}
+
+/** The drawer's flat controls: neutral fill, hairline border, small radius and no elevation. */
+object DrawerControlStyle {
+    val shape: Shape = OpenCodeShape.control
+
+    val color: Color
+        @Composable @ReadOnlyComposable get() = OpenCodeSurfaces.neutralFill
+
+    val border: BorderStroke
+        @Composable @ReadOnlyComposable get() = OpenCodeSurfaces.border
+
+    val elevation: Dp = 0.dp
 }
 
 /** Where shortcut symbols stop growing. */

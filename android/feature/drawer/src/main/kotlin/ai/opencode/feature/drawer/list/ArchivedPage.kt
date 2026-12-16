@@ -3,6 +3,7 @@ package ai.opencode.feature.drawer.list
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.motion.MotionRole
+import ai.opencode.core.motion.motionPress
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.OpenCodeIcon
@@ -12,20 +13,20 @@ import ai.opencode.core.ui.OpenCodeTextField
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.InboxSidebarFeature
 import ai.opencode.feature.drawer.R
 import ai.opencode.feature.drawer.inboxSidebarArchivedRows
+import ai.opencode.feature.drawer.style.DrawerControlStyle
 import ai.opencode.feature.drawer.style.DrawerMetrics
 import ai.opencode.feature.drawer.style.DrawerTunables
 import ai.opencode.feature.drawer.style.drawerCanvas
 import androidx.compose.animation.core.Animatable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,14 +40,25 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import java.time.Instant
@@ -77,6 +89,68 @@ internal fun ArchivedEntryRow(count: Int, regularList: Boolean, onClick: () -> U
         }
         Text(stringResource(R.string.drawer_archived), style = font, color = colors.text, modifier = Modifier.weight(1f))
         Text("$count", style = font.copy(fontFeatureSettings = "tnum"), color = colors.secondaryText)
+    }
+}
+
+/**
+ * New Session as the drawer's primary quick action: a flat neutral card with an accent symbol and
+ * semi-bold label, directly under Archived. Disconnected it dims its ink and takes no taps.
+ */
+@Composable
+internal fun NewSessionEntryRow(enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = OpenCodeTheme.colors
+    val newSession = stringResource(R.string.drawer_new_session)
+    val interactions = remember { MutableInteractionSource() }
+    val tint = if (enabled) colors.text else colors.tertiaryText
+    val iconTint = if (enabled) colors.secondaryText else colors.tertiaryText
+    Box(modifier.fillMaxWidth().padding(horizontal = DrawerMetrics.rowEdge)) {
+        Surface(
+            shape = DrawerControlStyle.shape,
+            color = DrawerControlStyle.color,
+            border = DrawerControlStyle.border,
+            shadowElevation = DrawerControlStyle.elevation,
+            contentColor = tint,
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(
+                    interactionSource = interactions,
+                    indication = LocalIndication.current,
+                    enabled = enabled,
+                    role = Role.Button,
+                    onClick = onClick,
+                )
+                .motionPress(interactions)
+                .openCodeTapTarget()
+                .testTag("drawer-new-session")
+                .clearAndSetSemantics {
+                    contentDescription = newSession
+                    role = Role.Button
+                    if (!enabled) disabled()
+                    if (enabled) onClick { onClick(); true }
+                },
+        ) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = DrawerMetrics.rowHeight)
+                    .padding(start = DrawerMetrics.textInset, end = DrawerMetrics.trailingInset),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                OpenCodeIcon(
+                    SFSymbol.SquareAndPencil,
+                    contentDescription = null,
+                    size = 20.dp,
+                    tint = iconTint,
+                )
+                Text(
+                    newSession,
+                    style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold),
+                    color = tint,
+                    maxLines = 1,
+                )
+            }
+        }
     }
 }
 

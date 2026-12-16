@@ -6,8 +6,8 @@ import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
-import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeRadius
+import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.feature.drawer.list.DrawerOtherServer
 import ai.opencode.feature.drawer.list.DrawerSessionListOptions
 import ai.opencode.server.ServerSharedKeys
@@ -27,10 +27,8 @@ import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodeNotice
 import ai.opencode.core.ui.OpenCodeNoticePresence
-import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
-import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.core.ui.rememberHighContrast
 import ai.opencode.feature.drawer.list.DrawerListActions
 import ai.opencode.feature.drawer.list.DrawerListInputs
@@ -291,8 +289,10 @@ fun HomeDrawer(
         alwaysShowsHeaders = DrawerTunables.sectionBreak == DrawerSectionBreak.Header,
         serverSwap = serverSwapTarget,
         checkedIDs = selection.ids,
+        searchState = viewState.search,
+        newSessionEnabled = !disconnected,
     )
-    val actions = remember(store, viewState) {
+    val actions = remember(store, viewState, disconnected) {
         DrawerListActions(
             select = select,
             held = selection::toggle,
@@ -300,6 +300,7 @@ fun HomeDrawer(
             openWhatsNew = viewState::openWhatsNew,
             hideWhatsNew = { store.send(HomeFeature.Action.WhatsNew(WhatsNewFeature.Action.HideTapped)) },
             openArchived = openArchived,
+            newSession = viewState::startNewSessionFromDrawer,
             newSessionInProject = viewState::startNewSessionInProject,
             selectOnServer = viewState::selectSessionOnServer,
         )
@@ -332,6 +333,9 @@ fun HomeDrawer(
             held = selection::toggle,
             openCatchUp = viewState::openCatchUp,
             openArchived = openArchived,
+            searchState = viewState.search,
+            newSessionEnabled = !disconnected,
+            newSession = viewState::startNewSessionFromDrawer,
             modifier = Modifier.fillMaxSize().then(beneathArchived),
         ) else DrawerListView(
             store = store,
@@ -438,7 +442,8 @@ fun HomeDrawer(
             OpenCodeNotice(it.title, detail = it.detail, modifier = Modifier.testTag("drawer-failure-notice"))
         }
 
-        // New Session and Settings, pinned to the drawer's bottom; they never move with the keyboard.
+        // Settings (and the optional call button to its right), pinned to the bottom-left; they
+        // never move with the keyboard.
         Box(
             Modifier
                 .align(Alignment.BottomCenter)
@@ -449,7 +454,7 @@ fun HomeDrawer(
                     traversalIndex = 1f
                 },
         ) {
-            // From the buttons' top edge to the screen's bottom: rows run on behind their upper
+            // From the controls' top edge to the screen's bottom: rows run on behind their upper
             // part (`controlsReach`), then fade into the drawer's colour.
             DrawerFooterBackdrop(
                 opaque = hardBottomEdge,
@@ -462,20 +467,17 @@ fun HomeDrawer(
                     .fillMaxWidth()
                     .padding(horizontal = DrawerMetrics.rowEdge)
                     .padding(bottom = insetBottom + footerBottom)
-                    // Their band takes its own touches, the disabled pill's included.
+                    // Their band takes its own touches, including the blank space beside Settings.
                     .swallowingTouches(),
             ) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .onSizeChanged { controlsHeight = it.height / density.density },
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                DrawerNewSessionButton(enabled = !disconnected, onClick = viewState::startNewSessionFromDrawer)
-                Spacer(Modifier.weight(1f))
-                DrawerFooterTrailing(store, disconnected, reducedMotion, onOpenSettings = viewState::openSettings)
-            }
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .onSizeChanged { controlsHeight = it.height / density.density },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    DrawerFooterTrailing(store, disconnected, reducedMotion, onOpenSettings = viewState::openSettings)
+                }
             }
         }
     }
@@ -522,65 +524,6 @@ fun HomeDeleteConfirmation(store: StoreOf<HomeFeature.State, HomeFeature.Action>
     )
 }
 
-/**
- * New Session's pill. The symbol's ink sits as far from the pill's leading end as from its top at
- * every text size, so its leading padding shrinks as the symbol grows; the trailing stays
- * `footerPadding`. Disconnected, the label dims (not the capsule) and it takes no taps.
- */
-@Composable
-private fun DrawerNewSessionButton(enabled: Boolean, onClick: () -> Unit) {
-    val colors = OpenCodeTheme.colors
-    // The label caps at accessibility1 (28 sp over 17 sp body).
-    val fontScale = min(LocalDensity.current.fontScale, 28f / 17f)
-    val glyph = 17f * fontScale
-    val height = DrawerTunables.footerHeight.value
-    val bearing = DrawerTunables.footerGlyphBearing.value * glyph / 17f
-    val rise = DrawerTunables.footerGlyphRise.value * glyph / 17f
-    val tint = if (enabled) colors.text else colors.tertiaryText
-    val newSession = stringResource(R.string.drawer_new_session)
-    Surface(
-        // The desktop's floating control: the popover fill, hairline ring and a soft shadow, at the
-        // floating panels' radius so the tall footer buttons don't read as keys.
-        shape = RoundedCornerShape(OpenCodeRadius.panel),
-        color = OpenCodeSurfaces.color,
-        border = OpenCodeSurfaces.border,
-        shadowElevation = OpenCodeSurfaces.raisedShadow,
-        contentColor = tint,
-        modifier = Modifier
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .openCodeTapTarget()
-            .testTag("drawer-new-session")
-            .clearAndSetSemantics {
-                contentDescription = newSession
-                role = Role.Button
-                if (!enabled) disabled()
-                onClick { onClick(); true }
-            },
-    ) {
-        Row(
-            Modifier
-                .heightIn(min = DrawerTunables.footerHeight)
-                .padding(start = max(4f, (height - glyph) / 2 - bearing).dp, end = DrawerTunables.footerPadding),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            OpenCodeIcon(
-                SFSymbol.SquareAndPencil,
-                contentDescription = null,
-                size = glyph.dp,
-                tint = tint,
-                modifier = Modifier.offset(y = -rise.dp),
-            )
-            Text(
-                newSession,
-                style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium),
-                color = tint,
-                maxLines = 1,
-            )
-        }
-    }
-}
-
 /** Takes the touches that land on this band, so nothing beneath it reacts. */
 private fun Modifier.swallowingTouches(): Modifier = pointerInput(Unit) {
     awaitPointerEventScope {
@@ -589,10 +532,8 @@ private fun Modifier.swallowingTouches(): Modifier = pointerInput(Unit) {
 }
 
 /**
- * The footer's trailing controls: the call button and Settings in one tonal capsule, the New
- * Session pill's colour and height, each a `footerHeight` square. Without the call button (during a
- * call, or Voice not set up) the capsule is Settings' circle alone: Settings keeps its place, and
- * the call's half folds into it.
+ * The footer's controls: Settings keeps its original icon-only square at the drawer's bottom-left,
+ * while the optional voice-call button stays where it was on the trailing (right) side.
  */
 @Composable
 private fun DrawerFooterTrailing(
@@ -612,66 +553,97 @@ private fun DrawerFooterTrailing(
             center.drawerCallButton = null
         }
     }
-    val square = DrawerTunables.footerHeight
-    Box(contentAlignment = Alignment.CenterEnd) {
+    Row(
+        Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        DrawerSettingsButton(onClick = onOpenSettings)
+        Spacer(Modifier.weight(1f))
         if (offersCall) {
-            // The call's half stands left of Settings, shown or not, so a call ending with the
-            // drawer open lands back there. The circle a floating call breaks out of and lands in,
-            // as the composer's call button's.
-            Box(
-                Modifier.align(Alignment.CenterEnd).offset(x = -square).size(square),
-                contentAlignment = Alignment.Center,
-            ) {
-                Box(Modifier.size(ComposerTunables.buttonDiameter.dp).floatingCallDrawerButton())
-            }
+            DrawerCallSlot(
+                showsCall = showsCall,
+                enabled = !disconnected,
+                reducedMotion = reducedMotion,
+                onCall = {
+                    // The orb breaks out of this button, not the composer's under the drawer.
+                    center.breakoutFrom = center.drawerCallButton
+                    store.send(HomeFeature.Action.DrawerCallTapped)
+                },
+            )
         }
-        Surface(
-            shape = RoundedCornerShape(OpenCodeRadius.panel),
-            color = OpenCodeSurfaces.color,
-            border = OpenCodeSurfaces.border,
-            shadowElevation = OpenCodeSurfaces.raisedShadow,
-            contentColor = OpenCodeTheme.colors.text,
+    }
+}
+
+@Composable
+private fun DrawerCallSlot(
+    showsCall: Boolean,
+    enabled: Boolean,
+    reducedMotion: Boolean,
+    onCall: () -> Unit,
+) {
+    val square = DrawerTunables.footerHeight
+    // The call slot stays at the trailing edge, shown or not, so a call ending with the drawer open
+    // lands back there. The circle a floating call breaks out of and lands in, as the composer's
+    // call button's.
+    Box(
+        Modifier.size(square),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(Modifier.size(ComposerTunables.buttonDiameter.dp).floatingCallDrawerButton())
+        AnimatedVisibility(
+            visible = showsCall,
+            modifier = Modifier.align(Alignment.Center),
+            // The call button comes on layout and goes on collapse.
+            enter = if (reducedMotion) {
+                fadeIn(MotionRole.Layout.animation(reduceMotion = true))
+            } else {
+                expandHorizontally(MotionRole.Layout.animation(visibilityThreshold = IntSize.VisibilityThreshold), expandFrom = Alignment.End) +
+                    fadeIn(MotionRole.Layout.animation())
+            },
+            exit = if (reducedMotion) {
+                fadeOut(MotionRole.Layout.animation(MotionPhase.Exit, reduceMotion = true))
+            } else {
+                shrinkHorizontally(MotionRole.Layout.animation(MotionPhase.Exit, visibilityThreshold = IntSize.VisibilityThreshold), shrinkTowards = Alignment.End) +
+                    fadeOut(MotionRole.Layout.animation(MotionPhase.Exit))
+            },
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                AnimatedVisibility(
-                    visible = offersCall && showsCall,
-                    // The call button comes on layout and goes on collapse.
-                    enter = if (reducedMotion) {
-                        fadeIn(MotionRole.Layout.animation(reduceMotion = true))
-                    } else {
-                        expandHorizontally(MotionRole.Layout.animation(visibilityThreshold = IntSize.VisibilityThreshold), expandFrom = Alignment.End) +
-                            fadeIn(MotionRole.Layout.animation())
-                    },
-                    exit = if (reducedMotion) {
-                        fadeOut(MotionRole.Layout.animation(MotionPhase.Exit, reduceMotion = true))
-                    } else {
-                        shrinkHorizontally(MotionRole.Layout.animation(MotionPhase.Exit, visibilityThreshold = IntSize.VisibilityThreshold), shrinkTowards = Alignment.End) +
-                            fadeOut(MotionRole.Layout.animation(MotionPhase.Exit))
-                    },
-                ) {
-                    OpenCodeIconButton(
-                        symbol = SFSymbol.PhoneFill,
-                        contentDescription = stringResource(R.string.drawer_start_voice_call_description),
-                        onClick = {
-                            // The orb breaks out of this button, not the composer's under the drawer.
-                            center.breakoutFrom = center.drawerCallButton
-                            store.send(HomeFeature.Action.DrawerCallTapped)
-                        },
-                        style = OpenCodeIconButtonStyle.Standard,
-                        size = square,
-                        enabled = !disconnected,
-                        modifier = Modifier.testTag("drawer-call"),
-                    )
-                }
+            Surface(
+                shape = RoundedCornerShape(OpenCodeRadius.panel),
+                color = OpenCodeSurfaces.color,
+                border = OpenCodeSurfaces.border,
+                shadowElevation = OpenCodeSurfaces.raisedShadow,
+                contentColor = OpenCodeTheme.colors.text,
+            ) {
                 OpenCodeIconButton(
-                    symbol = SFSymbol.GearshapeFill,
-                    contentDescription = stringResource(CoreR.string.common_settings),
-                    onClick = onOpenSettings,
+                    symbol = SFSymbol.PhoneFill,
+                    contentDescription = stringResource(R.string.drawer_start_voice_call_description),
+                    onClick = onCall,
                     style = OpenCodeIconButtonStyle.Standard,
                     size = square,
-                    modifier = Modifier.testTag("drawer-settings"),
+                    enabled = enabled,
+                    modifier = Modifier.testTag("drawer-call"),
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun DrawerSettingsButton(onClick: () -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(OpenCodeRadius.panel),
+        color = OpenCodeSurfaces.color,
+        border = OpenCodeSurfaces.border,
+        shadowElevation = OpenCodeSurfaces.raisedShadow,
+        contentColor = OpenCodeTheme.colors.text,
+    ) {
+        OpenCodeIconButton(
+            symbol = SFSymbol.GearshapeFill,
+            contentDescription = stringResource(CoreR.string.common_settings),
+            onClick = onClick,
+            style = OpenCodeIconButtonStyle.Standard,
+            size = DrawerTunables.footerHeight,
+            modifier = Modifier.testTag("drawer-settings"),
+        )
     }
 }

@@ -13,6 +13,7 @@ import ai.opencode.feature.drawer.drawerSessions
 import ai.opencode.feature.drawer.hiddenSessionIDs
 import ai.opencode.feature.drawer.placeholderSession
 import ai.opencode.feature.drawer.statusSnapshot
+import ai.opencode.feature.drawer.motion.DrawerSearchState
 import ai.opencode.feature.drawer.style.DrawerSectionHeaderKind
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.friendlyName
@@ -37,6 +38,8 @@ sealed interface DrawerListItem {
     data object WhatsNew : DrawerListItem
     /** Under Catch Up while the server has archived sessions. */
     data object Archived : DrawerListItem
+    /** The primary quick action directly below Archived (or at the end of the top shortcuts). */
+    data object NewSession : DrawerListItem
     data class Header(val kind: DrawerSectionHeaderKind) : DrawerListItem
     data class Session(val id: String) : DrawerListItem
     data object Empty : DrawerListItem
@@ -57,6 +60,7 @@ sealed interface DrawerListItem {
             CatchUp -> "catch-up"
             WhatsNew -> "whats-new"
             Archived -> "archived"
+            NewSession -> "new-session"
             is Header -> "header-${kind.name}"
             is Session -> "session-$id"
             Empty -> "empty"
@@ -151,6 +155,10 @@ data class DrawerListInputs(
     val checkedIDs: Set<String> = emptySet(),
     /** Session List Options, while the experiment is on. */
     val sessionList: DrawerSessionListOptions? = null,
+    /** The drawer's search state: New Session hides while search owns the drawer. */
+    val searchState: DrawerSearchState? = null,
+    /** New Session is disabled without a connection. */
+    val newSessionEnabled: Boolean = true,
 )
 
 data class DrawerSessionListOptions(
@@ -171,6 +179,7 @@ data class DrawerListModel(
     val headerFollows: Map<DrawerSectionHeaderKind, Boolean> = emptyMap(),
     val shortcuts: DrawerListShortcuts = DrawerListShortcuts(),
     val archivedCount: Int = 0,
+    val newSessionEnabled: Boolean = true,
     val serverNote: ServerSwitchNote? = null,
     val search: String = "",
     val footer: DrawerListFooter? = null,
@@ -236,7 +245,9 @@ data class DrawerListModel(
                 showsWhatsNew = state.showsWhatsNewButton,
             )
             val archivedCount = if (state.search.isEmpty()) state.inboxSidebarStatus.archived.size else 0
-            val showsShortcuts = state.search.isEmpty() && (shortcuts.showsCatchUp || shortcuts.showsWhatsNew) || archivedCount > 0
+            val searchActive = inputs.searchState?.let { it.isSearching || it.isFocused } ?: false
+            val showsNewSession = state.search.isEmpty() && !searchActive
+            val showsShortcuts = state.search.isEmpty() && (shortcuts.showsCatchUp || shortcuts.showsWhatsNew) || archivedCount > 0 || showsNewSession
 
             val top = buildList {
                 if (serverNote != null && state.search.isEmpty()) add(DrawerListItem.ServerNote)
@@ -245,6 +256,7 @@ data class DrawerListModel(
                     add(DrawerListItem.WhatsNew)
                 }
                 if (archivedCount > 0) add(DrawerListItem.Archived)
+                if (showsNewSession) add(DrawerListItem.NewSession)
             }
 
             // One pass for both lists.
@@ -476,6 +488,7 @@ data class DrawerListModel(
                 headerFollows = headerFollows,
                 shortcuts = shortcuts,
                 archivedCount = archivedCount,
+                newSessionEnabled = inputs.newSessionEnabled,
                 serverNote = serverNote,
                 search = state.search,
                 footer = footer,
