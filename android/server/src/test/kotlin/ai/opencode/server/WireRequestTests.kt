@@ -62,6 +62,21 @@ class WireRequestTests {
     }
 
     @Test
+    fun historyPageAsksForFortyMessagesAndFailsFast() = runTest {
+        withFixture(WireFixture { Reply.Json(200, """{"data":[]}""") }) { fixture ->
+            OpenCodeClient.liveValue.historyPage(fixture.server, "ses_root", "cursor_1")
+            val request = fixture.requests.single()
+            assertEquals("GET /api/session/ses_root/message", request.route)
+            assertEquals(listOf("limit" to "40", "cursor" to "cursor_1"), request.queryItems)
+        }
+        withFixture(WireFixture { Reply.status(503) }) { fixture ->
+            expectClientError { OpenCodeClient.liveValue.historyPage(fixture.server, "ses_root", null) }
+            assertEquals("An interactive history page fails without a hidden retry loop", 1, fixture.requests.size)
+            assertEquals(listOf("limit" to "40", "order" to "desc"), fixture.requests.single().queryItems)
+        }
+    }
+
+    @Test
     fun aSendToAFolderThatIsGoneSaysSo() = runTest {
         val body = """{"_tag":"LocationNotFoundError","location":{"directory":"/work/linked"},"message":"Location not found: /work/linked"}"""
         withFixture(WireFixture { Reply.Json(404, body) }) { fixture ->

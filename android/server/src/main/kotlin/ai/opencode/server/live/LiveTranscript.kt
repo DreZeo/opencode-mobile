@@ -83,16 +83,16 @@ internal suspend fun requestMessage(server: OpenCodeServer, sessionID: String, m
     }
 }
 
-/** Messages per older page: two of the reader's top-edge steps (`showEarlierTapped`), so every other step pages from memory. */
-internal const val HISTORY_PAGE_LIMIT = 80
+/** Messages per older page: small enough to arrive quickly while the list prefetches ahead. */
+internal const val HISTORY_PAGE_LIMIT = 40
 
 internal suspend fun requestHistoryPage(server: OpenCodeServer, sessionID: String, cursor: String?): OpenCodeTranscriptPage {
     LabMarks.mark("history_page_request", sessionID)
     val data = perform(
         "/api/session/$sessionID/message",
         query = listOf("limit" to "$HISTORY_PAGE_LIMIT", if (cursor != null) "cursor" to cursor else "order" to "desc"),
-        // 80 messages can be a few hundred KB on a slow link.
-        timeout = 20.seconds,
+        timeout = 15.seconds,
+        retry = ai.opencode.server.retry.RetryPolicy.once,
         server = server,
     )
     LabMarks.mark("history_page_response", sessionID)

@@ -11,6 +11,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -136,5 +137,23 @@ class TranscriptAssistiveScrollTests {
             sentNow = false, mark = null, now = now.plusSeconds(60), zone = ZoneOffset.UTC, locale = Locale.US,
         ).first
         assertNotEquals(entries(day1), entries(day2))
+    }
+
+    @Test fun projectionCacheReusesUnchangedEntriesAcrossAPrepend() {
+        val cache = SessionTranscriptView.ProjectionCache()
+        val items = listOf(
+            OpenCodeTranscriptItem.UserText(id = "m0", text = "Hello"),
+            OpenCodeTranscriptItem.AssistantMarkdown(id = "a0", text = "Reply"),
+        )
+        fun entries(visible: List<OpenCodeTranscriptItem>) = cache.resolveEntries(
+            visibleItems = visible, allItems = visible, showsWorking = false, failedFinale = false, models = emptyList(),
+            sentNow = false, mark = null, now = Instant.ofEpochSecond(1_700_000_000), zone = ZoneOffset.UTC, locale = Locale.US,
+        ).first
+        val first = entries(items)
+        val second = entries(listOf(OpenCodeTranscriptItem.UserText(id = "older", text = "Earlier")) + items)
+        val firstReply = first.first { it.id == "a0" }
+        val secondReply = second.first { it.id == "a0" }
+        assertSame(firstReply, secondReply)
+        assertSame(first.last(), second.last())
     }
 }

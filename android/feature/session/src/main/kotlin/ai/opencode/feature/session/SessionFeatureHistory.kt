@@ -10,6 +10,7 @@ import ai.opencode.core.tuning.AnimationTimeScale
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.CancelID
 import ai.opencode.feature.session.SessionFeature.State.EarlierHistory
+import ai.opencode.feature.transcript.TranscriptEntry
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.OpenCodeTranscriptPage
@@ -50,11 +51,21 @@ internal fun SessionFeature.reduceHistory(
 
     is Action.TranscriptBrowsingChanged ->
         if (action.isBrowsing) {
-            val s = if (state.browsingWindowStartID == null) state.copy(browsingWindowStartID = state.firstVisibleItemID) else state
+            val s = when {
+                state.browsingWindowStartID == null -> {
+                    val visible = state.visibleItems
+                    state.copy(
+                        browsingWindowStartID = visible.firstOrNull()?.id ?: state.firstVisibleItemID,
+                        browsingWindowEndID = visible.lastOrNull()?.id,
+                    )
+                }
+                state.browsingWindowEndID == null -> state.copy(browsingWindowEndID = state.visibleItems.lastOrNull()?.id)
+                else -> state
+            }
             Reduced(s, Effect.cancel(CancelID.WindowReset))
         } else {
             val previousFirstID = state.visibleItems.firstOrNull()?.id
-            val s = state.copy(browsingWindowStartID = null).retainRenderedWindowStart(previousFirstID)
+            val s = state.copy(browsingWindowStartID = null, browsingWindowEndID = null).retainRenderedWindowStart(previousFirstID)
             Reduced(s, scheduleWindowReset(s))
         }
 
@@ -63,18 +74,16 @@ internal fun SessionFeature.reduceHistory(
             Reduced(state)
         } else {
             val limit = state.settledVisibleLimit
-            Reduced(if (limit < state.visibleLimit) state.copy(visibleLimit = limit) else state)
+            val next = if (limit < state.visibleLimit) state.copy(visibleLimit = limit, browsingWindowEndID = null) else state
+            Reduced(next)
         }
     }
 
-    is Action.ShowEarlierTapped ->
-        if (state.isLoadingEarlier || !state.hasEarlierItems || state.session == null) {
-            Reduced(state)
-        } else {
-            val loaded = loadEarlierHistory(state.copy(visibleLimit = state.visibleLimit + 40).pinBrowsingWindowIfNeeded())
-            // Paging back in is browsing: the window mustn't settle under it.
-            Reduced(loaded.state, Effect.merge(Effect.cancel(CancelID.WindowReset), loaded.effect))
-        }
+    is Action.ShowEarlierTapped -> showEarlierHistory(state, manual = true)
+
+    is Action.PrefetchEarlierHistory -> prefetchEarlierHistory(state)
+
+    is Action.ShowLaterTapped -> Reduced(state.showLaterWindow(), Effect.cancel(CancelID.WindowReset))
 
     is Action.FillEarlierHistory -> loadEarlierHistory(state)
 
@@ -101,6 +110,7 @@ private fun SessionFeature.sessionMediaLoadEarlier(state: SessionFeature.State):
     val baseline = SessionMedia.count(state, filter)
     val widened = state.copy(
         visibleLimit = maxOf(state.visibleLimit, state.items.size),
+        earlierHistoryError = null,
         earlierHistoryRetriesOnReconnect = false,
         sessionMediaNothingNew = false,
     ).pinBrowsingWindowIfNeeded()
@@ -164,6 +174,8 @@ private fun SessionFeature.earlierHistoryResponse(
     val reachedLoadedItems = loading.reachedLoadedItems
     val retryPhase: EarlierHistory = if (reachedLoadedItems) EarlierHistory.Paging(cursor) else EarlierHistory.SeekingOverlap(cursor)
     var s = state.copy(earlierHistory = retryPhase)
+    val previousStartID = s.browsingWindowStartID
+    val previousEndID = s.browsingWindowEndID
     // Home caches the newest rows and the read watermark; an older page changes neither unless it
     // lands among them or moves the divider.
     val cachedTail = SessionFeature.cacheTailIDs(s)
@@ -176,9 +188,10 @@ private fun SessionFeature.earlierHistoryResponse(
     val page: OpenCodeTranscriptPage? = action.result.getOrNull()
     if (page == null) {
         val error = action.result.exceptionOrNull()?.asClientError() ?: OpenCodeClientError(localized(R.string.session_something_went_wrong))
-        // No HTTP status means the request never reached the server. The connection state already
-        // covers that; don't open a session on an error banner for a page nobody asked for yet.
-        s = if (error.statusCode == null) s.copy(earlierHistoryRetriesOnReconnect = true) else s.copy(earlierHistoryError = error.message)
+        s = s.copy(
+            earlierHistoryError = localized(R.string.session_load_earlier_failed),
+            earlierHistoryRetriesOnReconnect = error.statusCode == null,
+        )
     } else {
         if (page.next != null && page.next == cursor) {
             return Reduced(s.copy(earlierHistoryError = localized(R.string.session_load_earlier_failed)))
@@ -189,7 +202,10 @@ private fun SessionFeature.earlierHistoryResponse(
         if (merged != null) {
             if (merged != s.items) {
                 added = page.items
-                s = s.copy(items = merged).syncShellToolStatuses()
+                s = s.copy(items = merged).syncShellToolStatuses(page.items)
+                if (previousStartID != null && previousEndID != null && s.sessionMediaEarlier == null) {
+                    s = s.adjustWindowAfterPrepend(previousStartID, previousEndID)
+                }
             }
             s = s.copy(
                 earlierHistoryInsertionID = page.items.firstOrNull()?.id ?: s.earlierHistoryInsertionID,
@@ -213,24 +229,126 @@ private fun SessionFeature.earlierHistoryResponse(
             }
             s = s.copy(earlierHistory = page.next?.let { EarlierHistory.SeekingOverlap(it) } ?: EarlierHistory.Exhausted)
         }
-        s = s.copy(earlierHistoryError = null).pinBrowsingWindowIfNeeded()
+        s = s.copy(
+            earlierHistoryError = null,
+            earlierHistoryRetriesOnReconnect = false,
+        ).pinBrowsingWindowIfNeeded()
     }
-    // The first cursor page mostly overlaps the newest REST window. Keep filling the visible limit
-    // the user already requested instead of relying on another top-edge callback during the
-    // prepend transition.
+    // The first cursor page mostly overlaps the newest REST window. For legacy tail windows keep
+    // filling the visible limit; for the bounded browsing window only continue automatically when
+    // the page added no new rows, so a reader near the old edge is not flooded with pages ahead.
     PerfTimeline.olderPageApplied(sessionID, exhausted = s.earlierHistory == EarlierHistory.Exhausted, failed = page == null)
     if (page == null) return Reduced(s)
     val mark = s.newMessages
     val publishes = mark != previousMark || SessionFeature.cacheTailIDs(s) != cachedTail ||
         (markWasFirst && mark != null && mark.itemID != s.items.firstOrNull()?.id)
+    val shouldFill = s.earlierHistory != EarlierHistory.Exhausted && when {
+        s.browsingWindowEndID != null -> added.isEmpty() && s.windowStart == 0
+        else -> s.visibleLimit >= s.items.size
+    }
     return Reduced(
         s,
         Effect.merge(
             sessionLinksIn(added),
             if (publishes) Effect.send(Action.AcceptedTranscriptUpdated(sessionID = sessionID, items = s.cacheableItems)) else Effect.none(),
-            if (s.earlierHistory != EarlierHistory.Exhausted && s.visibleLimit >= s.items.size) Effect.send(Action.FillEarlierHistory) else Effect.none(),
+            if (shouldFill) Effect.send(Action.FillEarlierHistory) else Effect.none(),
         ),
     )
+}
+
+/** Reveal the next chunk of older already-loaded rows in a bounded browsing window. */
+private fun SessionFeature.State.revealWindowOlder(): SessionFeature.State {
+    val startID = browsingWindowStartID
+    val endID = browsingWindowEndID
+    if (startID == null || endID == null) {
+        return copy(visibleLimit = visibleLimit + SessionFeature.windowChunk).pinBrowsingWindowIfNeeded()
+    }
+    val start = windowStart
+    val end = browsingWindowEndIndex ?: return this
+    if (items.isEmpty() || start <= 0) return this
+    val newStart = maxOf(0, start - SessionFeature.windowChunk)
+    val newEnd = minOf(end, newStart + SessionFeature.browsingWindowCap - 1).coerceAtLeast(newStart)
+    val safeStart = TranscriptEntry.entryStart(newStart, items)
+    return copy(
+        browsingWindowStartID = items.getOrNull(safeStart)?.id ?: startID,
+        browsingWindowEndID = items.getOrNull(newEnd)?.id ?: endID,
+        visibleLimit = minOf(SessionFeature.browsingWindowCap, maxOf(visibleLimit, newEnd - safeStart + 1)),
+    )
+}
+
+/** Shift a bounded browsing window toward newer rows when the reader scrolls back down. */
+private fun SessionFeature.State.showLaterWindow(): SessionFeature.State {
+    val startID = browsingWindowStartID ?: return this
+    val endID = browsingWindowEndID ?: return this
+    if (!hasLaterItems) return this
+    val start = windowStart
+    val end = browsingWindowEndIndex ?: return this
+    val size = end - start + 1
+    val shift = minOf(SessionFeature.windowChunk, maxOf(1, size / 2))
+    val newStart = (start + shift).coerceAtMost(items.lastIndex)
+    val newEnd = minOf(items.lastIndex, end + shift).coerceAtLeast(newStart)
+    return copy(
+        browsingWindowStartID = items.getOrNull(newStart)?.id ?: startID,
+        browsingWindowEndID = items.getOrNull(newEnd)?.id ?: endID,
+        visibleLimit = minOf(SessionFeature.browsingWindowCap, maxOf(visibleLimit, newEnd - newStart + 1)),
+    )
+}
+
+/** Keep the reader's old viewport rows in view after an older page is prepended into a bounded window. */
+private fun SessionFeature.State.adjustWindowAfterPrepend(previousStartID: String, previousEndID: String): SessionFeature.State {
+    if (items.isEmpty()) return this
+    val oldStart = items.indexOfItemId(previousStartID) ?: return this
+    val oldEnd = items.indexOfItemId(previousEndID)?.coerceAtLeast(oldStart) ?: items.lastIndex
+    val startTarget = if (oldStart < SessionFeature.browsingWindowCap) 0 else oldStart - SessionFeature.browsingWindowCap / 2
+    val newStart = startTarget.coerceIn(0, items.lastIndex)
+    val newEnd = minOf(oldEnd, newStart + SessionFeature.browsingWindowCap - 1).coerceAtLeast(newStart)
+    return copy(
+        browsingWindowStartID = items.getOrNull(newStart)?.id ?: previousStartID,
+        browsingWindowEndID = items.getOrNull(newEnd)?.id ?: previousEndID,
+        visibleLimit = minOf(SessionFeature.browsingWindowCap, maxOf(visibleLimit, newEnd - newStart + 1)),
+    )
+}
+
+private fun SessionFeature.showEarlierHistory(
+    state: SessionFeature.State,
+    manual: Boolean,
+): Reduced<SessionFeature.State, Action> {
+    if (state.isLoadingEarlier || state.session == null) return Reduced(state)
+    val hadError = state.earlierHistoryError != null
+    if (!manual && hadError) return Reduced(state)
+    if (state.earlierHistoryError == null && !state.hasEarlierItems) return Reduced(state)
+    var s = if (hadError && manual) state.copy(earlierHistoryError = null) else state
+    s = s.revealWindowOlder()
+    val loaded = loadEarlierHistory(s, force = manual && hadError)
+    // Paging back in is browsing: the window mustn't settle under it.
+    return Reduced(loaded.state, Effect.merge(Effect.cancel(CancelID.WindowReset), loaded.effect))
+}
+
+private fun SessionFeature.prefetchEarlierHistory(state: SessionFeature.State): Reduced<SessionFeature.State, Action> {
+    if (state.isLoadingEarlier || state.session == null || state.earlierHistoryError != null) {
+        return Reduced(state)
+    }
+    if (!state.hasEarlierItems) return Reduced(state)
+    val hasRange = state.browsingWindowStartID != null && state.browsingWindowEndID != null
+    if (!hasRange) {
+        val s = state.revealWindowOlder()
+        if (s.windowStart > SessionFeature.windowChunk && s.visibleLimit < s.items.size) {
+            return Reduced(s, Effect.cancel(CancelID.WindowReset))
+        }
+        val loaded = loadEarlierHistory(s, force = false)
+        return Reduced(loaded.state, Effect.merge(Effect.cancel(CancelID.WindowReset), loaded.effect))
+    }
+    val start = state.windowStart
+    if (start > 0) {
+        val shifted = state.revealWindowOlder()
+        if (shifted.windowStart > SessionFeature.windowChunk) {
+            return Reduced(shifted, Effect.cancel(CancelID.WindowReset))
+        }
+        val loaded = loadEarlierHistory(shifted, force = false)
+        return Reduced(loaded.state, Effect.merge(Effect.cancel(CancelID.WindowReset), loaded.effect))
+    }
+    val loaded = loadEarlierHistory(state, force = false)
+    return Reduced(loaded.state, Effect.merge(Effect.cancel(CancelID.WindowReset), loaded.effect))
 }
 
 private fun SessionFeature.transcriptResponse(
@@ -274,23 +392,36 @@ internal fun <Item, ID> SessionFeature.Companion.mergeOlderPage(
     reachedLoadedItems: Boolean,
     id: (Item) -> ID,
 ): List<Item>? {
-    val positions = HashMap<ID, Int>(existing.size + page.size)
-    for ((index, item) in existing.withIndex()) positions.putIfAbsent(id(item), index)
+    if (page.isEmpty()) return existing
+    if (existing.isEmpty()) {
+        if (!reachedLoadedItems) return null
+        return page
+    }
     val pageIDs = page.map(id)
-    if (pageIDs.none { it in positions }) {
-        if (!reachedLoadedItems && existing.isNotEmpty()) return null
-        if (page.isEmpty()) return existing
-        val insertion = before?.let { positions[it] } ?: 0
+    // Only page IDs and the insertion anchor need positions in the existing list, so the common
+    // disjoint/overlap-boundary cases build a page-sized index and one linear existing pass.
+    val positions = HashMap<ID, Int>(pageIDs.size * 2)
+    for ((index, pageID) in pageIDs.withIndex()) positions.putIfAbsent(pageID, index)
+    val overlap = HashMap<ID, Int>(minOf(existing.size, pageIDs.size))
+    var beforeIndex: Int? = null
+    for ((index, item) in existing.withIndex()) {
+        val existingID = id(item)
+        if (before != null && existingID == before && beforeIndex == null) beforeIndex = index
+        if (existingID in positions) overlap.putIfAbsent(existingID, index)
+    }
+    if (overlap.isEmpty()) {
+        if (!reachedLoadedItems) return null
+        val insertion = beforeIndex ?: 0
         return existing.subList(0, insertion) + page + existing.subList(insertion, existing.size)
     }
-    if (pageIDs.all { it in positions }) return existing
+    if (pageIDs.all { it in overlap }) return existing
     val values = ArrayList(existing)
     val previous = ArrayList<Int>(existing.size + page.size).apply { for (index in existing.indices) add(index - 1) }
     val next = ArrayList<Int>(existing.size + page.size).apply { for (index in existing.indices) add(if (index + 1 < existing.size) index + 1 else -1) }
-    var first = if (existing.isEmpty()) -1 else 0
-    var insertion: Int? = before?.let { positions[it] }
+    var first = 0
+    var insertion: Int? = before?.let { overlap[it] ?: beforeIndex }
     for (index in page.indices.reversed()) {
-        val known = positions[pageIDs[index]]
+        val known = overlap[pageIDs[index]]
         if (known != null) {
             insertion = known
         } else {
@@ -302,7 +433,7 @@ internal fun <Item, ID> SessionFeature.Companion.mergeOlderPage(
             next += anchor
             if (predecessor < 0) first = node else next[predecessor] = node
             previous[anchor] = node
-            positions[pageIDs[index]] = node
+            overlap[pageIDs[index]] = node
             // The old reverse loop inserted at the same numeric index, so the next unknown row
             // belongs immediately before this inserted row.
             insertion = node
@@ -318,10 +449,14 @@ internal fun <Item, ID> SessionFeature.Companion.mergeOlderPage(
     return result
 }
 
-private fun SessionFeature.loadEarlierHistory(state: SessionFeature.State): Reduced<SessionFeature.State, Action> {
+private fun SessionFeature.loadEarlierHistory(
+    state: SessionFeature.State,
+    force: Boolean = false,
+): Reduced<SessionFeature.State, Action> {
     val sessionID = state.session?.id
-    if (state.isLoadingEarlier || !state.hasEarlierItems || sessionID == null ||
-        state.visibleLimit < state.items.size || state.earlierHistory == EarlierHistory.Exhausted
+    if (state.isLoadingEarlier || sessionID == null || state.earlierHistory == EarlierHistory.Exhausted ||
+        state.earlierHistoryError != null || (!force && !state.hasEarlierItems) ||
+        (!force && state.browsingWindowEndID == null && state.visibleLimit < state.items.size)
     ) {
         return Reduced(state)
     }

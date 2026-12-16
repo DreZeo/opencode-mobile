@@ -449,7 +449,7 @@ class SessionMediaTests {
         store.receive(Action.EarlierHistoryResponse::class)
         SessionTestSupport.settle()
         assertEquals(1, requests.value)
-        assertEquals(error.message, store.state.earlierHistoryError)
+        assertEquals("Couldn’t load earlier messages", store.state.earlierHistoryError)
         assertNull(store.state.sessionMediaEarlier)
         assertFalse(store.state.sessionMediaNothingNew)
         store.send(Action.SessionMediaLoadEarlierTapped)
