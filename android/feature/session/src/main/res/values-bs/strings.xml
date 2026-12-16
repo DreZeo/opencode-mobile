@@ -62,6 +62,23 @@
     <string name="session_folder_empty_title">Nema fascikli</string>
     <string name="session_folder_search_empty_title">Nema rezultata za „%1$s“</string>
     <string name="session_folder_search_empty_message">Provjeri pravopis ili pokušaj novu pretragu.</string>
+    <string name="session_folder_new">Nova fascikla</string>
+    <string name="session_folder_create">Kreiraj</string>
+    <string name="session_folder_rename_title">Preimenuj fasciklu</string>
+    <string name="session_folder_name">Naziv</string>
+    <string name="session_folder_name_required">Unesi naziv fascikle.</string>
+    <string name="session_folder_name_invalid">Unesi važeći naziv fascikle.</string>
+    <string name="session_folder_name_conflict">Fascikla s tim nazivom već postoji.</string>
+    <string name="session_folder_create_failed">Kreiranje fascikle nije uspjelo.</string>
+    <string name="session_folder_rename_failed">Preimenovanje fascikle nije uspjelo.</string>
+    <string name="session_folder_delete_title">Izbrisati fasciklu?</string>
+    <string name="session_folder_delete_message">Izbrisati „%1$s“ i sve u njoj? Ovu radnju nije moguće poništiti.</string>
+    <string name="session_folder_delete_failed">Brisanje fascikle nije uspjelo.</string>
+    <string name="session_folder_management_unsupported">Ovaj server ne podržava upravljanje fasciklama. Ažuriraj OpenCode na računaru.</string>
+    <string name="session_folder_new_description">Nova fascikla</string>
+    <string name="session_folder_manage_description">Upravljaj fasciklom %1$s</string>
+    <string name="session_folder_rename_description">Preimenuj fasciklu %1$s</string>
+    <string name="session_folder_delete_description">Izbriši fasciklu %1$s</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Uredi server…</string>
     <!-- Starter prompts -->

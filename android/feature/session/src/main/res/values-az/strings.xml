@@ -62,6 +62,23 @@
     <string name="session_folder_empty_title">Qovluq yoxdur</string>
     <string name="session_folder_search_empty_title">“%1$s” üçün nəticə tapılmadı</string>
     <string name="session_folder_search_empty_message">Yazılışı yoxlayın və ya başqa sözlə axtarın.</string>
+    <string name="session_folder_new">Yeni qovluq</string>
+    <string name="session_folder_create">Yarat</string>
+    <string name="session_folder_rename_title">Qovluğun adını dəyiş</string>
+    <string name="session_folder_name">Ad</string>
+    <string name="session_folder_name_required">Qovluq adı daxil edin.</string>
+    <string name="session_folder_name_invalid">Düzgün qovluq adı daxil edin.</string>
+    <string name="session_folder_name_conflict">Bu adda qovluq artıq mövcuddur.</string>
+    <string name="session_folder_create_failed">Qovluğu yaratmaq mümkün olmadı.</string>
+    <string name="session_folder_rename_failed">Qovluğun adını dəyişmək mümkün olmadı.</string>
+    <string name="session_folder_delete_title">Qovluq silinsin?</string>
+    <string name="session_folder_delete_message">“%1$s” və içindəki hər şey silinsin? Bu əməliyyatı geri qaytarmaq mümkün deyil.</string>
+    <string name="session_folder_delete_failed">Qovluğu silmək mümkün olmadı.</string>
+    <string name="session_folder_management_unsupported">Bu server qovluqları idarə etməyi dəstəkləmir. Kompüterinizdə OpenCode-u yeniləyin.</string>
+    <string name="session_folder_new_description">Yeni qovluq</string>
+    <string name="session_folder_manage_description">%1$s qovluğunu idarə et</string>
+    <string name="session_folder_rename_description">%1$s qovluğunun adını dəyiş</string>
+    <string name="session_folder_delete_description">%1$s qovluğunu sil</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Serveri redaktə et…</string>
     <!-- Starter prompts -->

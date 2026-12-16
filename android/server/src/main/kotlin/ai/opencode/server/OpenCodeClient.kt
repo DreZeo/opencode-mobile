@@ -36,6 +36,11 @@ import ai.opencode.server.live.requestIntegrations
 import ai.opencode.server.live.requestInterrupt
 import ai.opencode.server.live.requestIsSessionActive
 import ai.opencode.server.live.requestListDirectory
+import ai.opencode.server.live.requestFolderManagementSupported
+import ai.opencode.server.live.requestCreateFolder
+import ai.opencode.server.live.requestRenameFolder
+import ai.opencode.server.live.requestDeleteFolder
+import ai.opencode.server.live.requestFolderManagementSupported
 import ai.opencode.server.live.requestMCPAppResource
 import ai.opencode.server.live.requestMarkdownImage
 import ai.opencode.server.live.requestMentionSessions
@@ -192,6 +197,11 @@ data class OpenCodeClient(
     val modelCatalog: suspend (server: OpenCodeServer, directory: String?) -> OpenCodeModelCatalog,
     /** The folders in one directory on the server (its default folder when `path` is null). Never location-scoped. */
     val listDirectory: suspend (server: OpenCodeServer, path: String?) -> OpenCodeDirectoryListing,
+    /** Whether the server advertises native folder management in `/api/info`. */
+    val folderManagementSupported: suspend (server: OpenCodeServer) -> Boolean,
+    val createFolder: suspend (server: OpenCodeServer, parentPath: String, name: String) -> String,
+    val renameFolder: suspend (server: OpenCodeServer, path: String, name: String) -> String,
+    val deleteFolder: suspend (server: OpenCodeServer, path: String) -> Unit,
     val switchModel: suspend (server: OpenCodeServer, sessionID: String, model: OpenCodeModelRef) -> Unit,
     val familyPendingRequests: suspend (server: OpenCodeServer, sessionIDs: List<String>, directory: String) -> OpenCodePendingRequests,
     val pendingInputs: suspend (server: OpenCodeServer, sessionID: String) -> List<OpenCodePendingInput>,
@@ -366,6 +376,10 @@ data class OpenCodeClient(
             sessionFamily = ::requestSessionFamily,
             modelCatalog = ::requestModelCatalog,
             listDirectory = ::requestListDirectory,
+            folderManagementSupported = ::requestFolderManagementSupported,
+            createFolder = ::requestCreateFolder,
+            renameFolder = ::requestRenameFolder,
+            deleteFolder = ::requestDeleteFolder,
             switchModel = ::requestSwitchModel,
             familyPendingRequests = ::requestFamilyPendingRequests,
             pendingInputs = ::requestPendingInputs,
@@ -465,6 +479,10 @@ data class OpenCodeClient(
                     sessionFamily = { _, _ -> unimplemented("sessionFamily") },
                     modelCatalog = { _, _ -> unimplemented("modelCatalog") },
                     listDirectory = { _, _ -> unimplemented("listDirectory") },
+                    folderManagementSupported = { false },
+                    createFolder = { _, _, _ -> unimplemented("createFolder") },
+                    renameFolder = { _, _, _ -> unimplemented("renameFolder") },
+                    deleteFolder = { _, _ -> unimplemented("deleteFolder") },
                     switchModel = { _, _, _ -> unimplemented("switchModel") },
                     familyPendingRequests = { _, _, _ -> unimplemented("familyPendingRequests") },
                     pendingInputs = { _, _ -> unimplemented("pendingInputs") },

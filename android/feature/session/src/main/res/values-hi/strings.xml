@@ -62,6 +62,23 @@
     <string name="session_folder_empty_title">कोई फ़ोल्डर नहीं</string>
     <string name="session_folder_search_empty_title">“%1$s” के लिए कोई परिणाम नहीं</string>
     <string name="session_folder_search_empty_message">वर्तनी जाँचें या कुछ और खोजें।</string>
+    <string name="session_folder_new">नया फ़ोल्डर</string>
+    <string name="session_folder_create">बनाएँ</string>
+    <string name="session_folder_rename_title">फ़ोल्डर का नाम बदलें</string>
+    <string name="session_folder_name">नाम</string>
+    <string name="session_folder_name_required">फ़ोल्डर का नाम दर्ज करें।</string>
+    <string name="session_folder_name_invalid">मान्य फ़ोल्डर नाम दर्ज करें।</string>
+    <string name="session_folder_name_conflict">इस नाम का फ़ोल्डर पहले से मौजूद है।</string>
+    <string name="session_folder_create_failed">फ़ोल्डर नहीं बनाया जा सका।</string>
+    <string name="session_folder_rename_failed">फ़ोल्डर का नाम नहीं बदला जा सका।</string>
+    <string name="session_folder_delete_title">फ़ोल्डर हटाएँ?</string>
+    <string name="session_folder_delete_message">“%1$s” और उसमें मौजूद सभी चीज़ें हटाएँ? इसे पूर्ववत नहीं किया जा सकता।</string>
+    <string name="session_folder_delete_failed">फ़ोल्डर नहीं हटाया जा सका।</string>
+    <string name="session_folder_management_unsupported">यह सर्वर फ़ोल्डर प्रबंधन का समर्थन नहीं करता। अपने कंप्यूटर पर OpenCode अपडेट करें।</string>
+    <string name="session_folder_new_description">नया फ़ोल्डर</string>
+    <string name="session_folder_manage_description">फ़ोल्डर %1$s प्रबंधित करें</string>
+    <string name="session_folder_rename_description">फ़ोल्डर %1$s का नाम बदलें</string>
+    <string name="session_folder_delete_description">फ़ोल्डर %1$s हटाएँ</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">सर्वर संपादित करें…</string>
     <!-- Starter prompts -->

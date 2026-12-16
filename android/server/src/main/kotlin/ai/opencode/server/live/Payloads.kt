@@ -181,9 +181,17 @@ internal data class PairingSessionPayload(val token: String, val deviceName: Str
 }
 
 @Serializable
-internal data class InfoPayload(val urls: List<String>? = null, val paths: Paths? = null) {
+internal data class InfoPayload(
+    val urls: List<String>? = null,
+    val paths: Paths? = null,
+    val capabilities: Capabilities? = null,
+) {
     @Serializable
     data class Paths(val tmp: String)
+
+    @Serializable
+    data class Capabilities(val fsManagement: Boolean? = null)
+
 }
 
 @Serializable

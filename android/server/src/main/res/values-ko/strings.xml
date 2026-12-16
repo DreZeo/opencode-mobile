@@ -59,6 +59,7 @@
     <string name="server_error_unreachable">OpenCode 서버에 연결할 수 없어요</string>
     <string name="server_error_folder_gone">폴더가 더 이상 없어요</string>
     <string name="server_error_uploads_unsupported">이 서버는 파일 첨부를 지원하지 않아요. 컴퓨터에서 OpenCode를 업데이트해 주세요.</string>
+    <string name="server_error_folder_management_unsupported">이 서버는 폴더 관리를 지원하지 않아요. 컴퓨터에서 OpenCode를 업데이트하세요.</string>
     <string name="server_error_archiving_unsupported">이 서버는 보관 기능을 지원하지 않아요. 컴퓨터에서 OpenCode를 업데이트해 주세요.</string>
 
     <!-- LocalNetworkPermission.kt -->

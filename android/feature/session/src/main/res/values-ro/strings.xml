@@ -62,6 +62,23 @@
     <string name="session_folder_empty_title">Niciun folder</string>
     <string name="session_folder_search_empty_title">Niciun rezultat pentru „%1$s”</string>
     <string name="session_folder_search_empty_message">Verifică ortografia sau încearcă o nouă căutare.</string>
+    <string name="session_folder_new">Folder nou</string>
+    <string name="session_folder_create">Creează</string>
+    <string name="session_folder_rename_title">Redenumește folderul</string>
+    <string name="session_folder_name">Nume</string>
+    <string name="session_folder_name_required">Introdu numele folderului.</string>
+    <string name="session_folder_name_invalid">Introdu un nume valid pentru folder.</string>
+    <string name="session_folder_name_conflict">Există deja un folder cu acest nume.</string>
+    <string name="session_folder_create_failed">Nu s-a putut crea folderul.</string>
+    <string name="session_folder_rename_failed">Nu s-a putut redenumi folderul.</string>
+    <string name="session_folder_delete_title">Ștergi folderul?</string>
+    <string name="session_folder_delete_message">Ștergi „%1$s” și tot ce se află în el? Acțiunea nu poate fi anulată.</string>
+    <string name="session_folder_delete_failed">Nu s-a putut șterge folderul.</string>
+    <string name="session_folder_management_unsupported">Acest server nu acceptă gestionarea folderelor. Actualizează OpenCode pe computer.</string>
+    <string name="session_folder_new_description">Folder nou</string>
+    <string name="session_folder_manage_description">Gestionează folderul %1$s</string>
+    <string name="session_folder_rename_description">Redenumește folderul %1$s</string>
+    <string name="session_folder_delete_description">Șterge folderul %1$s</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Editează server…</string>
     <!-- Starter prompts -->

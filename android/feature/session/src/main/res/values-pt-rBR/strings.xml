@@ -62,6 +62,23 @@
     <string name="session_folder_empty_title">Nenhuma pasta</string>
     <string name="session_folder_search_empty_title">Nenhum resultado para “%1$s”</string>
     <string name="session_folder_search_empty_message">Confira a grafia ou tente outra busca.</string>
+    <string name="session_folder_new">Nova pasta</string>
+    <string name="session_folder_create">Criar</string>
+    <string name="session_folder_rename_title">Renomear pasta</string>
+    <string name="session_folder_name">Nome</string>
+    <string name="session_folder_name_required">Digite o nome da pasta.</string>
+    <string name="session_folder_name_invalid">Digite um nome válido para a pasta.</string>
+    <string name="session_folder_name_conflict">Já existe uma pasta com esse nome.</string>
+    <string name="session_folder_create_failed">Não foi possível criar a pasta.</string>
+    <string name="session_folder_rename_failed">Não foi possível renomear a pasta.</string>
+    <string name="session_folder_delete_title">Excluir pasta?</string>
+    <string name="session_folder_delete_message">Excluir “%1$s” e tudo o que está dentro dela? Não é possível desfazer essa ação.</string>
+    <string name="session_folder_delete_failed">Não foi possível excluir a pasta.</string>
+    <string name="session_folder_management_unsupported">Este servidor não permite gerenciar pastas. Atualize o OpenCode no seu computador.</string>
+    <string name="session_folder_new_description">Nova pasta</string>
+    <string name="session_folder_manage_description">Gerenciar pasta %1$s</string>
+    <string name="session_folder_rename_description">Renomear pasta %1$s</string>
+    <string name="session_folder_delete_description">Excluir pasta %1$s</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Editar servidor…</string>
     <!-- Starter prompts -->

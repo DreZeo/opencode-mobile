@@ -62,6 +62,23 @@
     <string name="session_folder_empty_title">No Folders</string>
     <string name="session_folder_search_empty_title">No Results for “%1$s”</string>
     <string name="session_folder_search_empty_message">Check the spelling or try a new search.</string>
+    <string name="session_folder_new">New Folder</string>
+    <string name="session_folder_create">Create</string>
+    <string name="session_folder_rename_title">Rename Folder</string>
+    <string name="session_folder_name">Name</string>
+    <string name="session_folder_name_required">Enter a folder name.</string>
+    <string name="session_folder_name_invalid">Enter a valid folder name.</string>
+    <string name="session_folder_name_conflict">A folder with that name already exists.</string>
+    <string name="session_folder_create_failed">Couldn’t create folder.</string>
+    <string name="session_folder_rename_failed">Couldn’t rename folder.</string>
+    <string name="session_folder_delete_title">Delete Folder?</string>
+    <string name="session_folder_delete_message">Delete “%1$s” and everything inside it? This can’t be undone.</string>
+    <string name="session_folder_delete_failed">Couldn’t delete folder.</string>
+    <string name="session_folder_management_unsupported">This server doesn’t support folder management. Update OpenCode on your computer.</string>
+    <string name="session_folder_new_description">New Folder</string>
+    <string name="session_folder_manage_description">Manage folder %1$s</string>
+    <string name="session_folder_rename_description">Rename folder %1$s</string>
+    <string name="session_folder_delete_description">Delete folder %1$s</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Edit Server…</string>
     <!-- Starter prompts -->

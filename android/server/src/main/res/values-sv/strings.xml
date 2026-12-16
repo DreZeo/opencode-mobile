@@ -65,6 +65,7 @@
     <string name="server_error_unreachable">Kunde inte nå OpenCode-servern</string>
     <string name="server_error_folder_gone">Mappen finns inte längre</string>
     <string name="server_error_uploads_unsupported">Servern stöder inte filbilagor. Uppdatera OpenCode på datorn.</string>
+    <string name="server_error_folder_management_unsupported">Den här servern stöder inte mapphantering. Uppdatera OpenCode på datorn.</string>
     <string name="server_error_archiving_unsupported">Servern stöder inte arkivering. Uppdatera OpenCode på din dator.</string>
 
     <!-- LocalNetworkPermission.kt -->

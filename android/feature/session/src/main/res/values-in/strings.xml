@@ -62,6 +62,23 @@
     <string name="session_folder_empty_title">Tidak ada folder</string>
     <string name="session_folder_search_empty_title">Tidak ada hasil untuk “%1$s”</string>
     <string name="session_folder_search_empty_message">Periksa ejaan atau coba pencarian baru.</string>
+    <string name="session_folder_new">Folder baru</string>
+    <string name="session_folder_create">Buat</string>
+    <string name="session_folder_rename_title">Ganti nama folder</string>
+    <string name="session_folder_name">Nama</string>
+    <string name="session_folder_name_required">Masukkan nama folder.</string>
+    <string name="session_folder_name_invalid">Masukkan nama folder yang valid.</string>
+    <string name="session_folder_name_conflict">Folder dengan nama itu sudah ada.</string>
+    <string name="session_folder_create_failed">Gagal membuat folder.</string>
+    <string name="session_folder_rename_failed">Gagal mengganti nama folder.</string>
+    <string name="session_folder_delete_title">Hapus folder?</string>
+    <string name="session_folder_delete_message">Hapus “%1$s” beserta semua isinya? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="session_folder_delete_failed">Gagal menghapus folder.</string>
+    <string name="session_folder_management_unsupported">Server ini tidak mendukung pengelolaan folder. Perbarui OpenCode di komputer Anda.</string>
+    <string name="session_folder_new_description">Folder baru</string>
+    <string name="session_folder_manage_description">Kelola folder %1$s</string>
+    <string name="session_folder_rename_description">Ganti nama folder %1$s</string>
+    <string name="session_folder_delete_description">Hapus folder %1$s</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Sunting server…</string>
     <!-- Starter prompts -->

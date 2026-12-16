@@ -62,6 +62,23 @@
     <string name="session_folder_empty_title">Няма папки</string>
     <string name="session_folder_search_empty_title">Няма резултати за „%1$s“</string>
     <string name="session_folder_search_empty_message">Проверете правописа или опитайте с друго търсене.</string>
+    <string name="session_folder_new">Нова папка</string>
+    <string name="session_folder_create">Създаване</string>
+    <string name="session_folder_rename_title">Преименуване на папка</string>
+    <string name="session_folder_name">Име</string>
+    <string name="session_folder_name_required">Въведете име на папка.</string>
+    <string name="session_folder_name_invalid">Въведете валидно име на папка.</string>
+    <string name="session_folder_name_conflict">Папка с това име вече съществува.</string>
+    <string name="session_folder_create_failed">Неуспешно създаване на папката.</string>
+    <string name="session_folder_rename_failed">Неуспешно преименуване на папката.</string>
+    <string name="session_folder_delete_title">Изтриване на папка?</string>
+    <string name="session_folder_delete_message">Изтриване на „%1$s“ и всичко в нея? Това действие не може да бъде отменено.</string>
+    <string name="session_folder_delete_failed">Неуспешно изтриване на папката.</string>
+    <string name="session_folder_management_unsupported">Този сървър не поддържа управление на папки. Актуализирайте OpenCode на компютъра си.</string>
+    <string name="session_folder_new_description">Нова папка</string>
+    <string name="session_folder_manage_description">Управление на папка %1$s</string>
+    <string name="session_folder_rename_description">Преименуване на папка %1$s</string>
+    <string name="session_folder_delete_description">Изтриване на папка %1$s</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Редактиране на сървъра…</string>
     <!-- Starter prompts -->

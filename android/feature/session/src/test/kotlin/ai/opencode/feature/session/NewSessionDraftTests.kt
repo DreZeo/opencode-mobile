@@ -7,7 +7,9 @@ import ai.opencode.core.dependencies.UuidClient
 import ai.opencode.core.store.PresentationAction
 import ai.opencode.feature.composer.PromptOutbox
 import ai.opencode.feature.composer.UndeliveredPrompts
+import ai.opencode.feature.session.FolderBrowserFeature.FolderDialog
 import ai.opencode.feature.session.FolderBrowserFeature.Listing
+import ai.opencode.feature.session.FolderBrowserFeature.Management
 import ai.opencode.feature.session.FolderBrowserFeature.Route
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionTestSupport.Harness
@@ -25,6 +27,7 @@ import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -390,6 +393,406 @@ class NewSessionDraftTests {
         }
         assertEquals(listOf("/", "/Users", "/Users/sam"), FolderBrowserFeature.ancestors("/Users/sam/code"))
         assertTrue(FolderBrowserFeature.ancestors("/").isEmpty())
+        store.finish()
+    }
+
+    private fun folderState(
+        routes: List<Route> = listOf(start),
+        listings: Map<Route, Listing> = mapOf(start to Listing.Loaded(listing("/srv", listOf("/srv/code", "/srv/notes")))),
+        management: Management = Management.Unknown,
+        dialog: FolderDialog? = null,
+        busy: Boolean = false,
+    ) = FolderBrowserFeature.State(
+        server = server,
+        routes = routes,
+        listings = listings,
+        management = management,
+        dialog = dialog,
+        busy = busy,
+    )
+
+    @Test fun capabilityCheckIsSentOnceAndGatesManagementControls() = draftTest { h ->
+        val probes = LockIsolated(0)
+        val state = folderState()
+        val store = h.store(state, { FolderBrowserFeature() }) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                folderManagementSupported = { _ -> probes.increment(); true },
+                listDirectory = { _, _ -> error("no folder read") },
+            )
+        }
+        store.send(FolderBrowserFeature.Action.NewFolderTapped)
+        store.send(FolderBrowserFeature.Action.CapabilityCheckRequested)
+        store.receive(FolderBrowserFeature.Action.ManagementResolved::class) {
+            it.copy(management = Management.Supported)
+        }
+        assertEquals(1, probes.value)
+        store.send(FolderBrowserFeature.Action.CapabilityCheckRequested)
+        store.send(FolderBrowserFeature.Action.NewFolderTapped) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv"))
+        }
+        assertEquals(1, probes.value)
+        store.finish()
+    }
+
+    @Test fun unsupportedCapabilityStillBrowsesFolders() = draftTest { h ->
+        val probes = LockIsolated(0)
+        val state = folderState(listings = emptyMap())
+        val store = h.store(state, { FolderBrowserFeature() }) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                folderManagementSupported = { _ -> probes.increment(); throw OpenCodeClientError(message = "down") },
+                listDirectory = { _, path -> OpenCodeDirectoryListing(directory = path ?: "/srv", folders = listOf("/srv/code")) },
+                createFolder = { _, _, _ -> error("no create") },
+                renameFolder = { _, _, _ -> error("no rename") },
+                deleteFolder = { _, _ -> error("no delete") },
+            )
+        }
+        store.send(FolderBrowserFeature.Action.CapabilityCheckRequested)
+        store.receive(FolderBrowserFeature.Action.ManagementResolved::class) {
+            it.copy(management = Management.Unsupported)
+        }
+        assertEquals(1, probes.value)
+        store.send(FolderBrowserFeature.Action.FolderAppeared(start)) {
+            it.copy(listings = mapOf(start to Listing.Loading))
+        }
+        store.receive(FolderBrowserFeature.Action.Listed::class) {
+            it.copy(listings = mapOf(start to Listing.Loaded(listing("/srv", listOf("/srv/code")))))
+        }
+        store.send(FolderBrowserFeature.Action.NewFolderTapped)
+        store.send(FolderBrowserFeature.Action.RenameTapped("/srv/code"))
+        store.send(FolderBrowserFeature.Action.DeleteTapped("/srv/code"))
+        store.finish()
+    }
+
+    @Test fun invalidFolderNamesStayOpenWithoutSending() = draftTest { h ->
+        val calls = LockIsolated(0)
+        val state = folderState(management = Management.Supported)
+        val store = h.store(state, { FolderBrowserFeature() }) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                createFolder = { _, _, _ -> calls.increment(); "/nope" },
+                renameFolder = { _, _, _ -> calls.increment(); "/nope" },
+            )
+        }
+        store.send(FolderBrowserFeature.Action.NewFolderTapped) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogDraftChanged("   ")) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv", draft = "   "))
+        }
+        store.send(FolderBrowserFeature.Action.DialogSubmitted) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv", draft = "   ", error = "Enter a folder name."))
+        }
+        store.send(FolderBrowserFeature.Action.DialogDraftChanged("a/b")) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv", draft = "a/b"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogSubmitted) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv", draft = "a/b", error = "Enter a valid folder name."))
+        }
+        store.send(FolderBrowserFeature.Action.DialogDismissed) { it.copy(dialog = null) }
+        store.send(FolderBrowserFeature.Action.RenameTapped("/srv/code")) {
+            it.copy(dialog = FolderDialog.Rename(path = "/srv/code", draft = "code"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogSubmitted) {
+            it.copy(dialog = FolderDialog.Rename(path = "/srv/code", draft = "code"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogDraftChanged("..")) {
+            it.copy(dialog = FolderDialog.Rename(path = "/srv/code", draft = ".."))
+        }
+        store.send(FolderBrowserFeature.Action.DialogSubmitted) {
+            it.copy(dialog = FolderDialog.Rename(path = "/srv/code", draft = "..", error = "Enter a valid folder name."))
+        }
+        assertEquals(0, calls.value)
+        store.finish()
+    }
+
+    @Test fun creatingAFolderRefreshesAndShowsIt() = draftTest { h ->
+        val created = LockIsolated(listOf<Pair<String, String>>())
+        val reads = LockIsolated(listOf<String?>())
+        val state = folderState(management = Management.Supported)
+        val store = h.store(state, { FolderBrowserFeature() }) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                createFolder = { _, parent, name -> created.append(parent to name); "/srv/new" },
+                listDirectory = { _, path ->
+                    reads.append(path)
+                    OpenCodeDirectoryListing("/srv", listOf("/srv/code", "/srv/new"))
+                },
+            )
+        }
+        store.send(FolderBrowserFeature.Action.NewFolderTapped) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogDraftChanged(" new ")) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv", draft = " new "))
+        }
+        store.send(FolderBrowserFeature.Action.DialogSubmitted) {
+            it.copy(busy = true, dialog = FolderDialog.Create(parent = "/srv", draft = " new ", error = null))
+        }
+        store.receive(FolderBrowserFeature.Action.Created::class) {
+            it.copy(busy = false, dialog = null, listings = mapOf(start to Listing.Loading))
+        }
+        store.receive(FolderBrowserFeature.Action.Listed::class) {
+            it.copy(listings = mapOf(start to Listing.Loaded(listing("/srv", listOf("/srv/code", "/srv/new")))))
+        }
+        assertEquals(listOf("/srv" to "new"), created.value)
+        assertEquals(listOf<String?>(null), reads.value)
+        store.finish()
+    }
+
+    @Test fun createFailureKeepsDialogOpenWithCopy() = draftTest { h ->
+        val state = folderState(management = Management.Supported)
+        val store = h.store(state, { FolderBrowserFeature() }) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                createFolder = { _, _, _ -> throw OpenCodeClientError(message = "exists", statusCode = 409) },
+            )
+        }
+        store.send(FolderBrowserFeature.Action.NewFolderTapped) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogDraftChanged("code")) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv", draft = "code"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogSubmitted) {
+            it.copy(busy = true, dialog = FolderDialog.Create(parent = "/srv", draft = "code"))
+        }
+        store.receive(FolderBrowserFeature.Action.Created::class) {
+            it.copy(
+                busy = false,
+                dialog = FolderDialog.Create(parent = "/srv", draft = "code", error = "A folder with that name already exists."),
+            )
+        }
+        store.finish()
+    }
+
+    @Test fun unsupportedMutationMarksCapabilityUnsupported() = draftTest { h ->
+        val state = folderState(management = Management.Supported)
+        val store = h.store(state, { FolderBrowserFeature() }) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                createFolder = { _, _, _ -> throw OpenCodeClientError.folderManagementUnsupported },
+            )
+        }
+        store.send(FolderBrowserFeature.Action.NewFolderTapped) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogDraftChanged("new")) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv", draft = "new"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogSubmitted) {
+            it.copy(busy = true, dialog = FolderDialog.Create(parent = "/srv", draft = "new"))
+        }
+        store.receive(FolderBrowserFeature.Action.Created::class) {
+            it.copy(
+                busy = false,
+                management = Management.Unsupported,
+                dialog = FolderDialog.Create(
+                    parent = "/srv",
+                    draft = "new",
+                    error = "This server doesn’t support folder management. Update OpenCode on your computer.",
+                ),
+            )
+        }
+        store.send(FolderBrowserFeature.Action.DialogDismissed) { it.copy(dialog = null) }
+        store.send(FolderBrowserFeature.Action.NewFolderTapped)
+        store.finish()
+    }
+
+    @Test fun renamingAFolderInvalidatesDescendantCacheAndRefreshes() = draftTest { h ->
+        val code = Route("/srv/code")
+        val sub = Route("/srv/code/sub")
+        val state = folderState(
+            routes = listOf(start),
+            listings = mapOf(
+                start to Listing.Loaded(listing("/srv", listOf("/srv/code", "/srv/notes"))),
+                code to Listing.Loaded(listing("/srv/code", listOf("/srv/code/sub"))),
+                sub to Listing.Loaded(listing("/srv/code/sub", emptyList())),
+            ),
+            management = Management.Supported,
+        )
+        val renamed = LockIsolated(listOf<Pair<String, String>>())
+        val store = h.store(state, { FolderBrowserFeature() }) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                renameFolder = { _, path, name -> renamed.append(path to name); "/srv/renamed" },
+                listDirectory = { _, _ -> OpenCodeDirectoryListing("/srv", listOf("/srv/renamed", "/srv/notes")) },
+            )
+        }
+        store.send(FolderBrowserFeature.Action.RenameTapped("/srv/code")) {
+            it.copy(dialog = FolderDialog.Rename(path = "/srv/code", draft = "code"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogDraftChanged("renamed")) {
+            it.copy(dialog = FolderDialog.Rename(path = "/srv/code", draft = "renamed"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogSubmitted) {
+            it.copy(busy = true, dialog = FolderDialog.Rename(path = "/srv/code", draft = "renamed", error = null))
+        }
+        store.receive(FolderBrowserFeature.Action.Renamed::class) {
+            it.copy(busy = false, dialog = null, listings = mapOf(start to Listing.Loading))
+        }
+        store.receive(FolderBrowserFeature.Action.Listed::class) {
+            it.copy(listings = mapOf(start to Listing.Loaded(listing("/srv", listOf("/srv/renamed", "/srv/notes")))))
+        }
+        assertEquals(listOf("/srv/code" to "renamed"), renamed.value)
+        store.finish()
+    }
+
+    @Test fun renamingAFolderFailureKeepsDialogOpen() = draftTest { h ->
+        val state = folderState(management = Management.Supported)
+        val store = h.store(state, { FolderBrowserFeature() }) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                renameFolder = { _, _, _ -> throw OpenCodeClientError(message = "missing", statusCode = 404) },
+            )
+        }
+        store.send(FolderBrowserFeature.Action.RenameTapped("/srv/code")) {
+            it.copy(dialog = FolderDialog.Rename(path = "/srv/code", draft = "code"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogDraftChanged("renamed")) {
+            it.copy(dialog = FolderDialog.Rename(path = "/srv/code", draft = "renamed"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogSubmitted) {
+            it.copy(busy = true, dialog = FolderDialog.Rename(path = "/srv/code", draft = "renamed", error = null))
+        }
+        store.receive(FolderBrowserFeature.Action.Renamed::class) {
+            it.copy(
+                busy = false,
+                dialog = FolderDialog.Rename(path = "/srv/code", draft = "renamed", error = "Couldn’t rename folder."),
+            )
+        }
+        store.finish()
+    }
+
+    @Test fun deletingAFolderRequiresConfirmationAndRefreshes() = draftTest { h ->
+        val deleted = LockIsolated(listOf<String>())
+        val state = folderState(management = Management.Supported)
+        val store = h.store(state, { FolderBrowserFeature() }) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                deleteFolder = { _, path -> deleted.append(path) },
+                listDirectory = { _, _ -> OpenCodeDirectoryListing("/srv", listOf("/srv/notes")) },
+            )
+        }
+        store.send(FolderBrowserFeature.Action.DeleteTapped("/srv/code")) {
+            it.copy(dialog = FolderDialog.Delete(path = "/srv/code"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogDismissed) { it.copy(dialog = null) }
+        assertEquals(emptyList<String>(), deleted.value)
+        store.send(FolderBrowserFeature.Action.DeleteTapped("/srv/code")) {
+            it.copy(dialog = FolderDialog.Delete(path = "/srv/code"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogSubmitted) {
+            it.copy(busy = true, dialog = FolderDialog.Delete(path = "/srv/code"))
+        }
+        store.receive(FolderBrowserFeature.Action.Deleted::class) {
+            it.copy(busy = false, dialog = null, listings = mapOf(start to Listing.Loading))
+        }
+        store.receive(FolderBrowserFeature.Action.Listed::class) {
+            it.copy(listings = mapOf(start to Listing.Loaded(listing("/srv", listOf("/srv/notes")))))
+        }
+        assertEquals(listOf("/srv/code"), deleted.value)
+        store.finish()
+    }
+
+    @Test fun deletingAFolderFailureKeepsDialogOpen() = draftTest { h ->
+        val state = folderState(management = Management.Supported)
+        val store = h.store(state, { FolderBrowserFeature() }) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                deleteFolder = { _, _ -> throw OpenCodeClientError(message = "cannot remove", statusCode = 500) },
+            )
+        }
+        store.send(FolderBrowserFeature.Action.DeleteTapped("/srv/code")) {
+            it.copy(dialog = FolderDialog.Delete(path = "/srv/code"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogSubmitted) {
+            it.copy(busy = true, dialog = FolderDialog.Delete(path = "/srv/code"))
+        }
+        store.receive(FolderBrowserFeature.Action.Deleted::class) {
+            it.copy(
+                busy = false,
+                dialog = FolderDialog.Delete(path = "/srv/code", error = "Couldn’t delete folder."),
+            )
+        }
+        store.finish()
+    }
+
+    @Test fun duplicateSubmitWhileBusyIsIgnored() = draftTest { h ->
+        val calls = LockIsolated(0)
+        val gate = CompletableDeferred<String>()
+        val state = folderState(management = Management.Supported)
+        val store = h.store(state, { FolderBrowserFeature() }) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                createFolder = { _, _, _ -> calls.increment(); gate.await() },
+                listDirectory = { _, _ -> OpenCodeDirectoryListing("/srv", listOf("/srv/new")) },
+            )
+        }
+        store.send(FolderBrowserFeature.Action.NewFolderTapped) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogDraftChanged("new")) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv", draft = "new"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogSubmitted) {
+            it.copy(busy = true, dialog = FolderDialog.Create(parent = "/srv", draft = "new"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogSubmitted)
+        store.send(FolderBrowserFeature.Action.DialogDismissed)
+        assertEquals(1, calls.value)
+        gate.complete("/srv/new")
+        store.receive(FolderBrowserFeature.Action.Created::class) {
+            it.copy(busy = false, dialog = null, listings = mapOf(start to Listing.Loading))
+        }
+        store.receive(FolderBrowserFeature.Action.Listed::class) {
+            it.copy(listings = mapOf(start to Listing.Loaded(listing("/srv", listOf("/srv/new")))))
+        }
+        store.finish()
+    }
+
+    @Test fun staleMutationResultDoesNotRefreshAnotherRoute() = draftTest { h ->
+        val gate = CompletableDeferred<String>()
+        val reads = LockIsolated(0)
+        val state = folderState(management = Management.Supported)
+        val store = h.store(state, { FolderBrowserFeature() }) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                createFolder = { _, _, _ -> gate.await() },
+                listDirectory = { _, _ -> reads.increment(); OpenCodeDirectoryListing("/srv/notes", emptyList()) },
+            )
+        }
+        store.send(FolderBrowserFeature.Action.NewFolderTapped) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogDraftChanged("new")) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv", draft = "new"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogSubmitted) {
+            it.copy(busy = true, dialog = FolderDialog.Create(parent = "/srv", draft = "new"))
+        }
+        val notes = Route("/srv/notes")
+        store.send(FolderBrowserFeature.Action.RoutesChanged(listOf(start, notes))) {
+            it.copy(routes = listOf(start, notes))
+        }
+        gate.complete("/srv/new")
+        store.receive(FolderBrowserFeature.Action.Created::class)
+        assertEquals(0, reads.value)
+        store.finish()
+    }
+
+    @Test fun refreshFailureAfterMutationShowsFailedListing() = draftTest { h ->
+        val state = folderState(management = Management.Supported)
+        val store = h.store(state, { FolderBrowserFeature() }) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                createFolder = { _, _, _ -> "/srv/new" },
+                listDirectory = { _, _ -> throw OpenCodeClientError(message = "The server couldn’t list this folder", statusCode = 500) },
+            )
+        }
+        store.send(FolderBrowserFeature.Action.NewFolderTapped) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogDraftChanged("new")) {
+            it.copy(dialog = FolderDialog.Create(parent = "/srv", draft = "new"))
+        }
+        store.send(FolderBrowserFeature.Action.DialogSubmitted) {
+            it.copy(busy = true, dialog = FolderDialog.Create(parent = "/srv", draft = "new"))
+        }
+        store.receive(FolderBrowserFeature.Action.Created::class) {
+            it.copy(busy = false, dialog = null, listings = mapOf(start to Listing.Loading))
+        }
+        store.receive(FolderBrowserFeature.Action.Listed::class) {
+            it.copy(listings = mapOf(start to Listing.Failed("The server couldn’t list this folder")))
+        }
         store.finish()
     }
 

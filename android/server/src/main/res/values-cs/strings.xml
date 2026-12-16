@@ -77,6 +77,7 @@
     <string name="server_error_unreachable">Nepodařilo se spojit se serverem OpenCode</string>
     <string name="server_error_folder_gone">Složka už neexistuje</string>
     <string name="server_error_uploads_unsupported">Tento server nepodporuje přílohy souborů. Aktualizujte OpenCode na počítači.</string>
+    <string name="server_error_folder_management_unsupported">Tento server nepodporuje správu složek. Aktualizujte OpenCode v počítači.</string>
     <string name="server_error_archiving_unsupported">Tento server nepodporuje archivaci. Aktualizujte OpenCode na svém počítači.</string>
 
     <!-- LocalNetworkPermission.kt -->
