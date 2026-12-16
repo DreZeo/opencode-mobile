@@ -338,7 +338,9 @@ private suspend fun performOnce(
             "$method ${loggablePath(path)}: HTTP ${response.code}${if (locationMissing) " (location missing)" else ""} after ${(clock.now() - started).logSummary}"
         }
         val requestFailure = OpenCodeClientError.requestFailureMessage(response.body)
-        throw statusError(response.code, response.headers["Retry-After"], locationMissing, requestFailure)
+        throw statusError(response.code, response.headers["Retry-After"], locationMissing, requestFailure).copy(
+            isBareRouteMiss = OpenCodeClientError.isBareRouteMiss(response.code, response.body),
+        )
     }
     ServerContact.shared.heard(server.persistenceID, response.url)
     link.noteAnswer(if (isConnectionProbe) null else server.persistenceID)

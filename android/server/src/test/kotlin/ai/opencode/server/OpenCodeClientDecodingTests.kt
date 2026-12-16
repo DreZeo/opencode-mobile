@@ -779,6 +779,27 @@ class OpenCodeClientDecodingTests {
     }
 
     @Test
+    fun folderManagementCapabilityIsOptionalAndDefaultsToUnsupported() = runTest {
+        for ((body, supported) in listOf(
+            """{"version":"test","pid":1,"urls":[],"capabilities":{"fsManagement":true}}""" to true,
+            """{"version":"test","pid":1,"urls":[],"capabilities":{"fsManagement":false}}""" to false,
+            """{"version":"test","pid":1,"urls":[]}""" to false,
+            """{"version":"test","pid":1,"urls":[],"capabilities":{}}""" to false,
+        )) {
+            val fixture = WireFixture { Reply.Json(200, body) }
+            withFixture(fixture) {
+                assertEquals(supported, OpenCodeClient.liveValue.folderManagementSupported(fixture.server))
+                assertEquals("GET /api/info", fixture.requests.single().route)
+            }
+        }
+
+        val failed = WireFixture { Reply.status(500) }
+        withFixture(failed) {
+            assertFalse(OpenCodeClient.liveValue.folderManagementSupported(failed.server))
+        }
+    }
+
+    @Test
     fun pendingSnapshotFiltersFormsAndPermissionsToTheFamily() = runTest {
         val fixture = pendingRequestsFixture()
         withFixture(fixture) {

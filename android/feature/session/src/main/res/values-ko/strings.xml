@@ -62,6 +62,23 @@
     <string name="session_folder_empty_title">폴더 없음</string>
     <string name="session_folder_search_empty_title">“%1$s” 검색 결과 없음</string>
     <string name="session_folder_search_empty_message">철자를 확인하거나 다른 검색어를 입력해 주세요.</string>
+    <string name="session_folder_new">새 폴더</string>
+    <string name="session_folder_create">만들기</string>
+    <string name="session_folder_rename_title">폴더 이름 바꾸기</string>
+    <string name="session_folder_name">이름</string>
+    <string name="session_folder_name_required">폴더 이름을 입력해 주세요.</string>
+    <string name="session_folder_name_invalid">올바른 폴더 이름을 입력해 주세요.</string>
+    <string name="session_folder_name_conflict">같은 이름의 폴더가 이미 있어요.</string>
+    <string name="session_folder_create_failed">폴더를 만들 수 없어요.</string>
+    <string name="session_folder_rename_failed">폴더 이름을 바꿀 수 없어요.</string>
+    <string name="session_folder_delete_title">폴더를 삭제할까요?</string>
+    <string name="session_folder_delete_message">“%1$s” 및 그 안의 모든 항목을 삭제할까요? 되돌릴 수 없어요.</string>
+    <string name="session_folder_delete_failed">폴더를 삭제할 수 없어요.</string>
+    <string name="session_folder_management_unsupported">이 서버는 폴더 관리를 지원하지 않아요. 컴퓨터에서 OpenCode를 업데이트해 주세요.</string>
+    <string name="session_folder_new_description">새 폴더</string>
+    <string name="session_folder_manage_description">폴더 %1$s 관리</string>
+    <string name="session_folder_rename_description">폴더 %1$s 이름 바꾸기</string>
+    <string name="session_folder_delete_description">폴더 %1$s 삭제</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">서버 편집…</string>
     <!-- Starter prompts -->

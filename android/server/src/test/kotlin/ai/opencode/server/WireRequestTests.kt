@@ -115,6 +115,47 @@ class WireRequestTests {
     }
 
     @Test
+    fun folderMutationsUseTheFolderManagementContract() = runTest {
+        withFixture(WireFixture { Reply.Json(200, """{"location":{"directory":"/work"},"data":{"path":"/work/new folder"}}""") }) { fixture ->
+            assertEquals("/work/new folder", OpenCodeClient.liveValue.createFolder(fixture.server, "/work", "new folder"))
+            val request = fixture.requests.single()
+            assertEquals("POST /api/fs/mkdir", request.route)
+            assertEquals(listOf("path" to "/work/new folder"), request.queryItems)
+        }
+
+        withFixture(WireFixture { Reply.Json(200, """{"location":{"directory":"/work"},"data":{"path":"/work/new"}}""") }) { fixture ->
+            assertEquals("/work/new", OpenCodeClient.liveValue.renameFolder(fixture.server, "/work/old", "new"))
+            val request = fixture.requests.single()
+            assertEquals("POST /api/fs/rename", request.route)
+            assertEquals(listOf("path" to "/work/old", "name" to "new"), request.queryItems)
+        }
+
+        withFixture(WireFixture { Reply.status(204) }) { fixture ->
+            OpenCodeClient.liveValue.deleteFolder(fixture.server, "/work/old")
+            val request = fixture.requests.single()
+            assertEquals("DELETE /api/fs/delete", request.route)
+            assertEquals(listOf("path" to "/work/old", "recursive" to "true"), request.queryItems)
+        }
+    }
+
+    @Test
+    fun folderMutationTreatsOnlyBareRouteMissesAsUnsupported() = runTest {
+        for (status in listOf(404, 405)) {
+            withFixture(WireFixture { Reply.status(status) }) { fixture ->
+                val error = expectClientError { OpenCodeClient.liveValue.createFolder(fixture.server, "/work", "new") }
+                assertTrue(error.isUnsupported)
+                assertEquals(status, error.statusCode)
+            }
+        }
+
+        withFixture(WireFixture { Reply.Json(404, """{"_tag":"FileNotFoundError","path":"/work/old","message":"Directory not found"}""") }) { fixture ->
+            val error = expectClientError { OpenCodeClient.liveValue.renameFolder(fixture.server, "/work/old", "new") }
+            assertFalse(error.isUnsupported)
+            assertEquals(404, error.statusCode)
+        }
+    }
+
+    @Test
     fun pushRegistrationSendsTheCallbackAndReadsTheServerKey() = runTest {
         withFixture(WireFixture { Reply.Json(200, """{"data":{"publicKey":"server-public"}}""") }) { fixture ->
             val url = "https://relay.example/v2/notify/sealed"

@@ -65,6 +65,7 @@
     <string name="server_error_unreachable">Няма връзка със сървъра на OpenCode</string>
     <string name="server_error_folder_gone">Папката вече не съществува</string>
     <string name="server_error_uploads_unsupported">Този сървър не поддържа прикачени файлове. Актуализирайте OpenCode на компютъра си.</string>
+    <string name="server_error_folder_management_unsupported">Този сървър не поддържа управление на папки. Актуализирайте OpenCode на компютъра си.</string>
     <string name="server_error_archiving_unsupported">Този сървър не поддържа архивиране. Актуализирайте OpenCode на компютъра си.</string>
 
     <!-- LocalNetworkPermission.kt -->

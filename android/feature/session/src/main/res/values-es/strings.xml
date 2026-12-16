@@ -62,6 +62,23 @@
     <string name="session_folder_empty_title">No hay carpetas</string>
     <string name="session_folder_search_empty_title">Sin resultados para «%1$s»</string>
     <string name="session_folder_search_empty_message">Revisa la ortografía o prueba otra búsqueda.</string>
+    <string name="session_folder_new">Nueva carpeta</string>
+    <string name="session_folder_create">Crear</string>
+    <string name="session_folder_rename_title">Renombrar carpeta</string>
+    <string name="session_folder_name">Nombre</string>
+    <string name="session_folder_name_required">Introduce un nombre para la carpeta.</string>
+    <string name="session_folder_name_invalid">Introduce un nombre válido para la carpeta.</string>
+    <string name="session_folder_name_conflict">Ya existe una carpeta con ese nombre.</string>
+    <string name="session_folder_create_failed">No se pudo crear la carpeta.</string>
+    <string name="session_folder_rename_failed">No se pudo renombrar la carpeta.</string>
+    <string name="session_folder_delete_title">¿Eliminar carpeta?</string>
+    <string name="session_folder_delete_message">¿Eliminar «%1$s» y todo lo que contiene? No se puede deshacer.</string>
+    <string name="session_folder_delete_failed">No se pudo eliminar la carpeta.</string>
+    <string name="session_folder_management_unsupported">Este servidor no admite la gestión de carpetas. Actualiza OpenCode en tu ordenador.</string>
+    <string name="session_folder_new_description">Nueva carpeta</string>
+    <string name="session_folder_manage_description">Administrar la carpeta %1$s</string>
+    <string name="session_folder_rename_description">Renombrar la carpeta %1$s</string>
+    <string name="session_folder_delete_description">Eliminar la carpeta %1$s</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Editar servidor…</string>
     <!-- Starter prompts -->

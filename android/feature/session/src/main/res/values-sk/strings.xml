@@ -62,6 +62,23 @@
     <string name="session_folder_empty_title">Žiadne priečinky</string>
     <string name="session_folder_search_empty_title">Žiadne výsledky pre „%1$s“</string>
     <string name="session_folder_search_empty_message">Skontrolujte pravopis alebo skúste iné hľadanie.</string>
+    <string name="session_folder_new">Nový priečinok</string>
+    <string name="session_folder_create">Vytvoriť</string>
+    <string name="session_folder_rename_title">Premenovať priečinok</string>
+    <string name="session_folder_name">Názov</string>
+    <string name="session_folder_name_required">Zadajte názov priečinka.</string>
+    <string name="session_folder_name_invalid">Zadajte platný názov priečinka.</string>
+    <string name="session_folder_name_conflict">Priečinok s týmto názvom už existuje.</string>
+    <string name="session_folder_create_failed">Nepodarilo sa vytvoriť priečinok.</string>
+    <string name="session_folder_rename_failed">Nepodarilo sa premenovať priečinok.</string>
+    <string name="session_folder_delete_title">Odstrániť priečinok?</string>
+    <string name="session_folder_delete_message">Odstrániť „%1$s“ aj s celým jeho obsahom? Túto akciu nemožno vrátiť späť.</string>
+    <string name="session_folder_delete_failed">Nepodarilo sa odstrániť priečinok.</string>
+    <string name="session_folder_management_unsupported">Tento server nepodporuje správu priečinkov. Aktualizujte OpenCode v počítači.</string>
+    <string name="session_folder_new_description">Nový priečinok</string>
+    <string name="session_folder_manage_description">Spravovať priečinok %1$s</string>
+    <string name="session_folder_rename_description">Premenovať priečinok %1$s</string>
+    <string name="session_folder_delete_description">Odstrániť priečinok %1$s</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Upraviť server…</string>
     <!-- Starter prompts -->
