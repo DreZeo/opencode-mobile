@@ -101,9 +101,13 @@ object RequestTunables {
  */
 internal object RequestTranscriptMetrics {
     /** `TranscriptMetrics.toolFont`: footnote, monospaced. */
-    val toolFont: TextStyle get() = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace)
+    val toolFont: TextStyle
+        @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable
+        get() = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace)
     /** `TranscriptMetrics.codeFont`: subheadline, monospaced. */
-    val codeFont: TextStyle get() = OpenCodeTextStyles.subheadline.copy(fontFamily = OpenCodeFonts.monospace)
+    val codeFont: TextStyle
+        @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable
+        get() = OpenCodeTextStyles.subheadline.copy(fontFamily = OpenCodeFonts.monospace)
     /** `TranscriptMetrics.controlCornerRadius`. */
     val controlCornerRadius = 6.dp
     /** `TranscriptBandStyle.verticalPadding`: from a hairline to the content's first line box. */

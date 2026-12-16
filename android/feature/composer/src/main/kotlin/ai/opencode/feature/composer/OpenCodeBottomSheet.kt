@@ -3,6 +3,7 @@ package ai.opencode.feature.composer
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeSheetHandle
 import ai.opencode.feature.media.TranscriptMetrics
+import ai.opencode.feature.media.rememberTranscriptColumnWidth
 import android.view.KeyEvent
 import android.view.Window
 import androidx.activity.compose.BackHandler
@@ -79,14 +80,14 @@ private val LocalSheetPane = staticCompositionLocalOf<SheetPane?> { null }
 fun OpenCodeSheetPane(composerMargin: Dp, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val sheetPane = LocalSheetPane.current
     val density = LocalDensity.current
+    val readable = rememberTranscriptColumnWidth()
     val tracking = if (sheetPane == null) {
         Modifier
     } else {
         Modifier.onGloballyPositioned {
             val pane = it.boundsInRoot()
             sheetPane.pane = pane
-            val readable = TranscriptMetrics.readableColumnWidth
-            sheetPane.columnWidth = if (with(density) { pane.width.toDp() } > readable) readable - composerMargin * 2 else null
+            sheetPane.columnWidth = if (readable != null && with(density) { pane.width.toDp() } > readable) readable - composerMargin * 2 else null
         }
     }
     Box(modifier.then(tracking)) { content() }

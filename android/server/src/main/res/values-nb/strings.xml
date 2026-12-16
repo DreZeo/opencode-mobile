@@ -65,6 +65,7 @@
     <string name="server_error_unreachable">Kunne ikke nå OpenCode-serveren</string>
     <string name="server_error_folder_gone">Mappen finnes ikke lenger</string>
     <string name="server_error_uploads_unsupported">Denne serveren støtter ikke filvedlegg. Oppdater OpenCode på datamaskinen.</string>
+    <string name="server_error_session_diff_unsupported">Denne serveren støtter ikke diff per tur. Oppdater OpenCode på datamaskinen din.</string>
     <string name="server_error_archiving_unsupported">Denne serveren støtter ikke arkivering. Oppdater OpenCode på datamaskinen din.</string>
 
     <!-- LocalNetworkPermission.kt -->

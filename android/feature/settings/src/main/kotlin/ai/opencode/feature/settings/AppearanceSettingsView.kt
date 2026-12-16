@@ -7,23 +7,34 @@ import ai.opencode.core.ui.OpenCodeTopBarBackButton
 import ai.opencode.core.ui.rememberOverscrollIfContentScrolls
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.shared
+import ai.opencode.core.ui.AppCodeFont
 import ai.opencode.core.ui.AppTheme
+import ai.opencode.core.ui.AppUIFont
 import ai.opencode.core.ui.AppearanceColorScheme
+import ai.opencode.core.ui.AppearanceTextSize
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.ui.OpenCodeSearchField
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeSurfaces
+import ai.opencode.core.ui.OpenCodeTextField
+import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.ReduceMotionPreference
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.ThemeDefinition
 import ai.opencode.core.ui.rememberThemeDefinition
 import ai.opencode.core.ui.ThemeSharedKeys
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -82,6 +93,8 @@ import androidx.compose.ui.text.buildAnnotatedString
 import ai.opencode.core.ui.OpenCodeFonts
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -91,6 +104,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
@@ -112,23 +126,41 @@ import kotlin.math.min
 fun AppearanceSettingsView(store: SettingsStore) {
     val appTheme by remember { shared(ThemeSharedKeys.appTheme).flow }.collectAsState()
     val scheme by remember { shared(ThemeSharedKeys.appearanceColorScheme).flow }.collectAsState()
+    val textSize by remember { shared(ThemeSharedKeys.appearanceTextSize).flow }.collectAsState()
+    val uiFont by remember { shared(ThemeSharedKeys.appearanceUIFont).flow }.collectAsState()
+    val codeFont by remember { shared(ThemeSharedKeys.appearanceCodeFont).flow }.collectAsState()
+    val reduceMotion by remember { shared(ThemeSharedKeys.appearanceReduceMotion).flow }.collectAsState()
     val isDark = scheme.resolveIsDark(isSystemInDarkTheme())
     val send = { action: HomeSettingsFeature.Action -> store.send(SettingsFeature.Action.Settings(action)) }
     // Back from the Theme picker puts TalkBack back on the Theme row.
     val returnFocus = rememberSettingsReturnFocus(store, page = SettingsPage.Appearance)
-    val modeHeader = stringResource(R.string.settings_appearance_mode_header)
+    val uiFontLabel = uiFontTitle(uiFont)
+    val codeFontLabel = codeFontTitle(codeFont)
+    val reduceMotionLabel = reduceMotionTitle(reduceMotion)
+    val appearanceHeader = stringResource(R.string.settings_appearance_section_appearance)
+    val textHeader = stringResource(R.string.settings_appearance_section_text)
+    val motionHeader = stringResource(R.string.settings_appearance_section_motion)
+    val motionFooter = stringResource(R.string.settings_appearance_reduce_motion_footer)
 
     SettingsPageScaffold(title = stringResource(R.string.settings_appearance_title), store = store) {
-        settingsSection(key = "mode", header = modeHeader) {
-            SettingsSegmentedControl(
-                options = AppearanceColorScheme.entries,
-                selected = scheme,
-                title = { it.title },
-                onSelect = { send(HomeSettingsFeature.Action.AppearanceColorSchemeChanged(it)) },
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-            )
-        }
-        settingsSection(key = "theme") {
+        settingsSection(key = "appearance", header = appearanceHeader) {
+            Column(
+                Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text(
+                    stringResource(R.string.settings_appearance_mode_header),
+                    style = SettingsText.summary.copy(fontWeight = FontWeight.Medium),
+                    color = OpenCodeTheme.colors.secondaryText,
+                )
+                SettingsSegmentedControl(
+                    options = AppearanceColorScheme.entries,
+                    selected = scheme,
+                    title = { it.title },
+                    onSelect = { send(HomeSettingsFeature.Action.AppearanceColorSchemeChanged(it)) },
+                )
+            }
+            SettingsDivider()
             // The clickable row merges its texts: "Theme", then the theme.
             SettingsRowFrame(
                 modifier = returnFocus.on(SettingsPage.Themes),
@@ -165,7 +197,344 @@ fun AppearanceSettingsView(store: SettingsStore) {
                 }
             }
         }
+
+        settingsSection(key = "text", header = textHeader) {
+            AppearancePreviewCard(
+                modeTitle = scheme.title,
+                themeTitle = appTheme.title,
+                percent = textSize,
+                uiFontLabel = uiFontLabel,
+                codeFontLabel = codeFontLabel,
+                reduceMotionLabel = reduceMotionLabel,
+            )
+            SettingsDivider()
+            AppearanceTextSizeRow(
+                percent = textSize,
+                onPercentChange = { send(HomeSettingsFeature.Action.AppearanceTextSizeChanged(it)) },
+            )
+            SettingsDivider()
+            SettingsMenuRow(
+                title = stringResource(R.string.settings_appearance_ui_font),
+                value = uiFontLabel,
+                selection = uiFont,
+                options = uiFontOptions(),
+                onSelect = { send(HomeSettingsFeature.Action.AppearanceUIFontChanged(it)) },
+            )
+            SettingsDivider()
+            SettingsMenuRow(
+                title = stringResource(R.string.settings_appearance_code_font),
+                value = codeFontLabel,
+                selection = codeFont,
+                options = codeFontOptions(),
+                onSelect = { send(HomeSettingsFeature.Action.AppearanceCodeFontChanged(it)) },
+            )
+        }
+
+        settingsSection(
+            key = "motion",
+            header = motionHeader,
+            footer = footerText(motionFooter),
+        ) {
+            SettingsMenuRow(
+                title = stringResource(R.string.settings_appearance_reduce_motion),
+                value = reduceMotionLabel,
+                selection = reduceMotion,
+                options = reduceMotionOptions(),
+                onSelect = { send(HomeSettingsFeature.Action.AppearanceReduceMotionChanged(it)) },
+            )
+            SettingsDivider()
+            SettingsButtonRow(
+                title = stringResource(R.string.settings_appearance_reset),
+                onClick = { send(HomeSettingsFeature.Action.ResetAppearanceDefaults) },
+            )
+        }
     }
+}
+
+@Composable
+private fun AppearancePreviewCard(
+    modeTitle: String,
+    themeTitle: String,
+    percent: Int,
+    uiFontLabel: String,
+    codeFontLabel: String,
+    reduceMotionLabel: String,
+) {
+    val colors = OpenCodeTheme.colors
+    val sizeText = stringResource(R.string.settings_appearance_text_size_value, percent)
+    val description = stringResource(
+        R.string.settings_appearance_preview_description,
+        modeTitle,
+        themeTitle,
+        sizeText,
+        uiFontLabel,
+        codeFontLabel,
+        reduceMotionLabel,
+    )
+    val userMessage = stringResource(R.string.settings_appearance_preview_user_message)
+    val inlineCode = stringResource(R.string.settings_appearance_preview_inline_code)
+    val reply = stringResource(R.string.settings_appearance_preview_assistant_reply, inlineCode)
+    val code = stringResource(R.string.settings_appearance_preview_code)
+    val mono = OpenCodeFonts.monospace
+    val replyStart = reply.indexOf(inlineCode)
+    val shape = RoundedCornerShape(OpenCodeRadius.card)
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .padding(12.dp)
+            .clip(shape)
+            .background(colors.canvas)
+            .border(OpenCodeSurfaces.hairline, colors.border, shape)
+            .clearAndSetSemantics { contentDescription = description }
+            .padding(TranscriptPreviewPadding),
+    ) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                Text(
+                    userMessage,
+                    style = OpenCodeTextStyles.body,
+                    color = colors.text,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(OpenCodeRadius.card))
+                        .background(colors.userBubble)
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                )
+            }
+            Text(
+                buildAnnotatedString {
+                    if (replyStart < 0) {
+                        append(reply)
+                    } else {
+                        append(reply.substring(0, replyStart))
+                        withStyle(
+                            SpanStyle(
+                                fontFamily = mono,
+                                background = colors.inlineCodeFill,
+                                fontSize = OpenCodeTextStyles.body.fontSize * 0.92f,
+                            ),
+                        ) { append(inlineCode) }
+                        append(reply.substring(replyStart + inlineCode.length))
+                    }
+                },
+                style = OpenCodeTextStyles.body,
+                color = colors.bodyText(0.92),
+            )
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(OpenCodeRadius.sm))
+                    .background(colors.codeBand)
+                    .padding(10.dp),
+            ) {
+                Text(
+                    code,
+                    style = OpenCodeTextStyles.footnote.copy(fontFamily = mono, lineHeight = 19.sp),
+                    color = colors.text,
+                )
+            }
+        }
+    }
+}
+
+private val TranscriptPreviewPadding = 10.dp
+
+@Composable
+private fun AppearanceTextSizeRow(percent: Int, onPercentChange: (Int) -> Unit) {
+    val colors = OpenCodeTheme.colors
+    val valueText = stringResource(R.string.settings_appearance_text_size_value, percent)
+    val sliderLabel = stringResource(R.string.settings_appearance_text_size)
+    val percentLabel = stringResource(R.string.settings_appearance_text_size_percentage_label)
+    val decreaseLabel = stringResource(R.string.settings_appearance_text_size_decrease)
+    val increaseLabel = stringResource(R.string.settings_appearance_text_size_increase)
+    var fieldText by rememberSaveable { mutableStateOf(percent.toString()) }
+    var hadFocus by remember { mutableStateOf(false) }
+    LaunchedEffect(percent) { fieldText = percent.toString() }
+
+    fun applyPercent(next: Int) {
+        val clamped = AppearanceTextSize.clamp(next)
+        fieldText = clamped.toString()
+        onPercentChange(clamped)
+    }
+
+    fun commit() {
+        val next = commitTextSizeInput(fieldText, percent)
+        fieldText = next.toString()
+        if (next != percent) onPercentChange(next)
+    }
+
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Top,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            SettingsRowText(
+                stringResource(R.string.settings_appearance_text_size),
+                stringResource(R.string.settings_appearance_text_size_summary),
+                Modifier.weight(1f),
+            )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                OpenCodeTextField(
+                    value = fieldText,
+                    onValueChange = { next ->
+                        if (next.length <= 5) {
+                            fieldText = next
+                            typedTextSize(next)?.let(onPercentChange)
+                        }
+                    },
+                    modifier = Modifier
+                        .width(76.dp)
+                        .onFocusChanged { state ->
+                            if (state.isFocused) {
+                                hadFocus = true
+                            } else if (hadFocus) {
+                                hadFocus = false
+                                commit()
+                            }
+                        }
+                        .semantics {
+                            contentDescription = percentLabel
+                            stateDescription = valueText
+                        },
+                    textStyle = OpenCodeTextStyles.subheadline,
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { commit() }),
+                )
+                Text("%", style = OpenCodeTextStyles.subheadline, color = colors.secondaryText)
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            TextSizeStepButton(
+                label = "−",
+                description = decreaseLabel,
+                stateDescription = valueText,
+                enabled = percent > AppearanceTextSize.minimum,
+                onClick = { applyPercent(stepTextSize(percent, -5)) },
+            )
+            Slider(
+                value = percent.toFloat(),
+                onValueChange = { applyPercent(textSizeFromSlider(it)) },
+                valueRange = AppearanceTextSize.minimum.toFloat()..AppearanceTextSize.maximum.toFloat(),
+                colors = SliderDefaults.colors(
+                    thumbColor = colors.selection,
+                    activeTrackColor = colors.selection,
+                    inactiveTrackColor = colors.border,
+                ),
+                modifier = Modifier
+                    .weight(1f)
+                    .semantics {
+                        contentDescription = sliderLabel
+                        stateDescription = valueText
+                    },
+            )
+            TextSizeStepButton(
+                label = "+",
+                description = increaseLabel,
+                stateDescription = valueText,
+                enabled = percent < AppearanceTextSize.maximum,
+                onClick = { applyPercent(stepTextSize(percent, 5)) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun TextSizeStepButton(
+    label: String,
+    description: String,
+    stateDescription: String,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    val colors = OpenCodeTheme.colors
+    val shape = OpenCodeShape.control
+    Box(
+        Modifier
+            .size(48.dp)
+            .clip(shape)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .border(OpenCodeSurfaces.hairline, colors.border, shape)
+            .semantics {
+                contentDescription = description
+                this.stateDescription = stateDescription
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            label,
+            style = OpenCodeTextStyles.title3,
+            color = if (enabled) colors.text else colors.tertiaryText,
+        )
+    }
+}
+
+/** The valid in-range percentage typed so far, or null while the field is incomplete/out of range. */
+internal fun typedTextSize(input: String): Int? = input.trim().toIntOrNull()
+    ?.takeIf { it in AppearanceTextSize.minimum..AppearanceTextSize.maximum }
+
+/** Commits a numeric field: clamps numbers into range and reverts non-numeric input to [previous]. */
+internal fun commitTextSizeInput(input: String, previous: Int): Int =
+    input.trim().toIntOrNull()?.let(AppearanceTextSize::clamp) ?: previous
+
+internal fun textSizeFromSlider(value: Float): Int = AppearanceTextSize.clamp(value.roundToInt())
+
+internal fun stepTextSize(percent: Int, delta: Int): Int = AppearanceTextSize.clamp(percent + delta)
+
+@Composable
+private fun uiFontTitle(font: AppUIFont): String = stringResource(
+    when (font) {
+        AppUIFont.Inter -> R.string.settings_appearance_font_inter
+        AppUIFont.System -> R.string.settings_appearance_font_system_default
+        AppUIFont.OpenMono -> R.string.settings_appearance_font_openmono
+        AppUIFont.CommitMono -> R.string.settings_appearance_font_commit_mono
+    },
+)
+
+@Composable
+private fun uiFontOptions(): List<SettingsMenuOption<AppUIFont>> {
+    val options = ArrayList<SettingsMenuOption<AppUIFont>>()
+    for (font in AppUIFont.entries) options += SettingsMenuOption(font, uiFontTitle(font))
+    return options
+}
+
+@Composable
+private fun codeFontTitle(font: AppCodeFont): String = stringResource(
+    when (font) {
+        AppCodeFont.OpenMono -> R.string.settings_appearance_font_openmono
+        AppCodeFont.System -> R.string.settings_appearance_font_system_monospace
+        AppCodeFont.CommitMono -> R.string.settings_appearance_font_commit_mono
+    },
+)
+
+@Composable
+private fun codeFontOptions(): List<SettingsMenuOption<AppCodeFont>> {
+    val options = ArrayList<SettingsMenuOption<AppCodeFont>>()
+    for (font in AppCodeFont.entries) options += SettingsMenuOption(font, codeFontTitle(font))
+    return options
+}
+
+@Composable
+private fun reduceMotionTitle(preference: ReduceMotionPreference): String = stringResource(
+    when (preference) {
+        ReduceMotionPreference.System -> R.string.settings_appearance_reduce_motion_system
+        ReduceMotionPreference.On -> R.string.settings_appearance_reduce_motion_on
+        ReduceMotionPreference.Off -> R.string.settings_appearance_reduce_motion_off
+    },
+)
+
+@Composable
+private fun reduceMotionOptions(): List<SettingsMenuOption<ReduceMotionPreference>> {
+    val options = ArrayList<SettingsMenuOption<ReduceMotionPreference>>()
+    for (preference in ReduceMotionPreference.entries) options += SettingsMenuOption(preference, reduceMotionTitle(preference))
+    return options
 }
 
 /**
@@ -491,6 +860,7 @@ private const val PreviewMaxFontScale = 19f / 17f
 private fun ImitationTranscriptPreview(theme: AppTheme, isDark: Boolean) {
     val v = rememberThemeDefinition(theme).variant(isDark)
     val mono = OpenCodeFonts.monospace
+    // Imitation preview uses the current theme's fonts.
     Column(
         Modifier
             .fillMaxWidth()

@@ -2,7 +2,7 @@ package ai.opencode.feature.transcript.markdown.ui
 
 import ai.opencode.core.ui.OpenCodeColors
 import ai.opencode.core.ui.OpenCodeFonts
-import ai.opencode.core.ui.OpenCodeTextStyles
+import ai.opencode.core.ui.OpenCodeTextScale
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.LocalTranscriptLayoutTuning
@@ -13,6 +13,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
@@ -32,9 +33,14 @@ import androidx.compose.ui.unit.sp
 class MarkdownStyle(
     val tuning: TranscriptLayoutTuning,
     val colors: OpenCodeColors,
+    val textScale: OpenCodeTextScale = OpenCodeTextScale.Default,
 ) {
+    val uiFont: FontFamily get() = textScale.uiFont
+    val codeFont: FontFamily get() = textScale.codeFont
+    val inlineCodeSize: TextUnit get() = textScale.subheadline.fontSize
+
     private fun textStyle(size: Float, lineHeight: Float, weight: FontWeight = FontWeight.Normal) = TextStyle(
-        fontFamily = OpenCodeFonts.system,
+        fontFamily = uiFont,
         fontWeight = weight,
         fontSize = size.sp,
         lineHeight = lineHeight.sp,
@@ -84,6 +90,15 @@ class MarkdownStyle(
         return textStyle(size, lineHeight, headingWeight(level))
     }
 
+    /** Code blocks and inline code at the current scale's code font. */
+    fun codeTextStyle(codeLeading: Float = 3f): TextStyle = textScale.footnote.copy(
+        fontFamily = codeFont,
+        lineHeight = (18f + codeLeading).sp,
+        lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Proportional, LineHeightStyle.Trim.Both),
+        lineBreak = LineBreak.Simple,
+        hyphens = Hyphens.None,
+    )
+
     /** Whether bold spans lift to full primary (`tonesBody`, `bodyTone < 1`, not Increase Contrast). */
     val liftsStrong: Boolean get() = !colors.highContrast && tuning.bodyTone < 0.999
 
@@ -112,13 +127,15 @@ class MarkdownStyle(
         /** The default body size, for surfaces without a tuning snapshot (display math). */
         val bodyTextSize: TextUnit = 15.sp
 
-        fun codeTextStyle(codeLeading: Float = 3f): TextStyle = OpenCodeTextStyles.footnote.copy(
-            fontFamily = OpenCodeFonts.monospace,
-            lineHeight = (18f + codeLeading).sp,
-            lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Proportional, LineHeightStyle.Trim.Both),
-            lineBreak = LineBreak.Simple,
-            hyphens = Hyphens.None,
-        )
+        fun codeTextStyle(codeLeading: Float = 3f): TextStyle = OpenCodeTextScale.Default.let { scale ->
+            scale.footnote.copy(
+                fontFamily = scale.codeFont,
+                lineHeight = (18f + codeLeading).sp,
+                lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Proportional, LineHeightStyle.Trim.Both),
+                lineBreak = LineBreak.Simple,
+                hyphens = Hyphens.None,
+            )
+        }
 
         /** SF's `.body` leading at 17 (22), proportionally for a tuned size. */
         private fun bodyLineHeight(size: Float): Float = if (size == 17f) 22f else size * 22f / 17f
@@ -150,4 +167,4 @@ class MarkdownStyle(
 /** The style for the current theme and tuning. */
 @Composable
 @ReadOnlyComposable
-fun currentMarkdownStyle(): MarkdownStyle = MarkdownStyle(LocalTranscriptLayoutTuning.current, OpenCodeTheme.colors)
+fun currentMarkdownStyle(): MarkdownStyle = MarkdownStyle(LocalTranscriptLayoutTuning.current, OpenCodeTheme.colors, OpenCodeTheme.textStyles)

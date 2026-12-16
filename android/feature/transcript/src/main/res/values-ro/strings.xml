@@ -27,6 +27,25 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Copiază codul</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d fișier modificat</item>
+        <item quantity="few">%1$d fișiere modificate</item>
+        <item quantity="other">%1$d de fișiere modificate</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d adăugări, %2$d ștergeri</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Adăugat</string>
+    <string name="transcript_turn_diff_file_deleted">Șters</string>
+    <string name="transcript_turn_diff_file_modified">Modificat</string>
+    <string name="transcript_turn_diff_file_changed">Schimbat</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, %3$d adăugări, %4$d ștergeri</string>
+    <string name="transcript_turn_diff_loading">Se încarcă fișierele modificate</string>
+    <string name="transcript_turn_diff_unavailable">Diferențe indisponibile</string>
+    <string name="transcript_turn_diff_show_all">Afișează tot</string>
+    <string name="transcript_turn_diff_show_less">Afișează mai puțin</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Gata</string>
     <string name="transcript_task_not_done_description">Nefinalizat</string>

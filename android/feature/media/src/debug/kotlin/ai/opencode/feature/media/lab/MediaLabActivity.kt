@@ -343,7 +343,7 @@ private fun paragraph(source: String): Paragraph {
                 false -> {
                     val code = match.groupValues[1]
                     AgentFileReference.fromInlineCode(code)?.let { files += it }
-                    withStyle(SpanStyle(fontFamily = OpenCodeFonts.monospace)) { append(code) }
+                    withStyle(SpanStyle(fontFamily = OpenCodeFonts.defaultCodeFont)) { append(code) }
                     runs += LinkTextRun(code, isCode = true)
                 }
                 null -> {

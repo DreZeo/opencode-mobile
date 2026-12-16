@@ -59,6 +59,7 @@
     <string name="server_error_unreachable">Không thể kết nối với máy chủ OpenCode</string>
     <string name="server_error_folder_gone">Thư mục không còn tồn tại</string>
     <string name="server_error_uploads_unsupported">Máy chủ này không hỗ trợ tệp đính kèm. Hãy cập nhật OpenCode trên máy tính.</string>
+    <string name="server_error_session_diff_unsupported">Máy chủ này không hỗ trợ diff theo lượt. Hãy cập nhật OpenCode trên máy tính của bạn.</string>
     <string name="server_error_archiving_unsupported">Máy chủ này không hỗ trợ lưu trữ. Hãy cập nhật OpenCode trên máy tính của bạn.</string>
 
     <!-- LocalNetworkPermission.kt -->

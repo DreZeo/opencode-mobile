@@ -211,7 +211,9 @@ object OnePickerChip {
     }
 }
 
-private val ChipTextStyle: TextStyle get() = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium)
+private val ChipTextStyle: TextStyle
+    @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable
+    get() = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium)
 private val ChipGap = 6.dp
 private val ChevronSize = 11.dp
 

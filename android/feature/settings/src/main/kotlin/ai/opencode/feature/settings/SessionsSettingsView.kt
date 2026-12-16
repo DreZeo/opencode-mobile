@@ -6,6 +6,7 @@ import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.TranscriptVerbosity
+import ai.opencode.core.sharing.TranscriptWidth
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.observe
 import ai.opencode.server.ServerSharedKeys
@@ -41,6 +42,9 @@ fun SessionsSettingsView(store: SettingsStore) {
     val audioFooter = stringResource(R.string.settings_sessions_audio_footer)
     val showThinking by remember { shared(SharedKeys.showThinking).flow }.collectAsState()
     val verbosity by remember { shared(SharedKeys.transcriptVerbosity).flow }.collectAsState()
+    val wrapCodeBlocks by remember { shared(SharedKeys.wrapCodeBlocks).flow }.collectAsState()
+    val transcriptWidth by remember { shared(SharedKeys.transcriptWidth).flow }.collectAsState()
+    val showTurnDiffs by remember { shared(SharedKeys.showTurnDiffs).flow }.collectAsState()
     val defaultAgent by remember { shared(SharedKeys.defaultAgentID).flow }.collectAsState()
     val agents by remember { shared(ServerSharedKeys.knownPrimaryAgents).flow }.collectAsState()
     val sessionList by remember { shared(ExperimentalFeature.sessionList.key).flow }.collectAsState()
@@ -90,9 +94,29 @@ fun SessionsSettingsView(store: SettingsStore) {
             VerbosityRow(verbosity) { send(HomeSettingsFeature.Action.TranscriptVerbosityChanged(it)) }
             SettingsDivider()
             SettingsToggleRow(
+                stringResource(R.string.settings_sessions_wrap_code_blocks),
+                checked = wrapCodeBlocks,
+                onCheckedChange = { send(HomeSettingsFeature.Action.WrapCodeBlocksChanged(it)) },
+            )
+            SettingsDivider()
+            SettingsMenuRow(
+                title = stringResource(R.string.settings_sessions_transcript_width),
+                value = transcriptWidthTitle(transcriptWidth),
+                selection = transcriptWidth,
+                options = transcriptWidthOptions(),
+                onSelect = { send(HomeSettingsFeature.Action.TranscriptWidthChanged(it)) },
+            )
+            SettingsDivider()
+            SettingsToggleRow(
                 stringResource(R.string.settings_sessions_show_thinking),
                 checked = showThinking,
                 onCheckedChange = { send(HomeSettingsFeature.Action.ShowThinkingChanged(it)) },
+            )
+            SettingsDivider()
+            SettingsToggleRow(
+                stringResource(R.string.settings_sessions_show_turn_diffs),
+                checked = showTurnDiffs,
+                onCheckedChange = { send(HomeSettingsFeature.Action.ShowTurnDiffsChanged(it)) },
             )
         }
         if (ExperimentalFeature.sessionList.isActive(sessionList)) {
@@ -185,4 +209,20 @@ private fun VerbosityRow(verbosity: TranscriptVerbosity, onSelect: (TranscriptVe
             },
         )
     }
+}
+
+@Composable
+private fun transcriptWidthTitle(width: TranscriptWidth): String = stringResource(
+    when (width) {
+        TranscriptWidth.Focused -> R.string.settings_sessions_transcript_width_focused
+        TranscriptWidth.Comfortable -> R.string.settings_sessions_transcript_width_comfortable
+        TranscriptWidth.Wide -> R.string.settings_sessions_transcript_width_wide
+    },
+)
+
+@Composable
+private fun transcriptWidthOptions(): List<SettingsMenuOption<TranscriptWidth>> {
+    val options = ArrayList<SettingsMenuOption<TranscriptWidth>>()
+    for (width in TranscriptWidth.entries) options += SettingsMenuOption(width, transcriptWidthTitle(width))
+    return options
 }

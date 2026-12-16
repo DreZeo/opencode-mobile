@@ -1,6 +1,7 @@
 package ai.opencode.core.motion
 
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.core.ui.ReduceMotionPreference
 import ai.opencode.core.tuning.TuneValue
 import ai.opencode.core.tuning.TuningContext
 import ai.opencode.core.tuning.TuningStore
@@ -26,6 +27,16 @@ import kotlin.math.sqrt
 
 class MotionSystemTests {
     @get:Rule val isolation = TestIsolationRule()
+
+    @Test
+    fun appearanceReduceMotionPreferenceOverridesOrFollowsTheSystem() {
+        assertTrue(resolveReduceMotion(ReduceMotionPreference.System, true))
+        assertFalse(resolveReduceMotion(ReduceMotionPreference.System, false))
+        assertTrue(resolveReduceMotion(ReduceMotionPreference.On, false))
+        assertTrue(resolveReduceMotion(ReduceMotionPreference.On, true))
+        assertFalse(resolveReduceMotion(ReduceMotionPreference.Off, true))
+        assertFalse(resolveReduceMotion(ReduceMotionPreference.Off, false))
+    }
 
     @Test
     fun motionRolesRegisterInFourSectionsWithTheApprovedStartingValues() {

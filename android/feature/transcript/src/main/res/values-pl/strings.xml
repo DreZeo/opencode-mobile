@@ -28,6 +28,26 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Kopiuj kod</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d zmieniony plik</item>
+        <item quantity="few">%1$d zmienione pliki</item>
+        <item quantity="many">%1$d zmienionych plików</item>
+        <item quantity="other">%1$d zmienionego pliku</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">Dodano: %1$d, usunięto: %2$d</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Dodany</string>
+    <string name="transcript_turn_diff_file_deleted">Usunięty</string>
+    <string name="transcript_turn_diff_file_modified">Zmodyfikowany</string>
+    <string name="transcript_turn_diff_file_changed">Zmieniony</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, dodano: %3$d, usunięto: %4$d</string>
+    <string name="transcript_turn_diff_loading">Ładowanie zmienionych plików</string>
+    <string name="transcript_turn_diff_unavailable">Różnica niedostępna</string>
+    <string name="transcript_turn_diff_show_all">Pokaż wszystkie</string>
+    <string name="transcript_turn_diff_show_less">Pokaż mniej</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Gotowe</string>
     <string name="transcript_task_not_done_description">Niegotowe</string>

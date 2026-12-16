@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Välimus</string>
+    <string name="settings_appearance_section_appearance">Välimus</string>
+    <string name="settings_appearance_section_text">Tekst</string>
+    <string name="settings_appearance_section_motion">Liikumine</string>
     <string name="settings_appearance_mode_header">Režiim</string>
     <string name="settings_appearance_theme">Teema</string>
+    <string name="settings_appearance_preview_user_message">Kuidas seansi ekraan praegu välja näeb?</string>
+    <string name="settings_appearance_preview_assistant_reply">See eelvaade järgib sinu teemat, teksti suurust ja fonte. Reasisene kood (näiteks %1$s) kasutab koodifonti.</string>
+    <string name="settings_appearance_preview_description">Välimuse eelvaade: %1$s, teema: %2$s, teksti suurus: %3$s, liidese font: %4$s, koodifont: %5$s, liikumise vähendamine: %6$s.</string>
+    <string name="settings_appearance_text_size">Teksti suurus</string>
+    <string name="settings_appearance_text_size_summary">Muudab teksti suurust kogu rakenduses lisaks süsteemi fondi suurusele.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Vähenda teksti suurust</string>
+    <string name="settings_appearance_text_size_increase">Suurenda teksti suurust</string>
+    <string name="settings_appearance_text_size_percentage_label">Teksti suuruse protsent</string>
+    <string name="settings_appearance_ui_font">Liidese font</string>
+    <string name="settings_appearance_code_font">Koodifont</string>
+    <string name="settings_appearance_font_system_default">Süsteemi vaikevalik</string>
+    <string name="settings_appearance_font_system_monospace">Süsteemi monospace</string>
+    <string name="settings_appearance_reduce_motion">Vähenda liikumist</string>
+    <string name="settings_appearance_reduce_motion_system">Süsteem</string>
+    <string name="settings_appearance_reduce_motion_on">Sees</string>
+    <string name="settings_appearance_reduce_motion_off">Väljas</string>
+    <string name="settings_appearance_reduce_motion_footer">Süsteem järgib Androidi sätet „Eemalda animatsioonid“.</string>
+    <string name="settings_appearance_reset">Lähtesta välimus vaikeväärtustele</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Teemad</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Iga tööriistakutse saab oma rea.</string>
     <string name="settings_sessions_verbosity_high_summary">Näidatakse ka shellikäskude, muudatuste ja mõtete üksikasju.</string>
     <string name="settings_sessions_show_thinking">Näita mõtlemist</string>
+    <string name="settings_sessions_wrap_code_blocks">Murra koodiplokid</string>
+    <string name="settings_sessions_transcript_width">Vestluse teksti laius</string>
+    <string name="settings_sessions_transcript_width_focused">Fokuseeritud</string>
+    <string name="settings_sessions_transcript_width_comfortable">Mugav</string>
+    <string name="settings_sessions_transcript_width_wide">Lainurk</string>
+    <string name="settings_sessions_show_turn_diffs">Näita pöörete muudatusi</string>
     <string name="settings_sessions_new_sessions_header">Uued seansid</string>
     <string name="settings_sessions_server_default">Serveri vaikevalik</string>
     <string name="settings_sessions_default_agent">Vaikeagent</string>

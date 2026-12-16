@@ -71,6 +71,7 @@
     <string name="server_error_unreachable">Nu s-a putut contacta serverul OpenCode</string>
     <string name="server_error_folder_gone">Folderul nu mai există</string>
     <string name="server_error_uploads_unsupported">Acest server nu acceptă atașamente. Actualizează OpenCode pe computer.</string>
+    <string name="server_error_session_diff_unsupported">Acest server nu acceptă diff-uri pentru ture. Actualizează OpenCode pe computerul tău.</string>
     <string name="server_error_archiving_unsupported">Acest server nu acceptă arhivarea. Actualizează OpenCode pe computerul tău.</string>
 
     <!-- LocalNetworkPermission.kt -->

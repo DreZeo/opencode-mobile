@@ -27,6 +27,25 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Copia el codi</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d fitxer canviat</item>
+        <item quantity="many">%1$d fitxers canviats</item>
+        <item quantity="other">%1$d fitxers canviats</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d addicions, %2$d eliminacions</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Afegit</string>
+    <string name="transcript_turn_diff_file_deleted">Suprimit</string>
+    <string name="transcript_turn_diff_file_modified">Modificat</string>
+    <string name="transcript_turn_diff_file_changed">Canviat</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, %3$d addicions, %4$d eliminacions</string>
+    <string name="transcript_turn_diff_loading">Carregant els fitxers canviats</string>
+    <string name="transcript_turn_diff_unavailable">Diferències no disponibles</string>
+    <string name="transcript_turn_diff_show_all">Mostra-ho tot</string>
+    <string name="transcript_turn_diff_show_less">Mostra\'n menys</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Fet</string>
     <string name="transcript_task_not_done_description">No fet</string>

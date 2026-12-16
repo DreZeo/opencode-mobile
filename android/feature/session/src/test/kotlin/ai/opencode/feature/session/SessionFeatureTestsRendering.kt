@@ -7,6 +7,9 @@ import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.dependencies.UuidClient
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
+import ai.opencode.feature.transcript.TurnDiffUiState
 import ai.opencode.feature.composer.ComposerQuote
 import ai.opencode.feature.composer.DraftState
 import ai.opencode.feature.session.SessionFeature.Action
@@ -20,6 +23,7 @@ import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.append
 import ai.opencode.feature.session.SessionTestSupport.date
 import ai.opencode.feature.session.SessionTestSupport.increment
+import ai.opencode.feature.session.SessionTestSupport.settle
 import ai.opencode.feature.session.SessionTestSupport.receive
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
 import ai.opencode.feature.session.SessionTestSupport.testSession
@@ -39,6 +43,8 @@ import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.opencode.server.model.OpenCodeTurnDiffFile
+import ai.opencode.server.model.OpenCodeTurnDiffStatus
 import kotlinx.coroutines.awaitCancellation
 import org.junit.Test
 import java.util.UUID
@@ -47,6 +53,107 @@ class SessionFeatureTestsRendering {
     private fun user(id: String, text: String) = OpenCodeTranscriptItem.UserText(id = id, text = text)
     private fun assistant(id: String, text: String) = OpenCodeTranscriptItem.AssistantMarkdown(id = id, text = text)
     private fun info(id: String, text: String) = OpenCodeTranscriptItem.Info(id = id, text = text)
+
+    private val turnDiffFile = OpenCodeTurnDiffFile(
+        file = "src/A.kt",
+        patch = "@@ -1 +1 @@\n-old\n+new",
+        additions = 1,
+        deletions = 1,
+        status = OpenCodeTurnDiffStatus.Modified,
+    )
+
+    @Test
+    fun turnDiffsFetchLazilyCacheRetryAndRespectTheToggleAndFallbacks() = sessionTest { h ->
+        val state = h.makeState(
+            session = testSession(),
+            cachedItems = listOf(user("msg_1", "One"), assistant("a1", "Done")),
+        )
+        val calls = LockIsolated(listOf<String>())
+        val mode = LockIsolated("ok")
+        val store = h.store(state) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sessionDiff = { _, sessionID, from ->
+                    calls.update { it + "$sessionID:$from" }
+                    when (mode.value) {
+                        "ok" -> listOf(turnDiffFile)
+                        "fail-then-ok" -> {
+                            mode.setValue("ok")
+                            throw OpenCodeClientError("Server unavailable", statusCode = 503)
+                        }
+                        "bare-404" -> throw OpenCodeClientError.sessionDiffUnsupported.copy(statusCode = 404)
+                        "tagged-404" -> throw OpenCodeClientError("Message not found", statusCode = 404)
+                        else -> emptyList()
+                    }
+                },
+            )
+        }
+        store.exhaustive = false
+
+        // Off by default: no request and no state.
+        store.send(Action.TurnDiffAppeared("msg_1"))
+        settle()
+        assertTrue(calls.value.isEmpty())
+        assertTrue(store.state.turnDiffs.isEmpty())
+
+        h.state { shared(SharedKeys.showTurnDiffs).set(true) }
+        store.send(Action.TurnDiffAppeared("msg_1"))
+        store.receive(Action.TurnDiffResponse::class)
+        assertEquals(TurnDiffUiState.Loaded(listOf(turnDiffFile)), store.state.turnDiffs["msg_1"])
+        assertEquals(listOf("ses_1:msg_1"), calls.value)
+
+        // Repeated appearance or retry on a loaded entry never refetches.
+        store.send(Action.TurnDiffAppeared("msg_1"))
+        store.send(Action.RetryTurnDiffTapped("msg_1"))
+        settle()
+        assertEquals(1, calls.value.size)
+
+        // A server error shows only that turn's Failed state and Retry fetches it again.
+        mode.setValue("fail-then-ok")
+        store.send(Action.TurnDiffAppeared("msg_2"))
+        store.receive(Action.TurnDiffResponse::class)
+        assertEquals(TurnDiffUiState.Failed, store.state.turnDiffs["msg_2"])
+        assertFalse(store.state.turnDiffUnsupported)
+        store.send(Action.RetryTurnDiffTapped("msg_2"))
+        store.receive(Action.TurnDiffResponse::class)
+        assertEquals(TurnDiffUiState.Loaded(listOf(turnDiffFile)), store.state.turnDiffs["msg_2"])
+        assertEquals(3, calls.value.size)
+
+        // A bare missing route marks turn diffs unsupported and stops asking.
+        mode.setValue("bare-404")
+        store.send(Action.TurnDiffAppeared("msg_3"))
+        store.receive(Action.TurnDiffResponse::class)
+        assertTrue(store.state.turnDiffUnsupported)
+        assertTrue(store.state.turnDiffs.isEmpty())
+        val afterUnsupported = calls.value.size
+        store.send(Action.TurnDiffAppeared("msg_4"))
+        settle()
+        assertEquals(afterUnsupported, calls.value.size)
+        store.finish()
+    }
+
+    @Test
+    fun turnDiffCacheIsBoundedAndSteeredPromptsShareTheirTurnOrigin() = sessionTest { h ->
+        h.state { shared(SharedKeys.showTurnDiffs).set(true) }
+        val state = h.makeState(
+            session = testSession(),
+            cachedItems = listOf(user("msg_1", "One"), assistant("a1", "Wip")),
+            isRunning = true,
+        )
+        assertEquals(mapOf("msg_2" to "msg_1"), state.recordingSteerOrigin("msg_2").turnDiffSteerOrigins)
+
+        val store = h.store(h.makeState(session = testSession())) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(sessionDiff = { _, _, _ -> listOf(turnDiffFile) })
+        }
+        store.exhaustive = false
+        for (index in 0 until 17) {
+            store.send(Action.TurnDiffAppeared("msg_$index"))
+            store.receive(Action.TurnDiffResponse::class)
+        }
+        assertEquals(16, store.state.turnDiffs.size)
+        assertFalse(store.state.turnDiffs.containsKey("msg_0"))
+        assertTrue(store.state.turnDiffs.containsKey("msg_16"))
+        store.finish()
+    }
 
     private fun toolCall(name: String) = OpenCodeToolCall(
         callID = name, name = name, status = OpenCodeToolCall.Status.Completed, input = OpenCodeJSONValue.Null, output = emptyList(), metadata = emptyMap(),

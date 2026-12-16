@@ -9,6 +9,7 @@ import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.OpenCodeQueuedInput
 import ai.opencode.server.model.OpenCodeRunError
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.opencode.server.model.OpenCodeTurnDiffFile
 import androidx.compose.runtime.Immutable
 
 /**
@@ -48,6 +49,10 @@ sealed interface TranscriptAction {
      * presents the Pasted Text viewer, zooming out of the card ([sourceID]).
      */
     data class OpenPastedText(val text: String, val summary: PastedTextSummary, val sourceID: String) : TranscriptAction
+    /** A completed turn's diff card entered composition and may fetch its changed files. */
+    data class TurnDiffAppeared(val from: String) : TranscriptAction
+    /** Retry was tapped on a failed turn diff card. */
+    data class RetryTurnDiffTapped(val from: String) : TranscriptAction
 }
 
 /**
@@ -131,6 +136,14 @@ data class TranscriptConfiguration(
     val newMessages: NewMessagesPlacement? = null,
     /** `PerfTimeline`'s revision of the REST snapshot this was made from; null unless measuring. */
     val snapshotRevision: Int? = null,
+    /** Settings › Sessions › Show Turn Diffs: completed turns show changed files when on. */
+    val showTurnDiffs: Boolean = false,
+    /** Fetched/probing turn diffs for this session, by the turn's first user-message ID. */
+    val turnDiffs: Map<String, TurnDiffUiState> = emptyMap(),
+    /** The server lacks the session diff route: omit turn diff cards and their requests. */
+    val turnDiffUnsupported: Boolean = false,
+    /** Prompt IDs sent as steers while busy, mapped to their turn's first user-message ID. */
+    val turnDiffSteerOrigins: Map<String, String> = emptyMap(),
 ) {
     /**
      * iOS `Configuration.differsOnlyInTailAssistantMarkdown(from:)`: while a run is active, only
@@ -161,6 +174,10 @@ data class TranscriptConfiguration(
             sentItemID != other.sentItemID ||
             sendGeneration != other.sendGeneration ||
             newMessages != other.newMessages ||
+            showTurnDiffs != other.showTurnDiffs ||
+            turnDiffs != other.turnDiffs ||
+            turnDiffUnsupported != other.turnDiffUnsupported ||
+            turnDiffSteerOrigins != other.turnDiffSteerOrigins ||
             server != other.server ||
             directory != other.directory
         ) {

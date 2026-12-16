@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Udseende</string>
+    <string name="settings_appearance_section_appearance">Udseende</string>
+    <string name="settings_appearance_section_text">Tekst</string>
+    <string name="settings_appearance_section_motion">Bevægelse</string>
     <string name="settings_appearance_mode_header">Tilstand</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_preview_user_message">Hvordan fremstår sessionsskærmen nu?</string>
+    <string name="settings_appearance_preview_assistant_reply">Denne forhåndsvisning følger dit tema, din tekststørrelse og dine skrifttyper. Inline-kode som %1$s bruger kodeskrifttypen.</string>
+    <string name="settings_appearance_preview_description">Forhåndsvisning af udseende: %1$s, tema %2$s, tekststørrelse %3$s, UI-skrifttype %4$s, kodeskrifttype %5$s, reducer bevægelse %6$s.</string>
+    <string name="settings_appearance_text_size">Tekststørrelse</string>
+    <string name="settings_appearance_text_size_summary">Skalerer teksten i hele appen oven på systemets skriftstørrelse.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Gør teksten mindre</string>
+    <string name="settings_appearance_text_size_increase">Gør teksten større</string>
+    <string name="settings_appearance_text_size_percentage_label">Tekststørrelse i procent</string>
+    <string name="settings_appearance_ui_font">UI-skrifttype</string>
+    <string name="settings_appearance_code_font">Kodeskrifttype</string>
+    <string name="settings_appearance_font_system_default">Systemets standard</string>
+    <string name="settings_appearance_font_system_monospace">Systemets monospace</string>
+    <string name="settings_appearance_reduce_motion">Reducer bevægelse</string>
+    <string name="settings_appearance_reduce_motion_system">System</string>
+    <string name="settings_appearance_reduce_motion_on">Til</string>
+    <string name="settings_appearance_reduce_motion_off">Fra</string>
+    <string name="settings_appearance_reduce_motion_footer">System følger Androids indstillingen Fjern animationer.</string>
+    <string name="settings_appearance_reset">Nulstil udseende til standard</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temaer</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Hvert værktøjskald får sin egen linje.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell-kommandoer, redigeringer og tanker viser også detaljer.</string>
     <string name="settings_sessions_show_thinking">Vis tænkning</string>
+    <string name="settings_sessions_wrap_code_blocks">Ombryd kodeblokke</string>
+    <string name="settings_sessions_transcript_width">Transskriptionsbredde</string>
+    <string name="settings_sessions_transcript_width_focused">Fokuseret</string>
+    <string name="settings_sessions_transcript_width_comfortable">Komfortabel</string>
+    <string name="settings_sessions_transcript_width_wide">Vidvinkel</string>
+    <string name="settings_sessions_show_turn_diffs">Vis ændringer pr. tur</string>
     <string name="settings_sessions_new_sessions_header">Nye sessioner</string>
     <string name="settings_sessions_server_default">Serverens standard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>

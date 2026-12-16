@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Wygląd</string>
+    <string name="settings_appearance_section_appearance">Wygląd</string>
+    <string name="settings_appearance_section_text">Tekst</string>
+    <string name="settings_appearance_section_motion">Ruch</string>
     <string name="settings_appearance_mode_header">Tryb</string>
     <string name="settings_appearance_theme">Motyw</string>
+    <string name="settings_appearance_preview_user_message">Jak teraz wygląda ekran sesji?</string>
+    <string name="settings_appearance_preview_assistant_reply">Ten podgląd dostosowuje się do motywu, rozmiaru tekstu i czcionek. Kod w tekście, np. %1$s, ma czcionkę kodu.</string>
+    <string name="settings_appearance_preview_description">Podgląd wyglądu: %1$s, motyw %2$s, rozmiar tekstu %3$s, czcionka interfejsu %4$s, czcionka kodu %5$s, Ogranicz ruch %6$s.</string>
+    <string name="settings_appearance_text_size">Rozmiar tekstu</string>
+    <string name="settings_appearance_text_size_summary">Skaluje tekst w całej aplikacji dodatkowo względem systemowego rozmiaru czcionki.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Zmniejsz rozmiar tekstu</string>
+    <string name="settings_appearance_text_size_increase">Zwiększ rozmiar tekstu</string>
+    <string name="settings_appearance_text_size_percentage_label">Procent rozmiaru tekstu</string>
+    <string name="settings_appearance_ui_font">Czcionka interfejsu</string>
+    <string name="settings_appearance_code_font">Czcionka kodu</string>
+    <string name="settings_appearance_font_system_default">Domyślny systemu</string>
+    <string name="settings_appearance_font_system_monospace">Systemowa o stałej szerokości</string>
+    <string name="settings_appearance_reduce_motion">Ogranicz ruch</string>
+    <string name="settings_appearance_reduce_motion_system">Systemowy</string>
+    <string name="settings_appearance_reduce_motion_on">Włączone</string>
+    <string name="settings_appearance_reduce_motion_off">Wyłączone</string>
+    <string name="settings_appearance_reduce_motion_footer">Opcja Systemowy korzysta z ustawienia „Usuń animacje” w Androidzie.</string>
+    <string name="settings_appearance_reset">Przywróć domyślny wygląd</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Motywy</string>
@@ -78,6 +100,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Każde wywołanie narzędzia ma własną linię.</string>
     <string name="settings_sessions_verbosity_high_summary">Polecenia powłoki, zmiany i myśli pokazują też szczegóły.</string>
     <string name="settings_sessions_show_thinking">Pokaż myślenie</string>
+    <string name="settings_sessions_wrap_code_blocks">Zawijaj bloki kodu</string>
+    <string name="settings_sessions_transcript_width">Szerokość transkrypcji</string>
+    <string name="settings_sessions_transcript_width_focused">Skupiony</string>
+    <string name="settings_sessions_transcript_width_comfortable">Komfortowy</string>
+    <string name="settings_sessions_transcript_width_wide">Szerokokątny</string>
+    <string name="settings_sessions_show_turn_diffs">Pokaż różnice między turami</string>
     <string name="settings_sessions_new_sessions_header">Nowe sesje</string>
     <string name="settings_sessions_server_default">Domyślny serwera</string>
     <string name="settings_sessions_default_agent">Domyślny agent</string>

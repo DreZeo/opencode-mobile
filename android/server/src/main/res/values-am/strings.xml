@@ -65,6 +65,7 @@
     <string name="server_error_unreachable">የOpenCode አገልጋይን ማግኘት አልተቻለም</string>
     <string name="server_error_folder_gone">አቃፊው ከእንግዲህ የለም</string>
     <string name="server_error_uploads_unsupported">ይህ አገልጋይ ፋይሎችን ማያያዝ አይደግፍም። በኮምፒውተርዎ ላይ OpenCodeን ያዘምኑ።</string>
+    <string name="server_error_session_diff_unsupported">ይህ አገልጋይ የዙር ልዩነቶችን አይደግፍም። OpenCodeን በኮምፒውተርዎ ላይ ያዘምኑ።</string>
     <string name="server_error_archiving_unsupported">ይህ አገልጋይ በማህደር ማስቀመጥን አይደግፍም። በኮምፒውተርዎ ላይ OpenCodeን ያዘምኑ።</string>
 
     <!-- LocalNetworkPermission.kt -->

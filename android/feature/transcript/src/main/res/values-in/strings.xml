@@ -25,6 +25,23 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Salin kode</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="other">%1$d berkas berubah</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d penambahan, %2$d penghapusan</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Ditambahkan</string>
+    <string name="transcript_turn_diff_file_deleted">Dihapus</string>
+    <string name="transcript_turn_diff_file_modified">Diubah</string>
+    <string name="transcript_turn_diff_file_changed">Berubah</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, %3$d penambahan, %4$d penghapusan</string>
+    <string name="transcript_turn_diff_loading">Memuat berkas yang berubah</string>
+    <string name="transcript_turn_diff_unavailable">Diff tidak tersedia</string>
+    <string name="transcript_turn_diff_show_all">Tampilkan semua</string>
+    <string name="transcript_turn_diff_show_less">Tampilkan lebih sedikit</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Selesai</string>
     <string name="transcript_task_not_done_description">Belum selesai</string>

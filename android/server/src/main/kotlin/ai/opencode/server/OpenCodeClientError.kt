@@ -39,6 +39,8 @@ data class OpenCodeClientError(
     val transportException: String? = null,
     /** The request this answered was already settled, or is gone, on the server: trying again can't help. */
     val requestSettled: Boolean = false,
+    /** True when a 404/405 response had no tagged OpenCode error body (a likely missing route). */
+    val isBareRouteMiss: Boolean = false,
 ) : Exception(message) {
 
     /**
@@ -99,6 +101,16 @@ data class OpenCodeClientError(
             return tag == "LocationNotFoundError"
         }
 
+        /** Whether a 404/405 is an untagged route miss rather than a server-reported operation error. */
+        fun isBareRouteMiss(status: Int, body: ByteArray): Boolean {
+            if (status != 404 && status != 405) return false
+            val tag = runCatching {
+                ((Json.parseToJsonElement(body.decodeToString()) as? JsonObject)?.get("_tag") as? JsonPrimitive)
+                    ?.takeIf { it.isString }?.content
+            }.getOrNull()
+            return tag == null
+        }
+
         /**
          * The message of the server's tagged `CommandExecutionError` (why a command failed, such as its usage)
          * or a specific reason the server refused a prompt or provider connection.
@@ -118,6 +130,11 @@ data class OpenCodeClientError(
 
         val uploadsUnsupported: OpenCodeClientError get() = OpenCodeClientError(
             localized(R.string.server_error_uploads_unsupported),
+            isUnsupported = true,
+        )
+
+        val sessionDiffUnsupported: OpenCodeClientError get() = OpenCodeClientError(
+            localized(R.string.server_error_session_diff_unsupported),
             isUnsupported = true,
         )
 

@@ -26,6 +26,24 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Кодро нусхабардорӣ кунед</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d файли тағйирёфта</item>
+        <item quantity="other">%1$d файли тағйирёфта</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d илова, %2$d ҳазф</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Илова карда шуд</string>
+    <string name="transcript_turn_diff_file_deleted">Нест карда шуд</string>
+    <string name="transcript_turn_diff_file_modified">Тағйир дода шуд</string>
+    <string name="transcript_turn_diff_file_changed">Тағйир ёфт</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, %3$d илова, %4$d ҳазф</string>
+    <string name="transcript_turn_diff_loading">Файлҳои тағйирёфта бор карда мешаванд</string>
+    <string name="transcript_turn_diff_unavailable">Фарқият дастрас нест</string>
+    <string name="transcript_turn_diff_show_all">Ҳамаро нишон диҳед</string>
+    <string name="transcript_turn_diff_show_less">Камтар нишон диҳед</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Тайёр</string>
     <string name="transcript_task_not_done_description">Тайёр нест</string>

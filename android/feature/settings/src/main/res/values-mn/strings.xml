@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Гадаад төрх</string>
+    <string name="settings_appearance_section_appearance">Гадаад төрх</string>
+    <string name="settings_appearance_section_text">Текст</string>
+    <string name="settings_appearance_section_motion">Хөдөлгөөн</string>
     <string name="settings_appearance_mode_header">Горим</string>
     <string name="settings_appearance_theme">Сэдэв</string>
+    <string name="settings_appearance_preview_user_message">Сессийн дэлгэц одоо хэрхэн харагдаж байна вэ?</string>
+    <string name="settings_appearance_preview_assistant_reply">Энэ урьдчилан харах нь таны сэдэв, текстийн хэмжээ, фонтыг дагана. %1$s гэх мэт мөр доторх код нь кодын фонтыг ашиглана.</string>
+    <string name="settings_appearance_preview_description">Гадаад төрхийн урьдчилсан харагдац: %1$s, %2$s сэдэв, %3$s текстийн хэмжээ, %4$s UI фонт, %5$s кодын фонт, Хөдөлгөөнийг багасгах %6$s.</string>
+    <string name="settings_appearance_text_size">Текстийн хэмжээ</string>
+    <string name="settings_appearance_text_size_summary">Системийн фонтын хэмжээн дээр үндэслэн апп даяар текстийг масштаблана.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Текстийн хэмжээг багасгах</string>
+    <string name="settings_appearance_text_size_increase">Текстийн хэмжээг нэмэгдүүлэх</string>
+    <string name="settings_appearance_text_size_percentage_label">Текстийн хэмжээний хувь</string>
+    <string name="settings_appearance_ui_font">UI фонт</string>
+    <string name="settings_appearance_code_font">Кодын фонт</string>
+    <string name="settings_appearance_font_system_default">Системийн өгөгдмөл</string>
+    <string name="settings_appearance_font_system_monospace">Системийн моно өргөнтэй фонт</string>
+    <string name="settings_appearance_reduce_motion">Хөдөлгөөнийг багасгах</string>
+    <string name="settings_appearance_reduce_motion_system">Систем</string>
+    <string name="settings_appearance_reduce_motion_on">Асаалттай</string>
+    <string name="settings_appearance_reduce_motion_off">Унтраалттай</string>
+    <string name="settings_appearance_reduce_motion_footer">Систем нь Android-ын «Анимацийг хасах» тохиргоог дагана.</string>
+    <string name="settings_appearance_reset">Гадаад төрхийг өгөгдмөлд буцаах</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Сэдвүүд</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Хэрэгслийн дуудлага бүр тусдаа мөрөнд харагдана.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell тушаал, засвар болон бодлын дэлгэрэнгүй мөн харагдана.</string>
     <string name="settings_sessions_show_thinking">Бодолтыг харуулах</string>
+    <string name="settings_sessions_wrap_code_blocks">Кодын блокийг мөр шилжүүлэх</string>
+    <string name="settings_sessions_transcript_width">Ярианы бичвэрийн өргөн</string>
+    <string name="settings_sessions_transcript_width_focused">Төвлөрсөн</string>
+    <string name="settings_sessions_transcript_width_comfortable">Тохьтой</string>
+    <string name="settings_sessions_transcript_width_wide">Өргөн</string>
+    <string name="settings_sessions_show_turn_diffs">Ээлжийн ялгааг харуулах</string>
     <string name="settings_sessions_new_sessions_header">Шинэ сессүүд</string>
     <string name="settings_sessions_server_default">Серверийн өгөгдмөл</string>
     <string name="settings_sessions_default_agent">Өгөгдмөл агент</string>

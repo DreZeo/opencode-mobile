@@ -26,6 +26,24 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Kodni nusxalash</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d ta o‘zgargan fayl</item>
+        <item quantity="other">%1$d ta o‘zgargan fayl</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d ta qo‘shildi, %2$d ta o‘chirildi</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Qo‘shilgan</string>
+    <string name="transcript_turn_diff_file_deleted">O‘chirilgan</string>
+    <string name="transcript_turn_diff_file_modified">O‘zgartirilgan</string>
+    <string name="transcript_turn_diff_file_changed">O‘zgargan</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, %3$d ta qo‘shildi, %4$d ta o‘chirildi</string>
+    <string name="transcript_turn_diff_loading">O‘zgargan fayllar yuklanmoqda</string>
+    <string name="transcript_turn_diff_unavailable">Farq mavjud emas</string>
+    <string name="transcript_turn_diff_show_all">Hammasini ko‘rsatish</string>
+    <string name="transcript_turn_diff_show_less">Kamroq ko‘rsatish</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Tayyor</string>
     <string name="transcript_task_not_done_description">Bajarilmagan</string>

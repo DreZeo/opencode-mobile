@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Արտաքին տեսք</string>
+    <string name="settings_appearance_section_appearance">Արտաքին տեսք</string>
+    <string name="settings_appearance_section_text">Տեքստ</string>
+    <string name="settings_appearance_section_motion">Շարժում</string>
     <string name="settings_appearance_mode_header">Ռեժիմ</string>
     <string name="settings_appearance_theme">Թեմա</string>
+    <string name="settings_appearance_preview_user_message">Ինչպե՞ս է հիմա ընթեռնվում նիստի էկրանը։</string>
+    <string name="settings_appearance_preview_assistant_reply">Այս նախադիտումը հետևում է ձեր թեմային, տեքստի չափին և տառատեսակներին։ Ներտողային կոդը, օրինակ՝ %1$s, օգտագործում է կոդի տառատեսակը։</string>
+    <string name="settings_appearance_preview_description">Արտաքին տեսքի նախադիտում՝ %1$s, %2$s թեմա, %3$s տեքստի չափ, %4$s ինտերֆեյսի տառատեսակ, %5$s կոդի տառատեսակ, «Նվազեցնել շարժումը»՝ %6$s։</string>
+    <string name="settings_appearance_text_size">Տեքստի չափ</string>
+    <string name="settings_appearance_text_size_summary">Սանդղակավորում է տեքստը ողջ հավելվածում՝ համակարգի տառատեսակի չափից ելնելով։</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Փոքրացնել տեքստի չափը</string>
+    <string name="settings_appearance_text_size_increase">Մեծացնել տեքստի չափը</string>
+    <string name="settings_appearance_text_size_percentage_label">Տեքստի չափի տոկոսը</string>
+    <string name="settings_appearance_ui_font">Ինտերֆեյսի տառատեսակ</string>
+    <string name="settings_appearance_code_font">Կոդի տառատեսակ</string>
+    <string name="settings_appearance_font_system_default">Համակարգի լռելյայնը</string>
+    <string name="settings_appearance_font_system_monospace">Համակարգի միալայնք տառատեսակ</string>
+    <string name="settings_appearance_reduce_motion">Նվազեցնել շարժումը</string>
+    <string name="settings_appearance_reduce_motion_system">Համակարգ</string>
+    <string name="settings_appearance_reduce_motion_on">Միացված</string>
+    <string name="settings_appearance_reduce_motion_off">Անջատված</string>
+    <string name="settings_appearance_reduce_motion_footer">Համակարգը հետևում է Android-ի «Հեռացնել անիմացիաները» պարամետրին։</string>
+    <string name="settings_appearance_reset">Վերականգնել արտաքին տեսքի լռելյայն կարգավորումները</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Թեմաներ</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Գործիքի յուրաքանչյուր կանչ առանձին տողում է։</string>
     <string name="settings_sessions_verbosity_high_summary">Ցույց են տրվում նաև Shell հրամանների, խմբագրումների և մտքերի մանրամասները։</string>
     <string name="settings_sessions_show_thinking">Ցույց տալ մտածումը</string>
+    <string name="settings_sessions_wrap_code_blocks">Տողադարձել կոդի բլոկները</string>
+    <string name="settings_sessions_transcript_width">Սղագրության լայնությունը</string>
+    <string name="settings_sessions_transcript_width_focused">Կենտրոնացված</string>
+    <string name="settings_sessions_transcript_width_comfortable">Հարմարավետ</string>
+    <string name="settings_sessions_transcript_width_wide">Լայնանկյուն</string>
+    <string name="settings_sessions_show_turn_diffs">Ցույց տալ քայլերի տարբերությունները</string>
     <string name="settings_sessions_new_sessions_header">Նոր նիստեր</string>
     <string name="settings_sessions_server_default">Սերվերի լռելյայնը</string>
     <string name="settings_sessions_default_agent">Լռելյայն գործակալ</string>

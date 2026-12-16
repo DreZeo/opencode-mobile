@@ -253,6 +253,7 @@ object BackgroundWorkSummary {
 internal const val PILL_GLYPH_GAP = 5f
 
 internal val countsStyle: TextStyle
+    @Composable @androidx.compose.runtime.ReadOnlyComposable
     get() = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum")
 
 // MARK: Capsule

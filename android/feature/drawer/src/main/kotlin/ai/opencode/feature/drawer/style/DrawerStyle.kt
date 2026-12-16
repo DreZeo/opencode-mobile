@@ -4,8 +4,10 @@ import ai.opencode.core.tuning.Tunable
 import ai.opencode.core.tuning.TuningStore
 import ai.opencode.core.ui.AppTheme
 import ai.opencode.core.ui.OpenCodeColors
+import ai.opencode.core.ui.LocalOpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconSize
+import ai.opencode.core.ui.OpenCodeTextScale
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
@@ -88,21 +90,28 @@ enum class DrawerTextStyle {
     Title, Title2, Title3, Headline, Body, Callout, Subheadline, Footnote;
 
     /** The style at its own weight. */
+    fun font(scale: OpenCodeTextScale): TextStyle = when (this) {
+        Title -> scale.title1
+        Title2 -> scale.title2
+        Title3 -> scale.title3
+        Headline -> scale.headline
+        Body -> scale.body
+        Callout -> scale.callout
+        Subheadline -> scale.subheadline
+        Footnote -> scale.footnote
+    }
+
     val font: TextStyle
-        get() = when (this) {
-            Title -> OpenCodeTextStyles.title1
-            Title2 -> OpenCodeTextStyles.title2
-            Title3 -> OpenCodeTextStyles.title3
-            Headline -> OpenCodeTextStyles.headline
-            Body -> OpenCodeTextStyles.body
-            Callout -> OpenCodeTextStyles.callout
-            Subheadline -> OpenCodeTextStyles.subheadline
-            Footnote -> OpenCodeTextStyles.footnote
-        }
+        @Composable @ReadOnlyComposable
+        get() = font(LocalOpenCodeTextStyles.current)
 
     /** A heading at this size: Headline is already semibold. */
+    fun heading(scale: OpenCodeTextScale): TextStyle =
+        if (this == Headline) scale.headline else font(scale).copy(fontWeight = FontWeight.SemiBold)
+
     val heading: TextStyle
-        get() = if (this == Headline) OpenCodeTextStyles.headline else font.copy(fontWeight = FontWeight.SemiBold)
+        @Composable @ReadOnlyComposable
+        get() = heading(LocalOpenCodeTextStyles.current)
 }
 
 /**

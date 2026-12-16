@@ -25,6 +25,23 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">ကုဒ်ကို ကူးယူပါ</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="other">%1$d ပြောင်းလဲထားသော ဖိုင်</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">ထည့်မှု %1$d ခု၊ ဖျက်မှု %2$d ခု</string>
+    <string name="transcript_turn_diff_header_description">%1$s၊ %2$s</string>
+    <string name="transcript_turn_diff_file_added">ထည့်ထားသည်</string>
+    <string name="transcript_turn_diff_file_deleted">ဖျက်ထားသည်</string>
+    <string name="transcript_turn_diff_file_modified">ပြင်ဆင်ထားသည်</string>
+    <string name="transcript_turn_diff_file_changed">ပြောင်းလဲထားသည်</string>
+    <string name="transcript_turn_diff_file_description">%1$s၊ %2$s၊ ထည့်မှု %3$d ခု၊ ဖျက်မှု %4$d ခု</string>
+    <string name="transcript_turn_diff_loading">ပြောင်းလဲထားသော ဖိုင်များကို တင်နေသည်</string>
+    <string name="transcript_turn_diff_unavailable">ကွဲပြားချက် မရရှိနိုင်ပါ</string>
+    <string name="transcript_turn_diff_show_all">အားလုံးကို ပြပါ။</string>
+    <string name="transcript_turn_diff_show_less">လျှော့ပြပါ။</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">ပြီးပါပြီ</string>
     <string name="transcript_task_not_done_description">မပြီးသေးပါ</string>

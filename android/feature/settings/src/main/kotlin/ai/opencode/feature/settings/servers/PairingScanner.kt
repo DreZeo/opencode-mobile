@@ -354,6 +354,7 @@ private fun PasteButton(prominent: Boolean, onClick: () -> Unit, content: @Compo
 }
 
 /** Markdown's `code` spans in monospace. */
+@androidx.compose.runtime.Composable
 internal fun inlineCode(text: String): AnnotatedString = buildAnnotatedString {
     text.split('`').forEachIndexed { index, part ->
         if (index % 2 == 1) withStyle(SpanStyle(fontFamily = OpenCodeFonts.monospace, fontWeight = FontWeight.Normal)) { append(part) }

@@ -42,6 +42,7 @@ import ai.opencode.feature.media.MediaPresenter
 import ai.opencode.feature.media.FullscreenViewer
 import ai.opencode.feature.media.FullscreenViewerFeature
 import ai.opencode.feature.media.TranscriptMetrics
+import ai.opencode.feature.media.transcriptColumnWidth
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.session.header.HeaderBlurTunables
@@ -455,9 +456,9 @@ fun SessionView(
                             val placeable = measurable.measure(constraints.copy(maxHeight = room))
                             layout(placeable.width, placeable.height) { placeable.place(0, 0) }
                         }
-                        // The readable column (iOS `readableColumn()`): 720 wide at most, centred.
+                        // The selected readable column, centred.
                         .wrapContentWidth()
-                        .widthIn(max = TranscriptMetrics.readableColumnWidth)
+                        .transcriptColumnWidth()
                         // iOS `ComposerKeyboardStepHold`: the composer glides after a docked IME's unanimated step.
                         .composerKeyboardStepHold()
                         .onSizeChanged { scrollEdgeBridge.composerHeight = with(density) { it.height.toDp().value } }

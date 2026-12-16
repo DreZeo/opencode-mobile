@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Tampilan</string>
+    <string name="settings_appearance_section_appearance">Tampilan</string>
+    <string name="settings_appearance_section_text">Teks</string>
+    <string name="settings_appearance_section_motion">Gerakan</string>
     <string name="settings_appearance_mode_header">Mode</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_preview_user_message">Bagaimana tampilan layar sesi sekarang?</string>
+    <string name="settings_appearance_preview_assistant_reply">Pratinjau ini mengikuti tema, ukuran teks, dan font Anda. Kode sebaris seperti %1$s menggunakan font kode.</string>
+    <string name="settings_appearance_preview_description">Pratinjau tampilan: %1$s, tema %2$s, ukuran teks %3$s, font UI %4$s, font kode %5$s, Kurangi Gerakan %6$s.</string>
+    <string name="settings_appearance_text_size">Ukuran teks</string>
+    <string name="settings_appearance_text_size_summary">Menskalakan teks di seluruh aplikasi di atas ukuran font sistem Anda.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Perkecil ukuran teks</string>
+    <string name="settings_appearance_text_size_increase">Perbesar ukuran teks</string>
+    <string name="settings_appearance_text_size_percentage_label">Persentase ukuran teks</string>
+    <string name="settings_appearance_ui_font">Font UI</string>
+    <string name="settings_appearance_code_font">Font kode</string>
+    <string name="settings_appearance_font_system_default">Bawaan sistem</string>
+    <string name="settings_appearance_font_system_monospace">Monospace sistem</string>
+    <string name="settings_appearance_reduce_motion">Kurangi gerakan</string>
+    <string name="settings_appearance_reduce_motion_system">Sistem</string>
+    <string name="settings_appearance_reduce_motion_on">Aktif</string>
+    <string name="settings_appearance_reduce_motion_off">Nonaktif</string>
+    <string name="settings_appearance_reduce_motion_footer">Sistem mengikuti pengaturan Hapus animasi di Android.</string>
+    <string name="settings_appearance_reset">Atur ulang tampilan ke bawaan</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Tema</string>
@@ -75,6 +97,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Setiap pemanggilan alat mendapat baris sendiri.</string>
     <string name="settings_sessions_verbosity_high_summary">Perintah shell, pengeditan, dan pemikiran juga menampilkan detailnya.</string>
     <string name="settings_sessions_show_thinking">Tampilkan pemikiran</string>
+    <string name="settings_sessions_wrap_code_blocks">Lipat blok kode</string>
+    <string name="settings_sessions_transcript_width">Lebar transkrip</string>
+    <string name="settings_sessions_transcript_width_focused">Fokus</string>
+    <string name="settings_sessions_transcript_width_comfortable">Nyaman</string>
+    <string name="settings_sessions_transcript_width_wide">Lebar</string>
+    <string name="settings_sessions_show_turn_diffs">Tampilkan diff giliran</string>
     <string name="settings_sessions_new_sessions_header">Sesi baru</string>
     <string name="settings_sessions_server_default">Bawaan server</string>
     <string name="settings_sessions_default_agent">Agen bawaan</string>

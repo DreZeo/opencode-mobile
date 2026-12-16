@@ -9,6 +9,7 @@ import ai.opencode.feature.media.LocalAgentFileFolders
 import ai.opencode.feature.media.LocalAgentImageBlock
 import ai.opencode.feature.media.LocalAgentImageSiblings
 import ai.opencode.feature.media.TranscriptMetrics
+import ai.opencode.feature.media.transcriptColumnWidth
 import ai.opencode.feature.media.LinkMenuAction
 import ai.opencode.feature.media.LinkShareSheet
 import ai.opencode.feature.media.LocalAgentFileMarkdown
@@ -117,7 +118,7 @@ private fun AgentFileMarkdownDocument(
                 val block = blocks[index]
                 Column(
                     Modifier
-                        .widthIn(max = TranscriptMetrics.readableColumnWidth)
+                        .transcriptColumnWidth()
                         .fillMaxWidth()
                         .padding(horizontal = TranscriptMetrics.contentGutter),
                 ) {

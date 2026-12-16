@@ -65,6 +65,7 @@
     <string name="server_error_unreachable">Ekki tókst að ná sambandi við OpenCode-netþjóninn</string>
     <string name="server_error_folder_gone">Mappan er ekki lengur til</string>
     <string name="server_error_uploads_unsupported">Þessi netþjónn styður ekki skráaviðhengi. Uppfærðu OpenCode á tölvunni þinni.</string>
+    <string name="server_error_session_diff_unsupported">Þessi netþjónn styður ekki samanburð milli umferða. Uppfærðu OpenCode á tölvunni þinni.</string>
     <string name="server_error_archiving_unsupported">Þessi netþjónn styður ekki vistun í skjalasafn. Uppfærðu OpenCode á tölvunni þinni.</string>
 
     <!-- LocalNetworkPermission.kt -->

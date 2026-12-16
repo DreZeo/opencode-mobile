@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">བཟོ་དབྱིབས</string>
+    <string name="settings_appearance_section_appearance">བཟོ་དབྱིབས།</string>
+    <string name="settings_appearance_section_text">ཡིག་གུ།</string>
+    <string name="settings_appearance_section_motion">གཡོ་འགུལ།</string>
     <string name="settings_appearance_mode_header">ཐབས་ལམ།</string>
     <string name="settings_appearance_theme">བརྗོད༌དོན</string>
+    <string name="settings_appearance_preview_user_message">ད་ལྟོ་ལཱ་ཡུན་གྱི་གསལ་གཞི་གང་འདྲ་མཐོང་ཡི་ཨིན?</string>
+    <string name="settings_appearance_preview_assistant_reply">སྔོན་ལྟ་འདི་ཁྱོད་ཀྱི་བརྗོད་དོན་དང་ཡིག་གུའི་ཚད་དང་ཡིག་གཟུགས་ལུ་རྗེས་སུ་འབྲང་ཡི། %1$s ལྟ་བུའི་གྲལ་ཐིག་ནང་གི་ཨང་རྟགས་གིས་ཨང་རྟགས་ཀྱི་ཡིག་གཟུགས་ལག་ལེན་འཐབ་ཡི།</string>
+    <string name="settings_appearance_preview_description">བཟོ་དབྱིབས་ཀྱི་སྔོན་ལྟ། %1$s, བརྗོད་དོན་ %2$s, ཡིག་གུའི་ཚད་ %3$s, བཀོལ་སྤྱོད་ཀྱི་ཡིག་གཟུགས་ %4$s, ཨང་རྟགས་ཀྱི་ཡིག་གཟུགས་ %5$s, གཡོ་འགུལ་ཉུང་བཟོ་ %6$s.</string>
+    <string name="settings_appearance_text_size">ཡིག་གུའི་ཚད།</string>
+    <string name="settings_appearance_text_size_summary">ཁྱོད་ཀྱི་ལམ་ལུགས་ཀྱི་ཡིག་གཟུགས་ཀྱི་ཚད་ལུ་ཁ་སྐོང་འབད་དེ་གློག་རིམ་ཧྲིལ་པོའི་ཡིག་གུ་ཚད་སྒྲིག་འབད་ཡི།</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">ཡིག་གུའི་ཚད་ཉུང་བཟོ།</string>
+    <string name="settings_appearance_text_size_increase">ཡིག་གུའི་ཚད་མང་བཟོ།</string>
+    <string name="settings_appearance_text_size_percentage_label">ཡིག་གུའི་ཚད་བརྒྱ་ཆ།</string>
+    <string name="settings_appearance_ui_font">བཀོལ་སྤྱོད་ཀྱི་ཡིག་གཟུགས།</string>
+    <string name="settings_appearance_code_font">ཨང་རྟགས་ཀྱི་ཡིག་གཟུགས།</string>
+    <string name="settings_appearance_font_system_default">ལམ་ལུགས་ཀྱི་འཐུས་ཤོར།</string>
+    <string name="settings_appearance_font_system_monospace">ལམ་ལུགས་ཀྱི་མོ་ནོ་སི་པེས།</string>
+    <string name="settings_appearance_reduce_motion">གཡོ་འགུལ་ཉུང་བཟོ།</string>
+    <string name="settings_appearance_reduce_motion_system">ལམ་ལུགས།</string>
+    <string name="settings_appearance_reduce_motion_on">ཨོན།</string>
+    <string name="settings_appearance_reduce_motion_off">ཨོཕ།</string>
+    <string name="settings_appearance_reduce_motion_footer">ལམ་ལུགས་ཀྱིས་ Android གི་གཡོ་འགུལ་རྩ་བསྐྲད་གཏང་བའི་སྒྲིག་སྟངས་ལུ་རྗེས་སུ་འབྲང་ཡི།</string>
+    <string name="settings_appearance_reset">བཟོ་དབྱིབས་འཐུས་ཤོར་ལུ་བསྐྱར་སྒྲིག་འབད།</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">བརྗོད་དོན་ཚུ།</string>
@@ -75,6 +97,12 @@
     <string name="settings_sessions_verbosity_medium_summary">ལག་ཆ་བཀོལ་སྤྱོད་རེ་རེ་ལུ་ རང་སོའི་གྲལ་ཐིག་རེ་ཐོབ་ཨིན།</string>
     <string name="settings_sessions_verbosity_high_summary">Shell བརྡ་བཀོད་དང་ ཞུན་དག་ དེ་ལས་ བསམ་བློ་ཚུ་གི་ཁ་གསལ་ཡང་སྟོནམ་ཨིན།</string>
     <string name="settings_sessions_show_thinking">བསམ་ཤེས་སྟོན།</string>
+    <string name="settings_sessions_wrap_code_blocks">ཨང་རྟགས་ཀྱི་སྡེ་ཚན་བལྟབ།</string>
+    <string name="settings_sessions_transcript_width">ཁ་སླབ་ཡིག་འབེབས་ཀྱི་རྒྱ་ཚད།</string>
+    <string name="settings_sessions_transcript_width_focused">དམིགས་གཏད།</string>
+    <string name="settings_sessions_transcript_width_comfortable">བདེ་སྐྱིད།</string>
+    <string name="settings_sessions_transcript_width_wide">རྒྱ་ཆེ།</string>
+    <string name="settings_sessions_show_turn_diffs">བསྐྱར་འཁོར་གྱི་ཁྱད་པར་སྟོན།</string>
     <string name="settings_sessions_new_sessions_header">ལཱ་ཡུན་གསརཔ་ཚུ།</string>
     <string name="settings_sessions_server_default">སར་བར་གྱི་འཐུས་ཤོར།</string>
     <string name="settings_sessions_default_agent">འཐུས་ཤོར་ལས་ཚབ།</string>

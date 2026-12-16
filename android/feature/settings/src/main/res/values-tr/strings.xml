@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Görünüm</string>
+    <string name="settings_appearance_section_appearance">Görünüm</string>
+    <string name="settings_appearance_section_text">Metin</string>
+    <string name="settings_appearance_section_motion">Hareket</string>
     <string name="settings_appearance_mode_header">Mod</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_preview_user_message">Oturum ekranı şimdi nasıl okunuyor?</string>
+    <string name="settings_appearance_preview_assistant_reply">Bu önizleme temanıza, metin boyutunuza ve yazı tiplerinize uyar. %1$s gibi satır içi kodlar kod yazı tipini kullanır.</string>
+    <string name="settings_appearance_preview_description">Görünüm önizlemesi: %1$s, %2$s teması, %3$s metin boyutu, %4$s arayüz yazı tipi, %5$s kod yazı tipi, Hareketi azalt: %6$s.</string>
+    <string name="settings_appearance_text_size">Metin boyutu</string>
+    <string name="settings_appearance_text_size_summary">Sistem yazı tipi boyutunuza ek olarak uygulama genelindeki metni ölçeklendirir.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Metin boyutunu küçült</string>
+    <string name="settings_appearance_text_size_increase">Metin boyutunu büyüt</string>
+    <string name="settings_appearance_text_size_percentage_label">Metin boyutu yüzdesi</string>
+    <string name="settings_appearance_ui_font">Arayüz yazı tipi</string>
+    <string name="settings_appearance_code_font">Kod yazı tipi</string>
+    <string name="settings_appearance_font_system_default">Sistem varsayılanı</string>
+    <string name="settings_appearance_font_system_monospace">Sistem tek aralıklı</string>
+    <string name="settings_appearance_reduce_motion">Hareketi azalt</string>
+    <string name="settings_appearance_reduce_motion_system">Sistem</string>
+    <string name="settings_appearance_reduce_motion_on">Açık</string>
+    <string name="settings_appearance_reduce_motion_off">Kapalı</string>
+    <string name="settings_appearance_reduce_motion_footer">Sistem, Android\'in “Animasyonları kaldır” ayarını izler.</string>
+    <string name="settings_appearance_reset">Görünümü varsayılana sıfırla</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temalar</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Her araç çağrısı kendi satırında görünür.</string>
     <string name="settings_sessions_verbosity_high_summary">Kabuk komutları, düzenlemeler ve düşünceler de ayrıntılarıyla gösterilir.</string>
     <string name="settings_sessions_show_thinking">Düşünmeyi göster</string>
+    <string name="settings_sessions_wrap_code_blocks">Kod bloklarını kaydır</string>
+    <string name="settings_sessions_transcript_width">Konuşma dökümü genişliği</string>
+    <string name="settings_sessions_transcript_width_focused">Odaklı</string>
+    <string name="settings_sessions_transcript_width_comfortable">Rahat</string>
+    <string name="settings_sessions_transcript_width_wide">Geniş</string>
+    <string name="settings_sessions_show_turn_diffs">Tur farklarını göster</string>
     <string name="settings_sessions_new_sessions_header">Yeni oturumlar</string>
     <string name="settings_sessions_server_default">Sunucu varsayılanı</string>
     <string name="settings_sessions_default_agent">Varsayılan ajan</string>

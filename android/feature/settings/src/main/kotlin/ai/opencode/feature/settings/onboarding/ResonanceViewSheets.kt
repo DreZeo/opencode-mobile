@@ -466,11 +466,13 @@ private fun ResonanceAddressFields(
 /** A field group's hint, or what's wrong in its place. */
 @Composable
 private fun ResonanceManualHint(problem: String?, hint: String, palette: ResonancePalette, top: Dp = 9.dp) {
+    val problemCode = codeSpan(palette.problem)
+    val hintCode = codeSpan(palette.fg2)
     val text = if (problem != null) {
-        resonanceRichText(problem, SpanStyle(), codeSpan(palette.problem))
+        resonanceRichText(problem, SpanStyle(), problemCode)
     } else {
-        remember(hint, palette) {
-            resonanceRichText(hint, SpanStyle(fontWeight = FontWeight.Medium, color = palette.fg2), codeSpan(palette.fg2))
+        remember(hint, palette, hintCode) {
+            resonanceRichText(hint, SpanStyle(fontWeight = FontWeight.Medium, color = palette.fg2), hintCode)
         }
     }
     Text(

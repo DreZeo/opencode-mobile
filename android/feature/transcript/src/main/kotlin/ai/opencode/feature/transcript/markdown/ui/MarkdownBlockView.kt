@@ -1,6 +1,8 @@
 package ai.opencode.feature.transcript.markdown.ui
 
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeMinTapTarget
 import ai.opencode.core.ui.OpenCodeTextStyles
@@ -45,6 +47,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -97,15 +101,29 @@ fun MarkdownBlockView(
     val grown = arrivals.filter { it.offset > 0 }
     val inList = LocalTranscriptReplySelection.current != null
     val selection = if (selectionItemID != null && inList) TranscriptSelectionLeafKey(selectionItemID, block.id) else null
+    val wrapCodeBlocks by remember { shared(SharedKeys.wrapCodeBlocks).flow }.collectAsState()
     // File cards carry their own gap: none shows for a file that isn't there.
     val spaced = if (block.kind is Kind.Files) modifier else modifier.padding(top = gap)
     Column(spaced.fillMaxWidth().arrivalFade(whole, reveal)) {
-        BlockContent(block.kind, grown, isGrowingTail, selection, gap)
+        BlockContent(block.kind, grown, isGrowingTail, selection, gap, wrapCodeBlocks)
     }
 }
 
+/** How a fenced code block lays out under the Wrap Code Blocks preference. */
+internal data class CodeBlockLayout(val wraps: Boolean, val scrolls: Boolean)
+
+internal fun codeBlockLayout(wrapCodeBlocks: Boolean): CodeBlockLayout =
+    CodeBlockLayout(wraps = wrapCodeBlocks, scrolls = !wrapCodeBlocks)
+
 @Composable
-private fun BlockContent(kind: Kind, grown: List<TranscriptTextReveal.Arrival>, isGrowingTail: Boolean, selection: TranscriptSelectionLeafKey?, gap: Dp) {
+private fun BlockContent(
+    kind: Kind,
+    grown: List<TranscriptTextReveal.Arrival>,
+    isGrowingTail: Boolean,
+    selection: TranscriptSelectionLeafKey?,
+    gap: Dp,
+    wrapCodeBlocks: Boolean,
+) {
     val style = currentMarkdownStyle()
     val colors = style.colors
     val context = LocalTranscriptRowContext.current
@@ -154,19 +172,25 @@ private fun BlockContent(kind: Kind, grown: List<TranscriptTextReveal.Arrival>, 
             val firstLineEnd = remember { mutableIntStateOf(0) }
             val firstLineBottom = remember { mutableFloatStateOf(Float.MAX_VALUE) }
             val copyButtonRoom = OpenCodeMinTapTarget - TranscriptBandStyle.horizontalPadding
+            val codeLayout = codeBlockLayout(wrapCodeBlocks)
             MarkdownBand(
                 bandModifier = drag,
                 action = { CodeCopyButton(source, { firstLineBottom.floatValue }) { send(TranscriptAction.CopyTextTapped(it)) } },
+                scrolls = codeLayout.scrolls,
             ) {
                 QuoteSelectionContainer(kind, inReply = selection != null) {
                     ArrivingText(
-                        text, grown, MarkdownStyle.codeTextStyle(style.tuning.codeLeading), colors.text,
+                        text, grown, style.codeTextStyle(style.tuning.codeLeading), colors.text,
                         modifier = Modifier.layout { measurable, constraints ->
                             val placeable = measurable.measure(constraints)
-                            val width = maxOf(placeable.width, firstLineEnd.intValue + copyButtonRoom.roundToPx())
+                            val width = if (codeLayout.wraps) {
+                                placeable.width
+                            } else {
+                                maxOf(placeable.width, firstLineEnd.intValue + copyButtonRoom.roundToPx())
+                            }
                             layout(width, placeable.height) { placeable.place(0, 0) }
                         },
-                        softWrap = false, selectionKey = selection,
+                        softWrap = codeLayout.wraps, selectionKey = selection,
                         onTextLayout = {
                             firstLineEnd.intValue = it.getLineRight(0).roundToInt()
                             // The only line sits centred in the block, so the whole corner is covered.
@@ -228,7 +252,7 @@ private fun BlockText(
         isGrowing = isGrowingTail,
     )
     val shownInline = checkedFileLinks(inline)
-    val presented = remember(shownInline, options, sessionLinks.targets, style.colors, density, siteIcon, linkRevision) {
+    val presented = remember(shownInline, options, sessionLinks.targets, style.colors, style.textScale, density, siteIcon, linkRevision) {
         MarkdownPresentation.present(shownInline, options, style, sessionLinks.targets, density, listener, siteIcon)
     }
     QuoteSelectionContainer(kind, inReply = selection != null, modifier) {

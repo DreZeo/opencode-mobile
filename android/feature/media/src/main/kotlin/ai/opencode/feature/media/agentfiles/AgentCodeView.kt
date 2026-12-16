@@ -43,12 +43,6 @@ private val FocusLineBackground = Color(red = 1f, green = 0.8f, blue = 0f, alpha
 /** The widest a line lays out unwrapped. */
 private val MaxUnwrappedWidth: Dp = 16_384.dp
 
-/** Subheadline, monospaced. */
-private val NumberedCodeStyle: TextStyle = OpenCodeTextStyles.subheadline.copy(fontFamily = OpenCodeFonts.monospace)
-
-/** Footnote 13, monospaced. */
-private val LazyCodeStyle: TextStyle = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace)
-
 /**
  * Highlighted source with line numbers for small files, or a lazy unnumbered list of lines for
  * large ones. Lines scroll sideways together, or wrap; a `path:42` reference opens centred on line
@@ -57,7 +51,8 @@ private val LazyCodeStyle: TextStyle = OpenCodeTextStyles.footnote.copy(fontFami
 @Composable
 fun AgentCodeView(document: AgentTextDocument, wrapsLines: Boolean, modifier: Modifier = Modifier) {
     val numbered = !document.usesLazyTextView
-    val style = if (numbered) NumberedCodeStyle else LazyCodeStyle
+    val mono = OpenCodeFonts.monospace
+    val style = if (numbered) OpenCodeTextStyles.subheadline.copy(fontFamily = mono) else OpenCodeTextStyles.footnote.copy(fontFamily = mono)
     val palette = SyntaxHighlighter.Palette.current
     val colors = OpenCodeTheme.colors
     val textStyle = style.copy(color = colors.text)

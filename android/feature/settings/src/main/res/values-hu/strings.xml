@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Megjelenés</string>
+    <string name="settings_appearance_section_appearance">Megjelenés</string>
+    <string name="settings_appearance_section_text">Szöveg</string>
+    <string name="settings_appearance_section_motion">Mozgás</string>
     <string name="settings_appearance_mode_header">Mód</string>
     <string name="settings_appearance_theme">Téma</string>
+    <string name="settings_appearance_preview_user_message">Hogyan olvasható most a munkamenet képernyője?</string>
+    <string name="settings_appearance_preview_assistant_reply">Ez az előnézet követi a témáját, a szövegméretet és a betűtípusokat. A beágyazott kód, például %1$s, a kódbetűtípust használja.</string>
+    <string name="settings_appearance_preview_description">Megjelenés előnézete: %1$s, %2$s téma, %3$s szövegméret, %4$s felületi betűtípus, %5$s kódbetűtípus, mozgáscsökkentés: %6$s.</string>
+    <string name="settings_appearance_text_size">Szövegméret</string>
+    <string name="settings_appearance_text_size_summary">A rendszer betűméretére építve méretezi a szöveget az egész alkalmazásban.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Szövegméret csökkentése</string>
+    <string name="settings_appearance_text_size_increase">Szövegméret növelése</string>
+    <string name="settings_appearance_text_size_percentage_label">Szövegméret százaléka</string>
+    <string name="settings_appearance_ui_font">Felületi betűtípus</string>
+    <string name="settings_appearance_code_font">Kódbetűtípus</string>
+    <string name="settings_appearance_font_system_default">Rendszer alapértelmezése</string>
+    <string name="settings_appearance_font_system_monospace">Rendszer monospace</string>
+    <string name="settings_appearance_reduce_motion">Mozgás csökkentése</string>
+    <string name="settings_appearance_reduce_motion_system">Rendszer</string>
+    <string name="settings_appearance_reduce_motion_on">Bekapcsolva</string>
+    <string name="settings_appearance_reduce_motion_off">Kikapcsolva</string>
+    <string name="settings_appearance_reduce_motion_footer">A Rendszer az Android „Animációk eltávolítása” beállítását követi.</string>
+    <string name="settings_appearance_reset">Megjelenés visszaállítása alapértelmezettre</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Témák</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Minden eszközhívás külön sort kap.</string>
     <string name="settings_sessions_verbosity_high_summary">A shell parancsok, szerkesztések és gondolatok részletei is megjelennek.</string>
     <string name="settings_sessions_show_thinking">Gondolkodás megjelenítése</string>
+    <string name="settings_sessions_wrap_code_blocks">Kódblokkok sortördelése</string>
+    <string name="settings_sessions_transcript_width">Átirat szélessége</string>
+    <string name="settings_sessions_transcript_width_focused">Fókuszált</string>
+    <string name="settings_sessions_transcript_width_comfortable">Kényelmes</string>
+    <string name="settings_sessions_transcript_width_wide">Széles</string>
+    <string name="settings_sessions_show_turn_diffs">Körök közti eltérések megjelenítése</string>
     <string name="settings_sessions_new_sessions_header">Új munkamenetek</string>
     <string name="settings_sessions_server_default">Kiszolgáló alapértelmezése</string>
     <string name="settings_sessions_default_agent">Alapértelmezett ügynök</string>

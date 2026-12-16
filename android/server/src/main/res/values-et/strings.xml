@@ -65,6 +65,7 @@
     <string name="server_error_unreachable">OpenCode\'i serveriga ei saanud ühendust</string>
     <string name="server_error_folder_gone">Kausta pole enam</string>
     <string name="server_error_uploads_unsupported">See server ei toeta failimanuseid. Uuenda arvutis OpenCode\'i.</string>
+    <string name="server_error_session_diff_unsupported">See server ei toeta voorude diffe. Uuenda oma arvutis OpenCode\'i.</string>
     <string name="server_error_archiving_unsupported">See server ei toeta arhiveerimist. Uuenda OpenCode\'i oma arvutis.</string>
 
     <!-- LocalNetworkPermission.kt -->

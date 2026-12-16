@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Útsjónd</string>
+    <string name="settings_appearance_section_appearance">Útsjónd</string>
+    <string name="settings_appearance_section_text">Tekstur</string>
+    <string name="settings_appearance_section_motion">Rørsla</string>
     <string name="settings_appearance_mode_header">Støða</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_preview_user_message">Hvussu sær setuskíggin út nú?</string>
+    <string name="settings_appearance_preview_assistant_reply">Henda forskoðanin fylgir temanum, tekststøddini og skriftunum hjá tær. Innlinjukoda, sum %1$s, brúkar koduskriftina.</string>
+    <string name="settings_appearance_preview_description">Forskoðan av útsjónd: %1$s, %2$s tema, %3$s tekststødd, %4$s brúkaramótsskrift, %5$s koduskrift, Minka rørslu %6$s.</string>
+    <string name="settings_appearance_text_size">Tekststødd</string>
+    <string name="settings_appearance_text_size_summary">Skalerar tekstin í øllum forritinum ofan á skriftstøddina hjá skipanini.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Minka tekststøddina</string>
+    <string name="settings_appearance_text_size_increase">Øk tekststøddina</string>
+    <string name="settings_appearance_text_size_percentage_label">Tekststødd í prosent</string>
+    <string name="settings_appearance_ui_font">Brúkaramótsskrift</string>
+    <string name="settings_appearance_code_font">Koduskrift</string>
+    <string name="settings_appearance_font_system_default">Forsett hjá skipanini</string>
+    <string name="settings_appearance_font_system_monospace">Monospace hjá skipanini</string>
+    <string name="settings_appearance_reduce_motion">Minka rørslu</string>
+    <string name="settings_appearance_reduce_motion_system">Skipan</string>
+    <string name="settings_appearance_reduce_motion_on">Kveikt</string>
+    <string name="settings_appearance_reduce_motion_off">Sløkt</string>
+    <string name="settings_appearance_reduce_motion_footer">Skipan fylgir Android-innstillingini “Tak animatiónir burtur”.</string>
+    <string name="settings_appearance_reset">Set útsjónd aftur til forset</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temu</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Hvørt tólkall fær sína egnu linju.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell-skipanir, rættingar og tankar vísa eisini smálutirnar.</string>
     <string name="settings_sessions_show_thinking">Vís hugsan</string>
+    <string name="settings_sessions_wrap_code_blocks">Umbrót kodublokkar</string>
+    <string name="settings_sessions_transcript_width">Breidd á samrøðuteksti</string>
+    <string name="settings_sessions_transcript_width_focused">Fokuserað</string>
+    <string name="settings_sessions_transcript_width_comfortable">Behagalig</string>
+    <string name="settings_sessions_transcript_width_wide">Víðvinkul</string>
+    <string name="settings_sessions_show_turn_diffs">Vís umfarsmunir</string>
     <string name="settings_sessions_new_sessions_header">Nýggjar setur</string>
     <string name="settings_sessions_server_default">Forsett hjá ambætara</string>
     <string name="settings_sessions_default_agent">Forsettur agentur</string>

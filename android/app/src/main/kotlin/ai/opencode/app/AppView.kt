@@ -118,6 +118,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -419,7 +420,9 @@ private fun PairingActionButton(
  * The pairing buttons' label. Semibold, a step above the desktop's medium button text: on these
  * full-width buttons, the screen's two main actions, medium read as softer than the copy above.
  */
-private val PairingActionLabel get() = OpenCodeTextStyles.callout.copy(fontWeight = FontWeight.SemiBold)
+private val PairingActionLabel: TextStyle
+    @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable
+    get() = OpenCodeTextStyles.callout.copy(fontWeight = FontWeight.SemiBold)
 
 @Composable
 private fun SavedServerList(store: StoreOf<AppFeature.State, AppFeature.Action>, servers: List<OpenCodeServer>) {
@@ -528,6 +531,7 @@ private fun serverRowDetail(server: OpenCodeServer, lastUsedID: String?): String
 }
 
 /** Local messages format commands as `code`; render that instead of backticks. */
+@Composable
 private fun formatted(message: String): AnnotatedString = buildAnnotatedString {
     val parts = message.split('`')
     // An unmatched backtick stays literal.

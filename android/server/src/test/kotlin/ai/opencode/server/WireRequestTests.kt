@@ -115,6 +115,31 @@ class WireRequestTests {
     }
 
     @Test
+    fun sessionDiffRequestsFromAndClassifiesBareRouteMisses() = runTest {
+        val body = """{"data":[{"file":"src/Main.kt","patch":"@@ -1 +1 @@\n-old\n+new","additions":1,"deletions":1,"status":"modified"}]}"""
+        withFixture(WireFixture { Reply.Json(200, body) }) { fixture ->
+            val files = OpenCodeClient.liveValue.sessionDiff(fixture.server, "ses_1", "msg_1")
+            assertEquals("src/Main.kt", files.single().file)
+            assertEquals(1, files.single().additions)
+            val request = fixture.requests.single()
+            assertEquals("GET /api/session/ses_1/diff", request.route)
+            assertEquals(listOf("from" to "msg_1"), request.queryItems)
+        }
+        for (status in listOf(404, 405)) {
+            withFixture(WireFixture { Reply.status(status) }) { fixture ->
+                val error = expectClientError { OpenCodeClient.liveValue.sessionDiff(fixture.server, "ses_1", "msg_1") }
+                assertTrue(error.isUnsupported)
+                assertEquals(status, error.statusCode)
+            }
+        }
+        withFixture(WireFixture { Reply.Json(404, """{"_tag":"MessageNotFoundError","message":"Message not found"}""") }) { fixture ->
+            val error = expectClientError { OpenCodeClient.liveValue.sessionDiff(fixture.server, "ses_1", "msg_1") }
+            assertFalse(error.isUnsupported)
+            assertEquals(404, error.statusCode)
+        }
+    }
+
+    @Test
     fun pushRegistrationSendsTheCallbackAndReadsTheServerKey() = runTest {
         withFixture(WireFixture { Reply.Json(200, """{"data":{"publicKey":"server-public"}}""") }) { fixture ->
             val url = "https://relay.example/v2/notify/sealed"

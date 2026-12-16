@@ -20,6 +20,8 @@ import ai.opencode.feature.media.CachedImage
 import ai.opencode.feature.media.LocalMediaPresenter
 import ai.opencode.feature.media.MermaidTheme
 import ai.opencode.feature.media.TranscriptMetrics
+import ai.opencode.feature.media.rememberTranscriptColumnWidth
+import ai.opencode.feature.media.transcriptColumnWidth
 import ai.opencode.feature.media.mediaZoomSource
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
@@ -313,7 +315,7 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
             pager = pager,
             counts = tabs.associateWith { SessionMedia.filtered(all, it).size },
             onPick = pickTab,
-            modifier = Modifier.align(Alignment.CenterHorizontally).widthIn(max = TranscriptMetrics.readableColumnWidth),
+            modifier = Modifier.align(Alignment.CenterHorizontally).transcriptColumnWidth(),
         )
         HorizontalPager(
             state = pager,
@@ -330,7 +332,8 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
             val shown = remember(all, pageFilter) { SessionMedia.filtered(all, pageFilter) }
             BoxWithConstraints(Modifier.fillMaxSize().testTag("session-media-page-${pageFilter.id}")) {
                 val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-                val side = ((maxWidth - TranscriptMetrics.readableColumnWidth) / 2).coerceAtLeast(0.dp)
+                val columnWidth = rememberTranscriptColumnWidth()
+                val side = if (columnWidth == null) 0.dp else ((maxWidth - columnWidth) / 2).coerceAtLeast(0.dp)
                 if (pageFilter == SessionMedia.Filter.media && shown.isNotEmpty()) {
                     // One list of months for both layouts: the same items in the same order.
                     val months = remember(shown, now) { SessionMedia.months(shown, now) }

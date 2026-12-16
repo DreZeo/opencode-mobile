@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">उपस्थिति</string>
+    <string name="settings_appearance_section_appearance">उपस्थिति</string>
+    <string name="settings_appearance_section_text">टेक्स्ट</string>
+    <string name="settings_appearance_section_motion">मोशन</string>
     <string name="settings_appearance_mode_header">मोड</string>
     <string name="settings_appearance_theme">थीम</string>
+    <string name="settings_appearance_preview_user_message">अभी सेशन स्क्रीन पढ़ने में कैसी लगती है?</string>
+    <string name="settings_appearance_preview_assistant_reply">यह पूर्वावलोकन आपकी थीम, टेक्स्ट आकार और फ़ॉन्ट के अनुसार दिखता है। %1$s जैसा इनलाइन कोड कोड फ़ॉन्ट का उपयोग करता है।</string>
+    <string name="settings_appearance_preview_description">उपस्थिति पूर्वावलोकन: %1$s, %2$s थीम, %3$s टेक्स्ट आकार, %4$s UI फ़ॉन्ट, %5$s कोड फ़ॉन्ट, मोशन कम करें %6$s।</string>
+    <string name="settings_appearance_text_size">टेक्स्ट आकार</string>
+    <string name="settings_appearance_text_size_summary">सिस्टम फ़ॉन्ट आकार के अतिरिक्त पूरे ऐप में टेक्स्ट को स्केल करता है।</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">टेक्स्ट का आकार घटाएँ</string>
+    <string name="settings_appearance_text_size_increase">टेक्स्ट का आकार बढ़ाएँ</string>
+    <string name="settings_appearance_text_size_percentage_label">टेक्स्ट आकार का प्रतिशत</string>
+    <string name="settings_appearance_ui_font">UI फ़ॉन्ट</string>
+    <string name="settings_appearance_code_font">कोड फ़ॉन्ट</string>
+    <string name="settings_appearance_font_system_default">सिस्टम का डिफ़ॉल्ट</string>
+    <string name="settings_appearance_font_system_monospace">सिस्टम मोनोस्पेस</string>
+    <string name="settings_appearance_reduce_motion">मोशन कम करें</string>
+    <string name="settings_appearance_reduce_motion_system">सिस्टम</string>
+    <string name="settings_appearance_reduce_motion_on">चालू</string>
+    <string name="settings_appearance_reduce_motion_off">बंद</string>
+    <string name="settings_appearance_reduce_motion_footer">सिस्टम Android की “एनिमेशन हटाएँ” सेटिंग का पालन करता है।</string>
+    <string name="settings_appearance_reset">उपस्थिति को डिफ़ॉल्ट पर रीसेट करें</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">थीम</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">हर टूल कॉल को अपनी अलग पंक्ति मिलती है।</string>
     <string name="settings_sessions_verbosity_high_summary">शेल कमांड, संपादन और विचारों का विवरण भी दिखता है।</string>
     <string name="settings_sessions_show_thinking">विचार दिखाएँ</string>
+    <string name="settings_sessions_wrap_code_blocks">कोड ब्लॉक रैप करें</string>
+    <string name="settings_sessions_transcript_width">बातचीत के टेक्स्ट की चौड़ाई</string>
+    <string name="settings_sessions_transcript_width_focused">फ़ोकस्ड</string>
+    <string name="settings_sessions_transcript_width_comfortable">आरामदायक</string>
+    <string name="settings_sessions_transcript_width_wide">वाइड</string>
+    <string name="settings_sessions_show_turn_diffs">टर्न डिफ़ दिखाएँ</string>
     <string name="settings_sessions_new_sessions_header">नए सेशन</string>
     <string name="settings_sessions_server_default">सर्वर का डिफ़ॉल्ट</string>
     <string name="settings_sessions_default_agent">डिफ़ॉल्ट एजेंट</string>

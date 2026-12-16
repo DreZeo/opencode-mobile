@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">모양</string>
+    <string name="settings_appearance_section_appearance">모양</string>
+    <string name="settings_appearance_section_text">텍스트</string>
+    <string name="settings_appearance_section_motion">동작</string>
     <string name="settings_appearance_mode_header">모드</string>
     <string name="settings_appearance_theme">테마</string>
+    <string name="settings_appearance_preview_user_message">세션 화면은 지금 어떻게 보이나요?</string>
+    <string name="settings_appearance_preview_assistant_reply">이 미리보기는 테마, 텍스트 크기, 글꼴 설정을 따릅니다. %1$s 같은 인라인 코드는 코드 글꼴을 사용합니다.</string>
+    <string name="settings_appearance_preview_description">모양 미리보기: %1$s, %2$s 테마, %3$s 텍스트 크기, %4$s UI 글꼴, %5$s 코드 글꼴, 동작 줄이기 %6$s.</string>
+    <string name="settings_appearance_text_size">텍스트 크기</string>
+    <string name="settings_appearance_text_size_summary">시스템 글꼴 크기를 기준으로 앱 전체의 텍스트 크기를 조절합니다.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">텍스트 크기 줄이기</string>
+    <string name="settings_appearance_text_size_increase">텍스트 크기 키우기</string>
+    <string name="settings_appearance_text_size_percentage_label">텍스트 크기 비율</string>
+    <string name="settings_appearance_ui_font">UI 글꼴</string>
+    <string name="settings_appearance_code_font">코드 글꼴</string>
+    <string name="settings_appearance_font_system_default">시스템 기본값</string>
+    <string name="settings_appearance_font_system_monospace">시스템 고정폭</string>
+    <string name="settings_appearance_reduce_motion">동작 줄이기</string>
+    <string name="settings_appearance_reduce_motion_system">시스템</string>
+    <string name="settings_appearance_reduce_motion_on">켜기</string>
+    <string name="settings_appearance_reduce_motion_off">끄기</string>
+    <string name="settings_appearance_reduce_motion_footer">시스템은 Android의 애니메이션 제거 설정을 따릅니다.</string>
+    <string name="settings_appearance_reset">모양을 기본값으로 초기화</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">테마</string>
@@ -75,6 +97,12 @@
     <string name="settings_sessions_verbosity_medium_summary">각 도구 호출이 한 줄씩 표시돼요.</string>
     <string name="settings_sessions_verbosity_high_summary">셸 명령어, 편집, 생각의 세부 정보도 표시돼요.</string>
     <string name="settings_sessions_show_thinking">생각 과정 표시</string>
+    <string name="settings_sessions_wrap_code_blocks">코드 블록 자동 줄바꿈</string>
+    <string name="settings_sessions_transcript_width">대화 기록 너비</string>
+    <string name="settings_sessions_transcript_width_focused">집중</string>
+    <string name="settings_sessions_transcript_width_comfortable">편안함</string>
+    <string name="settings_sessions_transcript_width_wide">광각</string>
+    <string name="settings_sessions_show_turn_diffs">턴별 변경 사항 표시</string>
     <string name="settings_sessions_new_sessions_header">새 세션</string>
     <string name="settings_sessions_server_default">서버 기본값</string>
     <string name="settings_sessions_default_agent">기본 에이전트</string>

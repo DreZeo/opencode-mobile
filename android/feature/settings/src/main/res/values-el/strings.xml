@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Εμφάνιση</string>
+    <string name="settings_appearance_section_appearance">Εμφάνιση</string>
+    <string name="settings_appearance_section_text">Κείμενο</string>
+    <string name="settings_appearance_section_motion">Κίνηση</string>
     <string name="settings_appearance_mode_header">Λειτουργία</string>
     <string name="settings_appearance_theme">Θέμα</string>
+    <string name="settings_appearance_preview_user_message">Πώς φαίνεται τώρα η οθόνη της συνεδρίας;</string>
+    <string name="settings_appearance_preview_assistant_reply">Αυτή η προεπισκόπηση ακολουθεί το θέμα, το μέγεθος κειμένου και τις γραμματοσειρές σας. Ο ενσωματωμένος κώδικας, όπως %1$s, χρησιμοποιεί τη γραμματοσειρά κώδικα.</string>
+    <string name="settings_appearance_preview_description">Προεπισκόπηση εμφάνισης: %1$s, θέμα %2$s, μέγεθος κειμένου %3$s, γραμματοσειρά UI %4$s, γραμματοσειρά κώδικα %5$s, μείωση κίνησης %6$s.</string>
+    <string name="settings_appearance_text_size">Μέγεθος κειμένου</string>
+    <string name="settings_appearance_text_size_summary">Κλιμακώνει το κείμενο σε όλη την εφαρμογή επιπλέον του μεγέθους γραμματοσειράς του συστήματος.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Μείωση μεγέθους κειμένου</string>
+    <string name="settings_appearance_text_size_increase">Αύξηση μεγέθους κειμένου</string>
+    <string name="settings_appearance_text_size_percentage_label">Ποσοστό μεγέθους κειμένου</string>
+    <string name="settings_appearance_ui_font">Γραμματοσειρά UI</string>
+    <string name="settings_appearance_code_font">Γραμματοσειρά κώδικα</string>
+    <string name="settings_appearance_font_system_default">Προεπιλογή συστήματος</string>
+    <string name="settings_appearance_font_system_monospace">Σταθερού πλάτους συστήματος</string>
+    <string name="settings_appearance_reduce_motion">Μείωση κίνησης</string>
+    <string name="settings_appearance_reduce_motion_system">Σύστημα</string>
+    <string name="settings_appearance_reduce_motion_on">Ενεργό</string>
+    <string name="settings_appearance_reduce_motion_off">Ανενεργό</string>
+    <string name="settings_appearance_reduce_motion_footer">Το Σύστημα ακολουθεί τη ρύθμιση «Κατάργηση κινήσεων» του Android.</string>
+    <string name="settings_appearance_reset">Επαναφορά εμφάνισης στις προεπιλογές</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Θέματα</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Κάθε κλήση εργαλείου έχει τη δική της γραμμή.</string>
     <string name="settings_sessions_verbosity_high_summary">Εμφανίζονται επίσης λεπτομέρειες για εντολές κελύφους, επεξεργασίες και σκέψεις.</string>
     <string name="settings_sessions_show_thinking">Εμφάνιση σκέψης</string>
+    <string name="settings_sessions_wrap_code_blocks">Αναδίπλωση μπλοκ κώδικα</string>
+    <string name="settings_sessions_transcript_width">Πλάτος καταγραφής συνομιλίας</string>
+    <string name="settings_sessions_transcript_width_focused">Εστιασμένος</string>
+    <string name="settings_sessions_transcript_width_comfortable">Άνετος</string>
+    <string name="settings_sessions_transcript_width_wide">Ευρυγώνιος</string>
+    <string name="settings_sessions_show_turn_diffs">Εμφάνιση διαφορών γύρων</string>
     <string name="settings_sessions_new_sessions_header">Νέες συνεδρίες</string>
     <string name="settings_sessions_server_default">Προεπιλογή διακομιστή</string>
     <string name="settings_sessions_default_agent">Προεπιλεγμένος πράκτορας</string>

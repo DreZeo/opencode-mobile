@@ -98,6 +98,7 @@ internal fun SessionFeature.reducePendingInputs(state: State, action: Action): R
             var next = state.copy(
                 queuedInputs = state.queuedInputs.toMutableList().also { it[index] = it[index].copy(delivery = OpenCodeDelivery.Steer) },
             )
+            if (state.isRunning) next = next.recordingSteerOrigin(id)
             haptics.play(Haptic.tap)
             val precedingIDs = pendingPredecessors(next)
             val precedingMessages = SessionFeature.windowMessageIDs(next.items)
@@ -640,8 +641,9 @@ private fun showEnqueued(input: OpenCodePendingInput, state: State): State {
     // the transcript now, ahead of Working, rather than waiting below Working as steering for the
     // delivery a moment later.
     if (!state.isRunning) return appendDelivered(input, state)
-    val epoch = state.nextPromptRequestEpoch + 1
-    var next = state.copy(queuedInputs = state.queuedInputs + input, nextPromptRequestEpoch = epoch)
+    val base = if (input.delivery == OpenCodeDelivery.Steer) state.recordingSteerOrigin(id) else state
+    val epoch = base.nextPromptRequestEpoch + 1
+    var next = base.copy(queuedInputs = base.queuedInputs + input, nextPromptRequestEpoch = epoch)
     next = next.copy(
         pendingPromptPositions = next.pendingPromptPositions + (
             id to State.PendingPromptPosition(
@@ -668,15 +670,16 @@ private fun promoteDelivered(id: String, state: State): State {
 /** A delivered message's rows as the server's decoder names them, at the transcript's end; kept like a per-message echo until a page has it. */
 private fun appendDelivered(input: OpenCodePendingInput, state: State): State {
     val id = input.id
-    val localImages = state.queuedInputImages[id]
+    val base = if (state.isRunning && input.delivery == OpenCodeDelivery.Steer) state.recordingSteerOrigin(id) else state
+    val localImages = base.queuedInputImages[id]
     val rows = SessionFeature.promptRows(
         messageID = id, text = input.text, source = input.source,
         images = localImages?.takeIf { it.isNotEmpty() } ?: input.images,
         fileReferences = input.files, inlineFiles = input.inlineFiles, quotes = input.quotes,
     )
-    if (rows.isEmpty()) return state
-    val previousFirstID = state.visibleItems.firstOrNull()?.id
-    var next = state.copy(items = state.items + rows).retainRenderedWindowStart(previousFirstID).pinBrowsingWindowIfNeeded()
+    if (rows.isEmpty()) return base
+    val previousFirstID = base.visibleItems.firstOrNull()?.id
+    var next = base.copy(items = base.items + rows).retainRenderedWindowStart(previousFirstID).pinBrowsingWindowIfNeeded()
     next = reconcilePromptEchoes(rows, next)
     return next.copy(echoedPromptIDs = next.echoedPromptIDs + id)
 }

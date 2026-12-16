@@ -27,6 +27,25 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Kopēt kodu</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="zero">%1$d mainītu failu</item>
+        <item quantity="one">%1$d mainīts fails</item>
+        <item quantity="other">%1$d mainīti faili</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d papildinājumi, %2$d dzēsumi</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Pievienots</string>
+    <string name="transcript_turn_diff_file_deleted">Dzēsts</string>
+    <string name="transcript_turn_diff_file_modified">Mainīts</string>
+    <string name="transcript_turn_diff_file_changed">Izmainīts</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, %3$d papildinājumi, %4$d dzēsumi</string>
+    <string name="transcript_turn_diff_loading">Ielādē mainītos failus</string>
+    <string name="transcript_turn_diff_unavailable">Atšķirības nav pieejamas</string>
+    <string name="transcript_turn_diff_show_all">Rādīt visas</string>
+    <string name="transcript_turn_diff_show_less">Rādīt mazāk</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Gatavs</string>
     <string name="transcript_task_not_done_description">Nav gatavs</string>

@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Ulkonäkö</string>
+    <string name="settings_appearance_section_appearance">Ulkonäkö</string>
+    <string name="settings_appearance_section_text">Teksti</string>
+    <string name="settings_appearance_section_motion">Liike</string>
     <string name="settings_appearance_mode_header">Tila</string>
     <string name="settings_appearance_theme">Teema</string>
+    <string name="settings_appearance_preview_user_message">Miltä istunnon näkymä näyttää nyt?</string>
+    <string name="settings_appearance_preview_assistant_reply">Tämä esikatselu noudattaa teemaasi, tekstikokoasi ja fonttejasi. Tekstin seassa oleva koodi, kuten %1$s, käyttää koodifonttia.</string>
+    <string name="settings_appearance_preview_description">Ulkonäön esikatselu: %1$s, teema: %2$s, tekstikoko: %3$s, käyttöliittymäfontti: %4$s, koodifontti: %5$s, Vähennä liikettä: %6$s.</string>
+    <string name="settings_appearance_text_size">Tekstikoko</string>
+    <string name="settings_appearance_text_size_summary">Skaalaa sovelluksen tekstiä järjestelmän fonttikoon lisäksi.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Pienennä tekstikokoa</string>
+    <string name="settings_appearance_text_size_increase">Suurenna tekstikokoa</string>
+    <string name="settings_appearance_text_size_percentage_label">Tekstikoko prosentteina</string>
+    <string name="settings_appearance_ui_font">Käyttöliittymäfontti</string>
+    <string name="settings_appearance_code_font">Koodifontti</string>
+    <string name="settings_appearance_font_system_default">Järjestelmän oletus</string>
+    <string name="settings_appearance_font_system_monospace">Järjestelmän tasaleveä</string>
+    <string name="settings_appearance_reduce_motion">Vähennä liikettä</string>
+    <string name="settings_appearance_reduce_motion_system">Järjestelmä</string>
+    <string name="settings_appearance_reduce_motion_on">Käytössä</string>
+    <string name="settings_appearance_reduce_motion_off">Pois käytöstä</string>
+    <string name="settings_appearance_reduce_motion_footer">Järjestelmä noudattaa Androidin asetusta Poista animaatiot.</string>
+    <string name="settings_appearance_reset">Palauta ulkonäkö oletuksiin</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Teemat</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Jokainen työkalukutsu näkyy omalla rivillään.</string>
     <string name="settings_sessions_verbosity_high_summary">Myös shell-komentojen, muokkausten ja ajatusten tiedot näkyvät.</string>
     <string name="settings_sessions_show_thinking">Näytä pohdinta</string>
+    <string name="settings_sessions_wrap_code_blocks">Rivitä koodilohkot</string>
+    <string name="settings_sessions_transcript_width">Keskustelulokin leveys</string>
+    <string name="settings_sessions_transcript_width_focused">Keskitetty</string>
+    <string name="settings_sessions_transcript_width_comfortable">Mukava</string>
+    <string name="settings_sessions_transcript_width_wide">Laajakulma</string>
+    <string name="settings_sessions_show_turn_diffs">Näytä vuorojen erot</string>
     <string name="settings_sessions_new_sessions_header">Uudet istunnot</string>
     <string name="settings_sessions_server_default">Palvelimen oletus</string>
     <string name="settings_sessions_default_agent">Oletusagentti</string>

@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Външен вид</string>
+    <string name="settings_appearance_section_appearance">Външен вид</string>
+    <string name="settings_appearance_section_text">Текст</string>
+    <string name="settings_appearance_section_motion">Движение</string>
     <string name="settings_appearance_mode_header">Режим</string>
     <string name="settings_appearance_theme">Тема</string>
+    <string name="settings_appearance_preview_user_message">Как се чете екранът на сесията сега?</string>
+    <string name="settings_appearance_preview_assistant_reply">Тази визуализация отразява темата, размера на текста и шрифтовете ви. Вграденият код като %1$s използва шрифта за код.</string>
+    <string name="settings_appearance_preview_description">Визуализация на външния вид: %1$s, тема %2$s, размер на текста %3$s, шрифт на интерфейса %4$s, шрифт за код %5$s, намаляване на движението %6$s.</string>
+    <string name="settings_appearance_text_size">Размер на текста</string>
+    <string name="settings_appearance_text_size_summary">Мащабира текста в цялото приложение спрямо размера на системния шрифт.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Намаляване на размера на текста</string>
+    <string name="settings_appearance_text_size_increase">Увеличаване на размера на текста</string>
+    <string name="settings_appearance_text_size_percentage_label">Процент на размера на текста</string>
+    <string name="settings_appearance_ui_font">Шрифт на интерфейса</string>
+    <string name="settings_appearance_code_font">Шрифт за код</string>
+    <string name="settings_appearance_font_system_default">По подразбиране за системата</string>
+    <string name="settings_appearance_font_system_monospace">Системен моноширинен</string>
+    <string name="settings_appearance_reduce_motion">Намаляване на движението</string>
+    <string name="settings_appearance_reduce_motion_system">Система</string>
+    <string name="settings_appearance_reduce_motion_on">Включено</string>
+    <string name="settings_appearance_reduce_motion_off">Изключено</string>
+    <string name="settings_appearance_reduce_motion_footer">Системата следва настройката „Премахване на анимациите“ на Android.</string>
+    <string name="settings_appearance_reset">Възстановяване на външния вид по подразбиране</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Теми</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Всяко извикване на инструмент е на отделен ред.</string>
     <string name="settings_sessions_verbosity_high_summary">За shell командите, редакциите и мислите се показват и подробности.</string>
     <string name="settings_sessions_show_thinking">Показване на мисленето</string>
+    <string name="settings_sessions_wrap_code_blocks">Пренасяне на кодови блокове</string>
+    <string name="settings_sessions_transcript_width">Ширина на преписа</string>
+    <string name="settings_sessions_transcript_width_focused">Фокусирана</string>
+    <string name="settings_sessions_transcript_width_comfortable">Удобна</string>
+    <string name="settings_sessions_transcript_width_wide">Широка</string>
+    <string name="settings_sessions_show_turn_diffs">Показване на разликите по ходове</string>
     <string name="settings_sessions_new_sessions_header">Нови сесии</string>
     <string name="settings_sessions_server_default">По подразбиране за сървъра</string>
     <string name="settings_sessions_default_agent">Агент по подразбиране</string>

@@ -28,6 +28,26 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Kopijuoti kodą</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d pakeistas failas</item>
+        <item quantity="few">%1$d pakeisti failai</item>
+        <item quantity="many">%1$d pakeistų failų</item>
+        <item quantity="other">%1$d pakeisto failo</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d pridėta, %2$d ištrinta</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Pridėta</string>
+    <string name="transcript_turn_diff_file_deleted">Ištrinta</string>
+    <string name="transcript_turn_diff_file_modified">Modifikuota</string>
+    <string name="transcript_turn_diff_file_changed">Pakeista</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, pridėta %3$d, ištrinta %4$d</string>
+    <string name="transcript_turn_diff_loading">Įkeliami pakeisti failai</string>
+    <string name="transcript_turn_diff_unavailable">Pakeitimai nepasiekiami</string>
+    <string name="transcript_turn_diff_show_all">Rodyti viską</string>
+    <string name="transcript_turn_diff_show_less">Rodyti mažiau</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Atlikta</string>
     <string name="transcript_task_not_done_description">Neatlikta</string>

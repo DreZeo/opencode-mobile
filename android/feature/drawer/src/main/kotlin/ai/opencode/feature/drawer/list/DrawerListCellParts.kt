@@ -91,6 +91,7 @@ object DrawerListFonts {
     fun font(style: TextStyle, weight: FontWeight): TextStyle = style.copy(fontWeight = weight)
 
     /** A heading at a style: Headline is already semibold. */
+    @Composable
     fun heading(style: DrawerTextStyle, weight: DrawerFontWeight): TextStyle {
         val resolved = if (weight == DrawerFontWeight.Semibold && style == DrawerTextStyle.Headline) FontWeight.SemiBold else weight.weight
         return font(style.font, resolved)
@@ -455,7 +456,8 @@ fun DrawerListTitleView(
 ) {
     val layoutRTL = LocalLayoutDirection.current == LayoutDirection.Rtl
     val titleRTL = remember(text, layoutRTL) { DrawerListTitle.isRightToLeft(text, layoutRTL) }
-    val timeStyle = remember { DrawerListFonts.monospacedDigits(DrawerListFonts.font(OpenCodeTextStyles.footnote, FontWeight.Normal)) }
+    val footnoteStyle = OpenCodeTextStyles.footnote
+    val timeStyle = remember(footnoteStyle) { DrawerListFonts.monospacedDigits(DrawerListFonts.font(footnoteStyle, FontWeight.Normal)) }
     Box(modifier) {
         FadingTitle(
             text = text,

@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Внешний вид</string>
+    <string name="settings_appearance_section_appearance">Внешний вид</string>
+    <string name="settings_appearance_section_text">Текст</string>
+    <string name="settings_appearance_section_motion">Движение</string>
     <string name="settings_appearance_mode_header">Режим</string>
     <string name="settings_appearance_theme">Тема</string>
+    <string name="settings_appearance_preview_user_message">Как сейчас читается экран сессии?</string>
+    <string name="settings_appearance_preview_assistant_reply">Этот предпросмотр учитывает вашу тему, размер текста и шрифты. Встроенный код вроде %1$s использует шрифт кода.</string>
+    <string name="settings_appearance_preview_description">Предпросмотр внешнего вида: %1$s, тема %2$s, размер текста %3$s, шрифт интерфейса %4$s, шрифт кода %5$s, уменьшение движения %6$s.</string>
+    <string name="settings_appearance_text_size">Размер текста</string>
+    <string name="settings_appearance_text_size_summary">Масштабирует текст во всём приложении дополнительно к системному размеру шрифта.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Уменьшить размер текста</string>
+    <string name="settings_appearance_text_size_increase">Увеличить размер текста</string>
+    <string name="settings_appearance_text_size_percentage_label">Размер текста в процентах</string>
+    <string name="settings_appearance_ui_font">Шрифт интерфейса</string>
+    <string name="settings_appearance_code_font">Шрифт кода</string>
+    <string name="settings_appearance_font_system_default">Системный по умолчанию</string>
+    <string name="settings_appearance_font_system_monospace">Системный моноширинный</string>
+    <string name="settings_appearance_reduce_motion">Уменьшить движение</string>
+    <string name="settings_appearance_reduce_motion_system">Системная</string>
+    <string name="settings_appearance_reduce_motion_on">Включено</string>
+    <string name="settings_appearance_reduce_motion_off">Выключено</string>
+    <string name="settings_appearance_reduce_motion_footer">Системный вариант следует настройке Android «Удалить анимацию».</string>
+    <string name="settings_appearance_reset">Сбросить внешний вид до значений по умолчанию</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Темы</string>
@@ -78,6 +100,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Каждый вызов инструмента занимает отдельную строку.</string>
     <string name="settings_sessions_verbosity_high_summary">Для команд оболочки, правок и мыслей также показываются подробности.</string>
     <string name="settings_sessions_show_thinking">Показывать размышление</string>
+    <string name="settings_sessions_wrap_code_blocks">Переносить блоки кода</string>
+    <string name="settings_sessions_transcript_width">Ширина переписки</string>
+    <string name="settings_sessions_transcript_width_focused">Узкая</string>
+    <string name="settings_sessions_transcript_width_comfortable">Комфортная</string>
+    <string name="settings_sessions_transcript_width_wide">Широкая</string>
+    <string name="settings_sessions_show_turn_diffs">Показывать изменения за ход</string>
     <string name="settings_sessions_new_sessions_header">Новые сессии</string>
     <string name="settings_sessions_server_default">По умолчанию на сервере</string>
     <string name="settings_sessions_default_agent">Агент по умолчанию</string>

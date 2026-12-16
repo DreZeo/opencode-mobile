@@ -503,7 +503,7 @@ class TranscriptSelectionDocument(val leaves: List<TranscriptSelectionLeaf>) {
                                     // `MarkdownTable.present`: no Link Icons, never a growing tail.
                                     val options = PresentationOptions(
                                         foreground = style.colors.text,
-                                        textSize = OpenCodeTextStyles.subheadline.fontSize,
+                                        textSize = style.inlineCodeSize,
                                         tonesBody = false,
                                     )
                                     val presented = MarkdownPresentation.present(cell, options, style, context.sessionTargets, context.density, null, null)

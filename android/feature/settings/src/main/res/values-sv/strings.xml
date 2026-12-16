@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Utseende</string>
+    <string name="settings_appearance_section_appearance">Utseende</string>
+    <string name="settings_appearance_section_text">Text</string>
+    <string name="settings_appearance_section_motion">Rörelse</string>
     <string name="settings_appearance_mode_header">Läge</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_preview_user_message">Hur läses sessionsskärmen nu?</string>
+    <string name="settings_appearance_preview_assistant_reply">Den här förhandsgranskningen följer ditt tema, din textstorlek och dina typsnitt. Inline-kod som %1$s använder kodtypsnittet.</string>
+    <string name="settings_appearance_preview_description">Förhandsgranskning av utseende: %1$s, tema %2$s, textstorlek %3$s, gränssnittstypsnitt %4$s, kodtypsnitt %5$s, Minska rörelse %6$s.</string>
+    <string name="settings_appearance_text_size">Textstorlek</string>
+    <string name="settings_appearance_text_size_summary">Skalar text i hela appen utöver din systemtextstorlek.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Minska textstorleken</string>
+    <string name="settings_appearance_text_size_increase">Öka textstorleken</string>
+    <string name="settings_appearance_text_size_percentage_label">Textstorlek i procent</string>
+    <string name="settings_appearance_ui_font">Gränssnittstypsnitt</string>
+    <string name="settings_appearance_code_font">Kodtypsnitt</string>
+    <string name="settings_appearance_font_system_default">Systemstandard</string>
+    <string name="settings_appearance_font_system_monospace">Systemets monospace</string>
+    <string name="settings_appearance_reduce_motion">Minska rörelse</string>
+    <string name="settings_appearance_reduce_motion_system">System</string>
+    <string name="settings_appearance_reduce_motion_on">På</string>
+    <string name="settings_appearance_reduce_motion_off">Av</string>
+    <string name="settings_appearance_reduce_motion_footer">System följer Androids inställning Ta bort animeringar.</string>
+    <string name="settings_appearance_reset">Återställ utseendet till standard</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Teman</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Varje verktygsanrop får en egen rad.</string>
     <string name="settings_sessions_verbosity_high_summary">Skalkommandon, redigeringar och tankar visar också detaljer.</string>
     <string name="settings_sessions_show_thinking">Visa tänkande</string>
+    <string name="settings_sessions_wrap_code_blocks">Bryt kodblock</string>
+    <string name="settings_sessions_transcript_width">Transkriptionsbredd</string>
+    <string name="settings_sessions_transcript_width_focused">Fokuserad</string>
+    <string name="settings_sessions_transcript_width_comfortable">Bekväm</string>
+    <string name="settings_sessions_transcript_width_wide">Bred</string>
+    <string name="settings_sessions_show_turn_diffs">Visa diffar per tur</string>
     <string name="settings_sessions_new_sessions_header">Nya sessioner</string>
     <string name="settings_sessions_server_default">Serverns standard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>

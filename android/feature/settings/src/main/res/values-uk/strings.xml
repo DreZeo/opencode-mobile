@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Зовнішній вигляд</string>
+    <string name="settings_appearance_section_appearance">Зовнішній вигляд</string>
+    <string name="settings_appearance_section_text">Текст</string>
+    <string name="settings_appearance_section_motion">Анімація</string>
     <string name="settings_appearance_mode_header">Режим</string>
     <string name="settings_appearance_theme">Тема</string>
+    <string name="settings_appearance_preview_user_message">Як тепер виглядає екран сесії?</string>
+    <string name="settings_appearance_preview_assistant_reply">Цей попередній перегляд ураховує вашу тему, розмір тексту й шрифти. Код у рядку, наприклад %1$s, використовує шрифт коду.</string>
+    <string name="settings_appearance_preview_description">Попередній перегляд зовнішнього вигляду: %1$s, тема %2$s, розмір тексту %3$s, шрифт інтерфейсу %4$s, шрифт коду %5$s, зменшення анімації %6$s.</string>
+    <string name="settings_appearance_text_size">Розмір тексту</string>
+    <string name="settings_appearance_text_size_summary">Масштабує текст у всьому застосунку відносно системного розміру шрифту.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Зменшити розмір тексту</string>
+    <string name="settings_appearance_text_size_increase">Збільшити розмір тексту</string>
+    <string name="settings_appearance_text_size_percentage_label">Розмір тексту у відсотках</string>
+    <string name="settings_appearance_ui_font">Шрифт інтерфейсу</string>
+    <string name="settings_appearance_code_font">Шрифт коду</string>
+    <string name="settings_appearance_font_system_default">Системна за замовчуванням</string>
+    <string name="settings_appearance_font_system_monospace">Системний моноширинний</string>
+    <string name="settings_appearance_reduce_motion">Зменшити анімацію</string>
+    <string name="settings_appearance_reduce_motion_system">Системна</string>
+    <string name="settings_appearance_reduce_motion_on">Увімкнено</string>
+    <string name="settings_appearance_reduce_motion_off">Вимкнено</string>
+    <string name="settings_appearance_reduce_motion_footer">Система дотримується налаштування Android «Вилучити анімацію».</string>
+    <string name="settings_appearance_reset">Скинути зовнішній вигляд до стандарту</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Теми</string>
@@ -78,6 +100,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Кожен виклик інструмента займає окремий рядок.</string>
     <string name="settings_sessions_verbosity_high_summary">Команди термінала, редагування й думки також показуються з деталями.</string>
     <string name="settings_sessions_show_thinking">Показувати міркування</string>
+    <string name="settings_sessions_wrap_code_blocks">Переносити блоки коду</string>
+    <string name="settings_sessions_transcript_width">Ширина розшифровки</string>
+    <string name="settings_sessions_transcript_width_focused">Сфокусований</string>
+    <string name="settings_sessions_transcript_width_comfortable">Комфортний</string>
+    <string name="settings_sessions_transcript_width_wide">Ширококутний</string>
+    <string name="settings_sessions_show_turn_diffs">Показувати зміни за хід</string>
     <string name="settings_sessions_new_sessions_header">Нові сесії</string>
     <string name="settings_sessions_server_default">За замовчуванням на сервері</string>
     <string name="settings_sessions_default_agent">Агент за замовчуванням</string>

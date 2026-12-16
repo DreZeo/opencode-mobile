@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">အသွင်အပြင်</string>
+    <string name="settings_appearance_section_appearance">အသွင်အပြင်</string>
+    <string name="settings_appearance_section_text">စာသား</string>
+    <string name="settings_appearance_section_motion">ရွေ့လျားမှု</string>
     <string name="settings_appearance_mode_header">မုဒ်</string>
     <string name="settings_appearance_theme">အပြင်အဆင်</string>
+    <string name="settings_appearance_preview_user_message">စက်ရှင် မျက်နှာပြင်က အခု ဘယ်လိုဖတ်ရသလဲ။</string>
+    <string name="settings_appearance_preview_assistant_reply">ဤအစမ်းကြည့်မှုသည် သင့်အပြင်အဆင်၊ စာသားအရွယ်အစားနှင့် ဖောင့်များကို လိုက်နာသည်။ %1$s ကဲ့သို့ စာကြောင်းတွင်းကုဒ်သည် ကုဒ်ဖောင့်ကို သုံးသည်။</string>
+    <string name="settings_appearance_preview_description">အသွင်အပြင် အစမ်းကြည့်မှု- %1$s၊ %2$s အပြင်အဆင်၊ %3$s စာသားအရွယ်အစား၊ %4$s UI ဖောင့်၊ %5$s ကုဒ်ဖောင့်၊ ရွေ့လျားမှု လျှော့ချရန် %6$s။</string>
+    <string name="settings_appearance_text_size">စာသားအရွယ်အစား</string>
+    <string name="settings_appearance_text_size_summary">သင့်စနစ်ဖောင့်အရွယ်အစားအပေါ် ထပ်မံ၍ အက်ပ်တစ်ခုလုံးရှိ စာသားကို ချိန်ညှိပေးသည်။</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">စာသားအရွယ်အစား လျှော့ချရန်</string>
+    <string name="settings_appearance_text_size_increase">စာသားအရွယ်အစား တိုးရန်</string>
+    <string name="settings_appearance_text_size_percentage_label">စာသားအရွယ်အစား ရာခိုင်နှုန်း</string>
+    <string name="settings_appearance_ui_font">UI ဖောင့်</string>
+    <string name="settings_appearance_code_font">ကုဒ်ဖောင့်</string>
+    <string name="settings_appearance_font_system_default">စနစ် မူရင်း</string>
+    <string name="settings_appearance_font_system_monospace">စနစ် မိုနိုစပေ့စ်</string>
+    <string name="settings_appearance_reduce_motion">ရွေ့လျားမှု လျှော့ချရန်</string>
+    <string name="settings_appearance_reduce_motion_system">စနစ်</string>
+    <string name="settings_appearance_reduce_motion_on">ဖွင့်</string>
+    <string name="settings_appearance_reduce_motion_off">ပိတ်</string>
+    <string name="settings_appearance_reduce_motion_footer">စနစ်သည် Android ၏ အန်နီမေးရှင်းများ ဖယ်ရှားရန် ဆက်တင်ကို လိုက်နာသည်။</string>
+    <string name="settings_appearance_reset">အသွင်အပြင်ကို မူရင်းအတိုင်း ပြန်လည်သတ်မှတ်ရန်</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">အပြင်အဆင်များ</string>
@@ -75,6 +97,12 @@
     <string name="settings_sessions_verbosity_medium_summary">ကိရိယာ ခေါ်သုံးမှုတစ်ခုစီကို သီးခြားတစ်ကြောင်းစီ ပြသည်။</string>
     <string name="settings_sessions_verbosity_high_summary">Shell အမိန့်များ၊ တည်းဖြတ်မှုများနှင့် အတွေးများ၏ အသေးစိတ်ကိုပါ ပြသည်။</string>
     <string name="settings_sessions_show_thinking">စဉ်းစားမှုကို ပြပါ</string>
+    <string name="settings_sessions_wrap_code_blocks">ကုဒ်ဘလောက်များကို စာကြောင်းချိုးပါ</string>
+    <string name="settings_sessions_transcript_width">စကားပြောမှတ်တမ်း အကျယ်</string>
+    <string name="settings_sessions_transcript_width_focused">အာရုံစိုက်မှု</string>
+    <string name="settings_sessions_transcript_width_comfortable">သက်တောင့်သက်သာ</string>
+    <string name="settings_sessions_transcript_width_wide">မြင်ကွင်းကျယ်</string>
+    <string name="settings_sessions_show_turn_diffs">အလှည့် ကွဲပြားချက်များကို ပြပါ</string>
     <string name="settings_sessions_new_sessions_header">စက်ရှင်အသစ်များ</string>
     <string name="settings_sessions_server_default">ဆာဗာ မူရင်း</string>
     <string name="settings_sessions_default_agent">မူရင်း အေးဂျင့်</string>

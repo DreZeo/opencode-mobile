@@ -1,12 +1,17 @@
 package ai.opencode.core.motion
 
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.tuning.AnimationTimeScale
+import ai.opencode.core.ui.ReduceMotionPreference
+import ai.opencode.core.ui.ThemeSharedKeys
 import android.content.ContentResolver
 import android.content.Context
 import android.provider.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.withFrameNanos
@@ -68,7 +73,15 @@ fun rememberFrameDurationSeconds(): Double {
 fun rememberReduceMotion(): Boolean {
     val context = LocalContext.current
     val reduce = remember(context) { ReduceMotionSetting.state(context) }
-    return reduce.value
+    val preference by remember { shared(ThemeSharedKeys.appearanceReduceMotion).flow }.collectAsState()
+    return resolveReduceMotion(preference, reduce.value)
+}
+
+/** Settings → Appearance's override: System follows Android, On forces reduced, Off forces full motion. */
+fun resolveReduceMotion(preference: ReduceMotionPreference, system: Boolean): Boolean = when (preference) {
+    ReduceMotionPreference.System -> system
+    ReduceMotionPreference.On -> true
+    ReduceMotionPreference.Off -> false
 }
 
 /**
