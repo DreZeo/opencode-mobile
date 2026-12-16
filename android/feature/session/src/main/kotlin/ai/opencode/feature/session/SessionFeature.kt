@@ -84,11 +84,13 @@ import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.OpenCodeTranscriptPage
+import ai.opencode.server.model.OpenCodeTurnDiffFile
 import ai.opencode.server.retry.NetworkPathClient
 import java.time.Instant
 import java.util.UUID
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import ai.opencode.feature.transcript.TurnDiffUiState
 import ai.opencode.feature.transcript.list.NewMessagesFold
 import ai.opencode.feature.transcript.list.NewMessagesEarlierBaseline
 
@@ -375,6 +377,14 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val movedWorkKeys: Set<String> = emptySet(),
         /** Work a steering send has claimed to move before it's posted, by the send's message ID. */
         val autoBackgroundClaims: Map<String, String> = emptyMap(),
+        /** Turn diffs loaded or being loaded for this session, by the turn's first user-message ID. */
+        val turnDiffs: Map<String, TurnDiffUiState> = emptyMap(),
+        /** Turn-diff cache keys oldest first, bounded to the newest entries and bytes. */
+        val turnDiffOrder: List<String> = emptyList(),
+        /** The server lacks the session diff route; omit cards and stop asking. */
+        val turnDiffUnsupported: Boolean = false,
+        /** Prompts sent as steers while busy, mapped to their turn's first user-message ID. */
+        val turnDiffSteerOrigins: Map<String, String> = emptyMap(),
     ) {
         val id: Int get() = navigationID
 
@@ -602,6 +612,15 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class CopyTextTapped(val text: String) : Action
         /** Selected text in an assistant reply quoted into the composer draft. */
         data class QuoteTextTapped(val text: String) : Action
+        /** A completed turn's diff card is on screen and asks for its changed files. */
+        data class TurnDiffAppeared(val from: String) : Action
+        /** Retry on a turn diff card that failed to load. */
+        data class RetryTurnDiffTapped(val from: String) : Action
+        data class TurnDiffResponse(
+            val sessionID: String,
+            val from: String,
+            val result: Result<List<OpenCodeTurnDiffFile>>,
+        ) : Action
         data object VoiceExitFinished : Action
         data class Voice(val action: PresentationAction<VoiceFeature.Action>) : Action
         data class Browser(val action: BrowserFeature.Action) : Action
@@ -999,6 +1018,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class InterruptSettle(val generation: Int) : CancelID
         data class RunEndCheck(val generation: Int) : CancelID
         data class StrandedSteer(val generation: Int) : CancelID
+        data class TurnDiff(val sessionID: String, val from: String) : CancelID
         data object BackgroundHint : CancelID
         data object MoveToBackground : CancelID
         data object ViewReceipt : CancelID
@@ -1050,6 +1070,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             SessionFeature::reduceSideQuestions,
             SessionFeature::reduceAttachments,
             SessionFeature::reduceRequests,
+            SessionFeature::reduceTurnDiffs,
             SessionFeature::reduceHistory,
         )
     }

@@ -26,6 +26,24 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">कोड प्रतिलिपि गर्नुहोस्</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d परिवर्तन भएको फाइल</item>
+        <item quantity="other">%1$d परिवर्तन भएका फाइलहरू</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d थपिएका, %2$d हटाइएका</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">थपिएको</string>
+    <string name="transcript_turn_diff_file_deleted">मेटिएको</string>
+    <string name="transcript_turn_diff_file_modified">संशोधित</string>
+    <string name="transcript_turn_diff_file_changed">परिवर्तन भएको</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, %3$d थपिएका, %4$d हटाइएका</string>
+    <string name="transcript_turn_diff_loading">परिवर्तन भएका फाइलहरू लोड गर्दै</string>
+    <string name="transcript_turn_diff_unavailable">भिन्नता उपलब्ध छैन</string>
+    <string name="transcript_turn_diff_show_all">सबै देखाउनुहोस्</string>
+    <string name="transcript_turn_diff_show_less">कम देखाउनुहोस्</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">सकियो</string>
     <string name="transcript_task_not_done_description">सकिएको छैन</string>

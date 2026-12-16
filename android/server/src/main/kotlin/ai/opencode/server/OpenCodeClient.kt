@@ -62,6 +62,7 @@ import ai.opencode.server.live.requestSendCommand
 import ai.opencode.server.live.requestSendDeliveredPrompt
 import ai.opencode.server.live.requestSendPrompt
 import ai.opencode.server.live.requestServerCapabilities
+import ai.opencode.server.live.requestSessionDiff
 import ai.opencode.server.live.requestSessionFamily
 import ai.opencode.server.live.requestSetMCPConnected
 import ai.opencode.server.live.requestSetPendingInputDelivery
@@ -113,6 +114,7 @@ import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionPage
 import ai.opencode.server.model.OpenCodeSessionPageRequest
 import ai.opencode.server.model.OpenCodeSessionFamily
+import ai.opencode.server.model.OpenCodeTurnDiffFile
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJob
@@ -162,6 +164,9 @@ data class OpenCodeClient(
     val transcript: suspend (server: OpenCodeServer, sessionID: String, limit: Int) -> List<OpenCodeTranscriptItem>,
     /** One authoritative message projection. */
     val message: suspend (server: OpenCodeServer, sessionID: String, messageID: String) -> List<OpenCodeTranscriptItem>,
+    /** A completed turn's changed files from its first user message onward (`GET /api/session/{id}/diff?from=`). */
+    val sessionDiff: suspend (server: OpenCodeServer, sessionID: String, from: String) -> List<OpenCodeTurnDiffFile> =
+        { _, _, _ -> emptyList() },
     /** `text` is what the user typed; `files` are uploaded path references folded into the model-visible text. */
     val sendPrompt: suspend (
         server: OpenCodeServer,
@@ -352,6 +357,7 @@ data class OpenCodeClient(
             sessionPage = ::requestSessionPage,
             transcript = ::requestTranscript,
             message = ::requestMessage,
+            sessionDiff = ::requestSessionDiff,
             sendPrompt = ::requestSendPrompt,
             sendDeliveredPrompt = ::requestSendDeliveredPrompt,
             assistantReply = ::requestAssistantReply,

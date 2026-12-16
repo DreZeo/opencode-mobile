@@ -5,6 +5,8 @@ import ai.opencode.feature.transcript.RowProps
 import ai.opencode.feature.transcript.TranscriptConfiguration
 import ai.opencode.feature.transcript.TranscriptEntry
 import ai.opencode.feature.transcript.TranscriptRowIdentityPlan
+import ai.opencode.feature.transcript.TurnDiffUiState
+import ai.opencode.feature.transcript.TurnDiffs
 import ai.opencode.feature.transcript.user.TranscriptSendFailure
 import ai.opencode.feature.transcript.user.UserMessageRun
 import ai.opencode.server.model.OpenCodeDelivery
@@ -22,6 +24,7 @@ sealed interface TranscriptItemID {
     data class Message(val stableID: String) : TranscriptItemID { override val key = "m:$stableID" }
     data object Working : TranscriptItemID { override val key = "working" }
     data object NewDivider : TranscriptItemID { override val key = "new" }
+    data class TurnDiff(val from: String) : TranscriptItemID { override val key = "turn-diff:$from" }
 
     /** Separate content types per row family, so a message row never reuses a status row's slot. */
     val contentType: String
@@ -31,6 +34,7 @@ sealed interface TranscriptItemID {
             is Message -> "message"
             Working -> "working"
             NewDivider -> "new"
+            is TurnDiff -> "turn-diff"
         }
 }
 
@@ -150,6 +154,24 @@ data class TranscriptListSnapshot(
             }
             if (showsEmptyRow) items += TranscriptItemID.Empty
             items += entryItems
+            // One card after each settled turn when Show Turn Diffs is on; hidden while the server
+            // lacks the route or once a loaded diff says the turn changed nothing.
+            if (configuration.showTurnDiffs && !configuration.turnDiffUnsupported) {
+                val placements = TurnDiffs.placements(
+                    entries = configuration.entries,
+                    isRunning = configuration.isRunning,
+                    steerOrigins = configuration.turnDiffSteerOrigins,
+                )
+                for (placement in placements) {
+                    val diffState = configuration.turnDiffs[placement.from]
+                    if (diffState is TurnDiffUiState.Loaded && diffState.files.isEmpty()) continue
+                    val stableAfter = entryStableIDs[placement.afterEntryID] ?: placement.afterEntryID
+                    val index = items.indexOf(TranscriptItemID.Message(stableAfter))
+                    if (index < 0) continue
+                    val row = TranscriptItemID.TurnDiff(placement.from)
+                    if (row !in items) items.add(index + 1, row)
+                }
+            }
             // Above the first entry the reader hadn't seen.
             val mark = configuration.newMessages
             if (mark != null && drawsNewDivider(mark)) {

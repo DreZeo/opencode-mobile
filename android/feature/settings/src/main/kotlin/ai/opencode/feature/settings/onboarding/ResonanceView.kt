@@ -528,8 +528,9 @@ private fun ResonanceSteps(
 
 @Composable
 private fun ResonanceStep(number: Int, text: String, palette: ResonancePalette, extra: @Composable () -> Unit = {}) {
-    val rich = remember(text, palette) {
-        resonanceRichText(text, SpanStyle(fontWeight = FontWeight.SemiBold, color = palette.fg), codeSpan(palette.fg))
+    val codeStyle = codeSpan(palette.fg)
+    val rich = remember(text, palette, codeStyle) {
+        resonanceRichText(text, SpanStyle(fontWeight = FontWeight.SemiBold, color = palette.fg), codeStyle)
     }
     val spoken = stringResource(R.string.settings_resonance_step, number, rich.text)
     Row {

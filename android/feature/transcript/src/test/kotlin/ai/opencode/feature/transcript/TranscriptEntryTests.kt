@@ -1,6 +1,8 @@
 package ai.opencode.feature.transcript
 
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
+import ai.opencode.feature.transcript.list.TranscriptItemID
+import ai.opencode.feature.transcript.list.TranscriptListSnapshot
 import ai.opencode.feature.transcript.user.TranscriptUserMessage
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodePendingInput
@@ -518,6 +520,58 @@ class TranscriptEntryTests {
         assertEquals(
             "- [ ] Book dinner\n- [x] Reply to Dmitriy\n  - [x] nested done\n- plain bullet\n1. [ ] numbered stays numbered",
             OpenCodeMarkdownBlock.markdown(blocks),
+        )
+    }
+
+    @Test
+    fun completedTurnDiffPlacementsWaitForTheRunToSettleAndGroupSteeredPrompts() {
+        val items = listOf(
+            OpenCodeTranscriptItem.UserText("msg_1", "One"),
+            reply("a1"),
+            OpenCodeTranscriptItem.UserText("msg_2", "Steer"),
+            reply("a2"),
+        )
+        val entries = TranscriptEntry.build(items, isRunning = false)
+        assertEquals(listOf("msg_1", "msg_2"), TurnDiffs.placements(entries, isRunning = false).map { it.from })
+        val grouped = TurnDiffs.placements(entries, isRunning = false, steerOrigins = mapOf("msg_2" to "msg_1"))
+        assertEquals(listOf("msg_1"), grouped.map { it.from })
+        assertEquals(entries.last().id, grouped.single().afterEntryID)
+
+        val runningEntries = TranscriptEntry.build(listOf(items[0], items[1]), isRunning = true)
+        assertTrue(TurnDiffs.placements(runningEntries, isRunning = true).isEmpty())
+        assertEquals(listOf("msg_1"), TurnDiffs.placements(runningEntries, isRunning = false).map { it.from })
+    }
+
+    @Test
+    fun turnDiffRowsFollowSettledTurnsAndHideWhenOffUnsupportedOrEmpty() {
+        val entries = TranscriptEntry.build(
+            listOf(OpenCodeTranscriptItem.UserText("msg_1", "One"), reply("a1")),
+            isRunning = false,
+        )
+        fun build(configuration: TranscriptConfiguration): TranscriptListSnapshot = TranscriptListSnapshot.build(
+            configuration = configuration,
+            entryStableIDs = configuration.entries.associate { it.id to it.id },
+            queuedStableIDs = emptyMap(),
+            supersededQueuedIDs = emptySet(),
+            sessionLinkIDsByStableID = emptyMap(),
+            drawsNewDivider = { false },
+        )
+        val base = TranscriptConfiguration(entries = entries, showTurnDiffs = true)
+        val loading = build(base)
+        val rowIndex = loading.items.indexOf(TranscriptItemID.TurnDiff("msg_1"))
+        assertEquals(loading.items.size - 1, rowIndex)
+        assertEquals("m:reply-end-a1", loading.items[rowIndex - 1].key)
+        assertTrue(build(base.copy(showTurnDiffs = false)).items.none { it is TranscriptItemID.TurnDiff })
+        assertTrue(build(base.copy(turnDiffUnsupported = true)).items.none { it is TranscriptItemID.TurnDiff })
+        assertTrue(
+            build(base.copy(turnDiffs = mapOf("msg_1" to TurnDiffUiState.Loaded(emptyList()))))
+                .items
+                .none { it is TranscriptItemID.TurnDiff },
+        )
+        assertTrue(
+            build(base.copy(isRunning = true))
+                .items
+                .none { it is TranscriptItemID.TurnDiff },
         )
     }
 

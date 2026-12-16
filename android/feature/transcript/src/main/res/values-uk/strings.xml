@@ -28,6 +28,26 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Копіювати код</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d змінений файл</item>
+        <item quantity="few">%1$d змінені файли</item>
+        <item quantity="many">%1$d змінених файлів</item>
+        <item quantity="other">%1$d зміненого файлу</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">Додано: %1$d, видалено: %2$d</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Додано</string>
+    <string name="transcript_turn_diff_file_deleted">Видалено</string>
+    <string name="transcript_turn_diff_file_modified">Змінено</string>
+    <string name="transcript_turn_diff_file_changed">Змінено</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, додано: %3$d, видалено: %4$d</string>
+    <string name="transcript_turn_diff_loading">Завантаження змінених файлів</string>
+    <string name="transcript_turn_diff_unavailable">Зміни недоступні</string>
+    <string name="transcript_turn_diff_show_all">Показати всі</string>
+    <string name="transcript_turn_diff_show_less">Показати менше</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Готово</string>
     <string name="transcript_task_not_done_description">Не виконано</string>

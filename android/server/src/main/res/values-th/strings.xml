@@ -59,6 +59,7 @@
     <string name="server_error_unreachable">เชื่อมต่อเซิร์ฟเวอร์ OpenCode ไม่ได้</string>
     <string name="server_error_folder_gone">ไม่มีโฟลเดอร์นี้แล้ว</string>
     <string name="server_error_uploads_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับไฟล์แนบ โปรดอัปเดต OpenCode บนคอมพิวเตอร์</string>
+    <string name="server_error_session_diff_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับ diff ของแต่ละรอบ อัปเดต OpenCode บนคอมพิวเตอร์ของคุณ</string>
     <string name="server_error_archiving_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับการจัดเก็บ โปรดอัปเดต OpenCode บนคอมพิวเตอร์ของคุณ</string>
 
     <!-- LocalNetworkPermission.kt -->

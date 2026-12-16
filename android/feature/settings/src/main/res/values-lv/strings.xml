@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Izskats</string>
+    <string name="settings_appearance_section_appearance">Izskats</string>
+    <string name="settings_appearance_section_text">Teksts</string>
+    <string name="settings_appearance_section_motion">Kustība</string>
     <string name="settings_appearance_mode_header">Režīms</string>
     <string name="settings_appearance_theme">Tēma</string>
+    <string name="settings_appearance_preview_user_message">Kā tagad izskatās sesijas ekrāns?</string>
+    <string name="settings_appearance_preview_assistant_reply">Šis priekšskatījums atbilst tēmai, teksta izmēram un fontiem. Iekļautais kods, piemēram, %1$s, izmanto koda fontu.</string>
+    <string name="settings_appearance_preview_description">Izskata priekšskatījums: %1$s, %2$s tēma, %3$s teksta izmērs, %4$s saskarnes fonts, %5$s koda fonts, kustības samazināšana %6$s.</string>
+    <string name="settings_appearance_text_size">Teksta izmērs</string>
+    <string name="settings_appearance_text_size_summary">Mērogo tekstu visā lietotnē papildus sistēmas fonta izmēram.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Samazināt teksta izmēru</string>
+    <string name="settings_appearance_text_size_increase">Palielināt teksta izmēru</string>
+    <string name="settings_appearance_text_size_percentage_label">Teksta izmērs procentos</string>
+    <string name="settings_appearance_ui_font">Saskarnes fonts</string>
+    <string name="settings_appearance_code_font">Koda fonts</string>
+    <string name="settings_appearance_font_system_default">Sistēmas noklusējums</string>
+    <string name="settings_appearance_font_system_monospace">Sistēmas vienplatuma fonts</string>
+    <string name="settings_appearance_reduce_motion">Samazināt kustību</string>
+    <string name="settings_appearance_reduce_motion_system">Sistēma</string>
+    <string name="settings_appearance_reduce_motion_on">Ieslēgts</string>
+    <string name="settings_appearance_reduce_motion_off">Izslēgts</string>
+    <string name="settings_appearance_reduce_motion_footer">Sistēma seko Android iestatījumam “Noņemt animācijas”.</string>
+    <string name="settings_appearance_reset">Atjaunot noklusējuma izskatu</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Tēmas</string>
@@ -77,6 +99,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Katram instrumenta izsaukumam ir sava rinda.</string>
     <string name="settings_sessions_verbosity_high_summary">Rāda arī čaulas komandu, labojumu un domu detaļas.</string>
     <string name="settings_sessions_show_thinking">Rādīt domāšanu</string>
+    <string name="settings_sessions_wrap_code_blocks">Lauzt koda blokus</string>
+    <string name="settings_sessions_transcript_width">Sarunas pieraksta platums</string>
+    <string name="settings_sessions_transcript_width_focused">Fokusēts</string>
+    <string name="settings_sessions_transcript_width_comfortable">Ērts</string>
+    <string name="settings_sessions_transcript_width_wide">Platleņķa</string>
+    <string name="settings_sessions_show_turn_diffs">Rādīt gājienu atšķirības</string>
     <string name="settings_sessions_new_sessions_header">Jaunas sesijas</string>
     <string name="settings_sessions_server_default">Servera noklusējums</string>
     <string name="settings_sessions_default_agent">Noklusējuma aģents</string>

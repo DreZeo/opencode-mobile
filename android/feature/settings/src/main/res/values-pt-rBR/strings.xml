@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Aparência</string>
+    <string name="settings_appearance_section_appearance">Aparência</string>
+    <string name="settings_appearance_section_text">Texto</string>
+    <string name="settings_appearance_section_motion">Movimento</string>
     <string name="settings_appearance_mode_header">Modo</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_preview_user_message">Como a tela da sessão está agora?</string>
+    <string name="settings_appearance_preview_assistant_reply">Esta prévia segue seu tema, tamanho do texto e fontes. Código inline como %1$s usa a fonte de código.</string>
+    <string name="settings_appearance_preview_description">Prévia de aparência: %1$s, tema %2$s, tamanho do texto %3$s, fonte de interface %4$s, fonte de código %5$s, Reduzir movimento %6$s.</string>
+    <string name="settings_appearance_text_size">Tamanho do texto</string>
+    <string name="settings_appearance_text_size_summary">Escala o texto em todo o app além do tamanho da fonte do sistema.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Diminuir tamanho do texto</string>
+    <string name="settings_appearance_text_size_increase">Aumentar tamanho do texto</string>
+    <string name="settings_appearance_text_size_percentage_label">Porcentagem do tamanho do texto</string>
+    <string name="settings_appearance_ui_font">Fonte da interface</string>
+    <string name="settings_appearance_code_font">Fonte de código</string>
+    <string name="settings_appearance_font_system_default">Padrão do sistema</string>
+    <string name="settings_appearance_font_system_monospace">Monoespaçada do sistema</string>
+    <string name="settings_appearance_reduce_motion">Reduzir movimento</string>
+    <string name="settings_appearance_reduce_motion_system">Sistema</string>
+    <string name="settings_appearance_reduce_motion_on">Ativado</string>
+    <string name="settings_appearance_reduce_motion_off">Desativado</string>
+    <string name="settings_appearance_reduce_motion_footer">Sistema segue a configuração Remover animações do Android.</string>
+    <string name="settings_appearance_reset">Redefinir aparência para o padrão</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temas</string>
@@ -77,6 +99,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Cada chamada de ferramenta tem sua própria linha.</string>
     <string name="settings_sessions_verbosity_high_summary">Comandos do shell, edições e pensamentos também mostram os detalhes.</string>
     <string name="settings_sessions_show_thinking">Mostrar raciocínio</string>
+    <string name="settings_sessions_wrap_code_blocks">Quebrar blocos de código</string>
+    <string name="settings_sessions_transcript_width">Largura da transcrição</string>
+    <string name="settings_sessions_transcript_width_focused">Focada</string>
+    <string name="settings_sessions_transcript_width_comfortable">Confortável</string>
+    <string name="settings_sessions_transcript_width_wide">Grande-angular</string>
+    <string name="settings_sessions_show_turn_diffs">Mostrar diffs por turno</string>
     <string name="settings_sessions_new_sessions_header">Novas sessões</string>
     <string name="settings_sessions_server_default">Padrão do servidor</string>
     <string name="settings_sessions_default_agent">Agente padrão</string>

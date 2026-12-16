@@ -25,6 +25,23 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">复制代码</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="other">%1$d 个变更文件</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d 行新增，%2$d 行删除</string>
+    <string name="transcript_turn_diff_header_description">%1$s，%2$s</string>
+    <string name="transcript_turn_diff_file_added">已添加</string>
+    <string name="transcript_turn_diff_file_deleted">已删除</string>
+    <string name="transcript_turn_diff_file_modified">已修改</string>
+    <string name="transcript_turn_diff_file_changed">已变更</string>
+    <string name="transcript_turn_diff_file_description">%1$s，%2$s，%3$d 行新增，%4$d 行删除</string>
+    <string name="transcript_turn_diff_loading">正在加载变更文件</string>
+    <string name="transcript_turn_diff_unavailable">差异不可用</string>
+    <string name="transcript_turn_diff_show_all">全部显示</string>
+    <string name="transcript_turn_diff_show_less">收起</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">完成</string>
     <string name="transcript_task_not_done_description">未完成</string>

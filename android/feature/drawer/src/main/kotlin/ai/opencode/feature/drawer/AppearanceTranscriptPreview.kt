@@ -2,6 +2,7 @@ package ai.opencode.feature.drawer
 
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.media.TranscriptMetrics
+import ai.opencode.feature.media.transcriptColumnWidth
 import ai.opencode.feature.transcript.LocalTranscriptLayoutTuning
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
 import ai.opencode.feature.transcript.RowProps
@@ -53,7 +54,7 @@ internal val AppearanceTranscriptPreviewRows: @Composable () -> Unit = {
                     modifier = Modifier
                         .fillMaxWidth()
                         .wrapContentWidth()
-                        .widthIn(max = TranscriptMetrics.readableColumnWidth)
+                        .transcriptColumnWidth()
                         .fillMaxWidth()
                         .padding(horizontal = TranscriptMetrics.contentGutter),
                 )

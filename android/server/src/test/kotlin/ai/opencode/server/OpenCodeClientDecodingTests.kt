@@ -13,6 +13,9 @@ import ai.opencode.server.live.OpenCodeReadCache
 import ai.opencode.server.live.ParsedMessageCache
 import ai.opencode.server.live.decodeTranscript
 import ai.opencode.server.live.decodeTranscriptPage
+import ai.opencode.server.live.decodeTurnDiffs
+import ai.opencode.server.model.OpenCodeTurnDiffFile
+import ai.opencode.server.model.OpenCodeTurnDiffStatus
 import ai.opencode.server.model.OpenCodeAutocompleteAgent
 import ai.opencode.server.model.OpenCodeCompaction
 import ai.opencode.server.model.OpenCodeDelivery
@@ -105,6 +108,24 @@ class OpenCodeClientDecodingTests {
         }
         fail("Expected an OpenCodeClientError")
         throw AssertionError()
+    }
+
+    @Test
+    fun sessionDiffDecodesKnownAndMissingFields() {
+        val body = """{"data":[
+            {"file":"src/A.kt","patch":"@@ -1 +1 @@\n-a\n+b","additions":2,"deletions":1,"status":"modified"},
+            {"file":"src/B.kt","status":"added"},
+            {"status":"weird"}
+        ]}"""
+        val files = decodeTurnDiffs(body.toByteArray())
+        assertEquals(3, files.size)
+        assertEquals(
+            OpenCodeTurnDiffFile("src/A.kt", "@@ -1 +1 @@\n-a\n+b", 2, 1, OpenCodeTurnDiffStatus.Modified),
+            files[0],
+        )
+        assertEquals(OpenCodeTurnDiffFile("src/B.kt", "", 0, 0, OpenCodeTurnDiffStatus.Added), files[1])
+        assertEquals(OpenCodeTurnDiffFile("", "", 0, 0, OpenCodeTurnDiffStatus.Other), files[2])
+        assertEquals(OpenCodeTurnDiffStatus.Deleted, decodeTurnDiffs("""{"data":[{"status":"deleted"}]}""".toByteArray()).single().status)
     }
 
     @Test

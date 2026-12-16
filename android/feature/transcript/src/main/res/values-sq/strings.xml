@@ -26,6 +26,24 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Kopjo kodin</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d skedar i ndryshuar</item>
+        <item quantity="other">%1$d skedarë të ndryshuar</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d shtesa, %2$d fshirje</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Shtuar</string>
+    <string name="transcript_turn_diff_file_deleted">Fshirë</string>
+    <string name="transcript_turn_diff_file_modified">Modifikuar</string>
+    <string name="transcript_turn_diff_file_changed">Ndryshuar</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, %3$d shtesa, %4$d fshirje</string>
+    <string name="transcript_turn_diff_loading">Po ngarkohen skedarët e ndryshuar</string>
+    <string name="transcript_turn_diff_unavailable">Ndryshimet nuk disponohen</string>
+    <string name="transcript_turn_diff_show_all">Trego të gjitha</string>
+    <string name="transcript_turn_diff_show_less">Trego më pak</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">U krye</string>
     <string name="transcript_task_not_done_description">Nuk u krye</string>

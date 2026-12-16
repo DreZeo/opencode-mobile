@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Tashqi ko\'rinish</string>
+    <string name="settings_appearance_section_appearance">Tashqi ko‘rinish</string>
+    <string name="settings_appearance_section_text">Matn</string>
+    <string name="settings_appearance_section_motion">Harakat</string>
     <string name="settings_appearance_mode_header">Rejim</string>
     <string name="settings_appearance_theme">Mavzu</string>
+    <string name="settings_appearance_preview_user_message">Sessiya ekrani hozir qanday ko‘rinadi?</string>
+    <string name="settings_appearance_preview_assistant_reply">Bu namuna mavzuingiz, matn o‘lchamingiz va shriftlaringizga moslashadi. Qator ichidagi kod, masalan %1$s, kod shriftidan foydalanadi.</string>
+    <string name="settings_appearance_preview_description">Tashqi ko‘rinish namunasi: %1$s, %2$s mavzusi, %3$s matn o‘lchami, %4$s interfeys shrifti, %5$s kod shrifti, harakatni kamaytirish: %6$s.</string>
+    <string name="settings_appearance_text_size">Matn o‘lchami</string>
+    <string name="settings_appearance_text_size_summary">Ilovadagi matnni tizim shrifti o‘lchamiga qo‘shimcha ravishda masshtablaydi.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Matn o‘lchamini kamaytirish</string>
+    <string name="settings_appearance_text_size_increase">Matn o‘lchamini oshirish</string>
+    <string name="settings_appearance_text_size_percentage_label">Matn o‘lchami foizi</string>
+    <string name="settings_appearance_ui_font">Interfeys shrifti</string>
+    <string name="settings_appearance_code_font">Kod shrifti</string>
+    <string name="settings_appearance_font_system_default">Tizim standarti</string>
+    <string name="settings_appearance_font_system_monospace">Tizim monoshirifti</string>
+    <string name="settings_appearance_reduce_motion">Harakatni kamaytirish</string>
+    <string name="settings_appearance_reduce_motion_system">Tizim</string>
+    <string name="settings_appearance_reduce_motion_on">Yoqilgan</string>
+    <string name="settings_appearance_reduce_motion_off">O‘chirilgan</string>
+    <string name="settings_appearance_reduce_motion_footer">Tizim Android’dagi “Animatsiyalarni olib tashlash” sozlamasiga amal qiladi.</string>
+    <string name="settings_appearance_reset">Tashqi ko‘rinishni standart holatga qaytarish</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Mavzular</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Har bir vosita chaqiruvi alohida qatorda ko‘rsatiladi.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell buyruqlari, tahrirlar va fikrlarning tafsilotlari ham ko‘rsatiladi.</string>
     <string name="settings_sessions_show_thinking">Fikrlashni ko‘rsatish</string>
+    <string name="settings_sessions_wrap_code_blocks">Kod bloklarini qatorga moslash</string>
+    <string name="settings_sessions_transcript_width">Suhbat matni kengligi</string>
+    <string name="settings_sessions_transcript_width_focused">Fokuslangan</string>
+    <string name="settings_sessions_transcript_width_comfortable">Qulay</string>
+    <string name="settings_sessions_transcript_width_wide">Keng</string>
+    <string name="settings_sessions_show_turn_diffs">Navbat farqlarini ko‘rsatish</string>
     <string name="settings_sessions_new_sessions_header">Yangi sessiyalar</string>
     <string name="settings_sessions_server_default">Server standarti</string>
     <string name="settings_sessions_default_agent">Standart agent</string>

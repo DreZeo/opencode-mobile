@@ -3,6 +3,9 @@ package ai.opencode.feature.media
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.TranscriptWidth
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.core.tuning.Tunable
 import ai.opencode.server.OpenCodeServer
@@ -10,6 +13,12 @@ import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.OpenCodeImageAttachment
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.BitmapImage
@@ -48,6 +57,19 @@ object TranscriptMetrics {
     /** The widest the transcript and composer grow, gutters included (tablets centre at it). */
     val readableColumnWidth: Dp = 720.dp
 
+    /** Focused: a narrower readable column for long-form reading. */
+    val focusedColumnWidth: Dp = 560.dp
+
+    /**
+     * The centred column's cap for [width]: Focused is narrower than Comfortable (720 dp), while
+     * Wide is uncapped inside the content gutters.
+     */
+    fun columnWidth(width: TranscriptWidth): Dp? = when (width) {
+        TranscriptWidth.Focused -> focusedColumnWidth
+        TranscriptWidth.Comfortable -> readableColumnWidth
+        TranscriptWidth.Wide -> null
+    }
+
     /** From this content width on, tables and a run error's action hug their content instead of spanning it. */
     val wideColumnWidth: Dp = 600.dp
 
@@ -60,6 +82,24 @@ object TranscriptMetrics {
 
     /** iOS `MinimumHitRect.side` (44 pt) → Android's 48 dp minimum target. */
     val minimumHitSide: Dp = 48.dp
+}
+
+/** The persisted Settings › Sessions › Transcript Width. */
+@Composable
+fun rememberTranscriptWidth(): TranscriptWidth {
+    val width by remember { shared(SharedKeys.transcriptWidth).flow }.collectAsState()
+    return width
+}
+
+/** The current transcript column's maximum width, or null for Wide (uncapped inside the gutters). */
+@Composable
+fun rememberTranscriptColumnWidth(): Dp? = TranscriptMetrics.columnWidth(rememberTranscriptWidth())
+
+/** Caps content to the selected transcript column width before a following `fillMaxWidth()`. */
+@Composable
+fun Modifier.transcriptColumnWidth(): Modifier {
+    val max = rememberTranscriptColumnWidth()
+    return if (max != null) widthIn(max = max) else this
 }
 
 /**

@@ -10,6 +10,7 @@ import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeIcon
+import ai.opencode.core.ui.OpenCodeTextScale
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.media.TranscriptMetrics
@@ -93,6 +94,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
@@ -102,7 +104,12 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.max
 
 /** The bubble's text: body with iOS's 2 pt of line spacing. */
-internal val UserBubbleTextStyle = OpenCodeTextStyles.body.copy(lineHeight = (22 + UserBubbleFold.lineSpacing).sp)
+internal val UserBubbleTextStyle: TextStyle
+    @Composable @androidx.compose.runtime.ReadOnlyComposable get() = OpenCodeTextStyles.body.copy(lineHeight = (22 + UserBubbleFold.lineSpacing).sp)
+
+/** [UserBubbleTextStyle] at the default scale, for non-composable metrics. */
+internal val DefaultUserBubbleTextStyle: TextStyle =
+    OpenCodeTextScale.Default.body.copy(lineHeight = (22 + UserBubbleFold.lineSpacing).sp)
 
 /**
  * A user message's text bubble (iOS `TranscriptUserBubble`). Holding it lifts it and opens its
@@ -301,8 +308,9 @@ object UserBubbleFold {
             @Composable
             fun current(): Metrics {
                 val density = LocalDensity.current
-                return remember(density) {
-                    with(density) { Metrics(OpenCodeTextStyles.body.lineHeight.toPx(), lineSpacing.sp.toPx()) }
+                val lineHeight = OpenCodeTextStyles.body.lineHeight
+                return remember(density, lineHeight) {
+                    with(density) { Metrics(lineHeight.toPx(), lineSpacing.sp.toPx()) }
                 }
             }
         }
@@ -451,14 +459,16 @@ private fun UserBubbleText(text: String, maxLines: Int, modifier: Modifier) {
     val density = LocalDensity.current
     val targets = LocalSessionLinks.current.targets
     val listener = rememberLinkListener()
-    val presented = remember(marked, targets, colors, density) {
+    val bodyStyle = UserBubbleTextStyle
+    val options = PresentationOptions(foreground = colors.text, textSize = bodyStyle.fontSize, tonesBody = false)
+    val presented = remember(marked, targets, colors, density, style, options) {
         MarkdownPresentation.present(
             marked,
-            PresentationOptions(foreground = colors.text, textSize = OpenCodeTextStyles.body.fontSize, tonesBody = false),
+            options,
             style, targets, density, listener, siteIcon = null,
         )
     }
-    ArrivingText(presented, emptyList(), UserBubbleTextStyle, colors.text, modifier, overflow = overflow, maxLines = maxLines)
+    ArrivingText(presented, emptyList(), bodyStyle, colors.text, modifier, overflow = overflow, maxLines = maxLines)
     ReportsSessionLinks(presented.sessionIDs)
 }
 

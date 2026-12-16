@@ -21,8 +21,13 @@ import ai.opencode.core.sound.soundEffectsVolume
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
+import ai.opencode.core.sharing.TranscriptWidth
+import ai.opencode.core.ui.AppCodeFont
 import ai.opencode.core.ui.AppTheme
+import ai.opencode.core.ui.AppUIFont
 import ai.opencode.core.ui.AppearanceColorScheme
+import ai.opencode.core.ui.AppearanceTextSize
+import ai.opencode.core.ui.ReduceMotionPreference
 import ai.opencode.core.ui.ThemeSharedKeys
 import ai.opencode.feature.voice.CallVoice
 import ai.opencode.feature.voice.ServerVoiceClient
@@ -83,12 +88,20 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
         data class VerifiedVoiceKeyFingerprintChanged(val fingerprint: String?) : Action
         data class AppThemeChanged(val theme: AppTheme) : Action
         data class AppearanceColorSchemeChanged(val scheme: AppearanceColorScheme) : Action
+        data class AppearanceTextSizeChanged(val percent: Int) : Action
+        data class AppearanceUIFontChanged(val font: AppUIFont) : Action
+        data class AppearanceCodeFontChanged(val font: AppCodeFont) : Action
+        data class AppearanceReduceMotionChanged(val preference: ReduceMotionPreference) : Action
+        data object ResetAppearanceDefaults : Action
         /** Settings › Language: null follows the system. */
         data class AppLanguageChanged(val locale: Locale?) : Action
         data class ReturnKeySendsChanged(val on: Boolean) : Action
         data class SendVoiceAsAudioChanged(val on: Boolean) : Action
         data class ShowThinkingChanged(val on: Boolean) : Action
         data class TranscriptVerbosityChanged(val verbosity: TranscriptVerbosity) : Action
+        data class WrapCodeBlocksChanged(val on: Boolean) : Action
+        data class TranscriptWidthChanged(val width: TranscriptWidth) : Action
+        data class ShowTurnDiffsChanged(val on: Boolean) : Action
         data class AgentSelectionChanged(val on: Boolean) : Action
         data class DictationChanged(val on: Boolean) : Action
         /** Agent Selection: the agent new sessions start with ("" is the server's). */
@@ -217,6 +230,22 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
                 if (setShared(ThemeSharedKeys.appTheme, action.theme)) haptics.play(Haptic.selection)
             is Action.AppearanceColorSchemeChanged ->
                 if (setShared(ThemeSharedKeys.appearanceColorScheme, action.scheme)) haptics.play(Haptic.selection)
+            is Action.AppearanceTextSizeChanged ->
+                setShared(ThemeSharedKeys.appearanceTextSize, AppearanceTextSize.clamp(action.percent))
+            is Action.AppearanceUIFontChanged ->
+                if (setShared(ThemeSharedKeys.appearanceUIFont, action.font)) haptics.play(Haptic.selection)
+            is Action.AppearanceCodeFontChanged ->
+                if (setShared(ThemeSharedKeys.appearanceCodeFont, action.font)) haptics.play(Haptic.selection)
+            is Action.AppearanceReduceMotionChanged ->
+                if (setShared(ThemeSharedKeys.appearanceReduceMotion, action.preference)) haptics.play(Haptic.selection)
+            Action.ResetAppearanceDefaults -> {
+                setShared(ThemeSharedKeys.appTheme, AppTheme.OpenCode)
+                setShared(ThemeSharedKeys.appearanceColorScheme, AppearanceColorScheme.System)
+                setShared(ThemeSharedKeys.appearanceTextSize, AppearanceTextSize.default)
+                setShared(ThemeSharedKeys.appearanceUIFont, AppUIFont.Inter)
+                setShared(ThemeSharedKeys.appearanceCodeFont, AppCodeFont.OpenMono)
+                setShared(ThemeSharedKeys.appearanceReduceMotion, ReduceMotionPreference.System)
+            }
             is Action.AppLanguageChanged -> {
                 val client = appLanguage
                 if (client.current() == action.locale) return Reduced(state)
@@ -227,6 +256,10 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
             is Action.SendVoiceAsAudioChanged -> setShared(SharedKeys.sendVoiceAsAudio, action.on)
             is Action.ShowThinkingChanged -> setShared(SharedKeys.showThinking, action.on)
             is Action.TranscriptVerbosityChanged -> setShared(SharedKeys.transcriptVerbosity, action.verbosity)
+            is Action.WrapCodeBlocksChanged -> setShared(SharedKeys.wrapCodeBlocks, action.on)
+            is Action.TranscriptWidthChanged ->
+                if (setShared(SharedKeys.transcriptWidth, action.width)) haptics.play(Haptic.selection)
+            is Action.ShowTurnDiffsChanged -> setShared(SharedKeys.showTurnDiffs, action.on)
             is Action.AgentSelectionChanged -> setShared(SharedKeys.agentSelection, action.on)
             is Action.DictationChanged -> setShared(SharedKeys.dictation, action.on)
             is Action.DefaultAgentChanged -> setShared(SharedKeys.defaultAgentID, action.id)

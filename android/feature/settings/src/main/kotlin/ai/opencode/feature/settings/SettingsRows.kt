@@ -52,6 +52,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -87,15 +88,19 @@ import androidx.compose.ui.unit.dp
 /** Settings' type: the app's desktop-derived scale (this branch), not Material's default Roboto list sizes. */
 object SettingsText {
     /** Desktop list item: medium weight (`list.css` 530) at phone size. */
-    val title: TextStyle = OpenCodeTextStyles.callout.copy(fontWeight = FontWeight.Medium)
-    val summary: TextStyle = OpenCodeTextStyles.footnote
-    val header: TextStyle = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium)
+    val title: TextStyle
+        @Composable @ReadOnlyComposable get() = OpenCodeTextStyles.callout.copy(fontWeight = FontWeight.Medium)
+    val summary: TextStyle
+        @Composable @ReadOnlyComposable get() = OpenCodeTextStyles.footnote
+    val header: TextStyle
+        @Composable @ReadOnlyComposable get() = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium)
 
     /** The app's (Inter) scale, with a larger headline for the Settings top app bar's large title. */
-    val typography: Typography = OpenCodeTypography.copy(
-        headlineMedium = OpenCodeTextStyles.title1,
-        headlineLarge = OpenCodeTextStyles.largeTitle,
-    )
+    val typography: Typography
+        @Composable @ReadOnlyComposable get() = OpenCodeTypography.copy(
+            headlineMedium = OpenCodeTextStyles.title1,
+            headlineLarge = OpenCodeTextStyles.largeTitle,
+        )
 }
 
 /** System tints for [SettingsIcon] tiles, light and dark. */

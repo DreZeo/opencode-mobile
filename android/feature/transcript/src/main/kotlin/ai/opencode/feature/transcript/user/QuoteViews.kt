@@ -49,6 +49,7 @@ import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
@@ -88,7 +89,8 @@ fun quoteLine(text: String): String {
     return parts.joinToString(" ")
 }
 
-private val QuoteCardStyle = OpenCodeTextStyles.caption1
+private val QuoteCardStyle: TextStyle
+    @Composable @androidx.compose.runtime.ReadOnlyComposable get() = OpenCodeTextStyles.caption1
 private val QuoteCardPadding = 8.dp
 private val QuoteCardStart = 10.dp
 private val QuoteCardGap = 6.dp

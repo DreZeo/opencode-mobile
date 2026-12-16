@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Görünüş</string>
+    <string name="settings_appearance_section_appearance">Görünüş</string>
+    <string name="settings_appearance_section_text">Mətn</string>
+    <string name="settings_appearance_section_motion">Hərəkət</string>
     <string name="settings_appearance_mode_header">Rejim</string>
     <string name="settings_appearance_theme">Mövzu</string>
+    <string name="settings_appearance_preview_user_message">Sessiya ekranı indi necə görünür?</string>
+    <string name="settings_appearance_preview_assistant_reply">Bu önbaxış mövzunuza, mətn ölçüsünə və şriftlərə uyğundur. Sətirdaxili kod, məsələn %1$s, kod şriftindən istifadə edir.</string>
+    <string name="settings_appearance_preview_description">Görünüş önbaxışı: %1$s, %2$s mövzusu, %3$s mətn ölçüsü, %4$s interfeys şrifti, %5$s kod şrifti, Hərəkəti azalt: %6$s.</string>
+    <string name="settings_appearance_text_size">Mətn ölçüsü</string>
+    <string name="settings_appearance_text_size_summary">Tətbiqdəki mətnləri sistemin şrift ölçüsünün üzərinə miqyaslayır.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Mətn ölçüsünü azalt</string>
+    <string name="settings_appearance_text_size_increase">Mətn ölçüsünü artır</string>
+    <string name="settings_appearance_text_size_percentage_label">Mətn ölçüsü faizi</string>
+    <string name="settings_appearance_ui_font">İnterfeys şrifti</string>
+    <string name="settings_appearance_code_font">Kod şrifti</string>
+    <string name="settings_appearance_font_system_default">Sistemin standartı</string>
+    <string name="settings_appearance_font_system_monospace">Sistemin monospace şrifti</string>
+    <string name="settings_appearance_reduce_motion">Hərəkəti azalt</string>
+    <string name="settings_appearance_reduce_motion_system">Sistem</string>
+    <string name="settings_appearance_reduce_motion_on">Yandırılıb</string>
+    <string name="settings_appearance_reduce_motion_off">Söndürülüb</string>
+    <string name="settings_appearance_reduce_motion_footer">Sistem Android-in “Animasiyaları sil” tənzimləməsinə uyğun gəlir.</string>
+    <string name="settings_appearance_reset">Görünüşü standartlara sıfırla</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Mövzular</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Hər alət çağırışı ayrıca sətirdə göstərilir.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell əmrləri, redaktələr və düşüncələrin təfərrüatları da göstərilir.</string>
     <string name="settings_sessions_show_thinking">Düşünməni göstər</string>
+    <string name="settings_sessions_wrap_code_blocks">Kod bloklarını böl</string>
+    <string name="settings_sessions_transcript_width">Transkript eni</string>
+    <string name="settings_sessions_transcript_width_focused">Fokuslanmış</string>
+    <string name="settings_sessions_transcript_width_comfortable">Rahat</string>
+    <string name="settings_sessions_transcript_width_wide">Geniş</string>
+    <string name="settings_sessions_show_turn_diffs">Növbə fərqlərini göstər</string>
     <string name="settings_sessions_new_sessions_header">Yeni sessiyalar</string>
     <string name="settings_sessions_server_default">Serverin standartı</string>
     <string name="settings_sessions_default_agent">Standart agent</string>

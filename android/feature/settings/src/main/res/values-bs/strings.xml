@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Izgled</string>
+    <string name="settings_appearance_section_appearance">Izgled</string>
+    <string name="settings_appearance_section_text">Tekst</string>
+    <string name="settings_appearance_section_motion">Animacije</string>
     <string name="settings_appearance_mode_header">Način rada</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_preview_user_message">Kako sada izgleda ekran sesije?</string>
+    <string name="settings_appearance_preview_assistant_reply">Ovaj pregled prati tvoju temu, veličinu teksta i fontove. Ugrađeni kod kao %1$s koristi font koda.</string>
+    <string name="settings_appearance_preview_description">Pregled izgleda: %1$s, tema %2$s, veličina teksta %3$s, font sučelja %4$s, font koda %5$s, smanjenje animacija %6$s.</string>
+    <string name="settings_appearance_text_size">Veličina teksta</string>
+    <string name="settings_appearance_text_size_summary">Mijenja veličinu teksta u cijeloj aplikaciji dodatno uz sistemsku veličinu fonta.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Smanji veličinu teksta</string>
+    <string name="settings_appearance_text_size_increase">Povećaj veličinu teksta</string>
+    <string name="settings_appearance_text_size_percentage_label">Postotak veličine teksta</string>
+    <string name="settings_appearance_ui_font">Font sučelja</string>
+    <string name="settings_appearance_code_font">Font koda</string>
+    <string name="settings_appearance_font_system_default">Podrazumijevano u sistemu</string>
+    <string name="settings_appearance_font_system_monospace">Sistemski monospace</string>
+    <string name="settings_appearance_reduce_motion">Smanji animacije</string>
+    <string name="settings_appearance_reduce_motion_system">Sistem</string>
+    <string name="settings_appearance_reduce_motion_on">Uključeno</string>
+    <string name="settings_appearance_reduce_motion_off">Isključeno</string>
+    <string name="settings_appearance_reduce_motion_footer">Sistem prati Androidovu postavku „Ukloni animacije“.</string>
+    <string name="settings_appearance_reset">Vrati izgled na podrazumijevano</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Teme</string>
@@ -77,6 +99,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Svaki poziv alata ima svoj red.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell komande, uređivanja i misli također prikazuju detalje.</string>
     <string name="settings_sessions_show_thinking">Prikaži razmišljanje</string>
+    <string name="settings_sessions_wrap_code_blocks">Prelamaj blokove koda</string>
+    <string name="settings_sessions_transcript_width">Širina transkripta</string>
+    <string name="settings_sessions_transcript_width_focused">Fokusirano</string>
+    <string name="settings_sessions_transcript_width_comfortable">Udobno</string>
+    <string name="settings_sessions_transcript_width_wide">Širokougaona</string>
+    <string name="settings_sessions_show_turn_diffs">Prikaži razlike po krugovima</string>
     <string name="settings_sessions_new_sessions_header">Nove sesije</string>
     <string name="settings_sessions_server_default">Podrazumijevano na serveru</string>
     <string name="settings_sessions_default_agent">Podrazumijevani agent</string>

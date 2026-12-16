@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Aparença</string>
+    <string name="settings_appearance_section_appearance">Aparença</string>
+    <string name="settings_appearance_section_text">Text</string>
+    <string name="settings_appearance_section_motion">Moviment</string>
     <string name="settings_appearance_mode_header">Mode</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_preview_user_message">Com es veu ara la pantalla de la sessió?</string>
+    <string name="settings_appearance_preview_assistant_reply">Aquesta vista prèvia segueix el teu tema, la mida del text i les tipografies. El codi en línia com %1$s fa servir la tipografia de codi.</string>
+    <string name="settings_appearance_preview_description">Vista prèvia de l\'aparença: %1$s, tema %2$s, mida del text %3$s, tipografia de la interfície %4$s, tipografia de codi %5$s, reducció del moviment: %6$s.</string>
+    <string name="settings_appearance_text_size">Mida del text</string>
+    <string name="settings_appearance_text_size_summary">Escala el text de tota l\'aplicació a més de la mida de lletra del sistema.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Redueix la mida del text</string>
+    <string name="settings_appearance_text_size_increase">Augmenta la mida del text</string>
+    <string name="settings_appearance_text_size_percentage_label">Percentatge de mida del text</string>
+    <string name="settings_appearance_ui_font">Tipografia de la interfície</string>
+    <string name="settings_appearance_code_font">Tipografia de codi</string>
+    <string name="settings_appearance_font_system_default">Per defecte del sistema</string>
+    <string name="settings_appearance_font_system_monospace">Monoespaiada del sistema</string>
+    <string name="settings_appearance_reduce_motion">Redueix el moviment</string>
+    <string name="settings_appearance_reduce_motion_system">Sistema</string>
+    <string name="settings_appearance_reduce_motion_on">Activat</string>
+    <string name="settings_appearance_reduce_motion_off">Desactivat</string>
+    <string name="settings_appearance_reduce_motion_footer">El sistema segueix l\'opció Elimina les animacions d\'Android.</string>
+    <string name="settings_appearance_reset">Restableix l\'aparença als valors per defecte</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temes</string>
@@ -77,6 +99,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Cada crida d\'eina té la seva pròpia línia.</string>
     <string name="settings_sessions_verbosity_high_summary">Les ordres de shell, les edicions i els pensaments també mostren els detalls.</string>
     <string name="settings_sessions_show_thinking">Mostra el pensament</string>
+    <string name="settings_sessions_wrap_code_blocks">Ajusta els blocs de codi</string>
+    <string name="settings_sessions_transcript_width">Amplada de la transcripció</string>
+    <string name="settings_sessions_transcript_width_focused">Enfocada</string>
+    <string name="settings_sessions_transcript_width_comfortable">Còmoda</string>
+    <string name="settings_sessions_transcript_width_wide">Gran angular</string>
+    <string name="settings_sessions_show_turn_diffs">Mostra les diferències dels torns</string>
     <string name="settings_sessions_new_sessions_header">Noves sessions</string>
     <string name="settings_sessions_server_default">Per defecte del servidor</string>
     <string name="settings_sessions_default_agent">Agent per defecte</string>

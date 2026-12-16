@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">រូបរាង</string>
+    <string name="settings_appearance_section_appearance">រូបរាង</string>
+    <string name="settings_appearance_section_text">អត្ថបទ</string>
+    <string name="settings_appearance_section_motion">ចលនា</string>
     <string name="settings_appearance_mode_header">របៀប</string>
     <string name="settings_appearance_theme">ស្បែក</string>
+    <string name="settings_appearance_preview_user_message">តើអេក្រង់សម័យមើលទៅយ៉ាងណាឥឡូវនេះ?</string>
+    <string name="settings_appearance_preview_assistant_reply">ការមើលជាមុននេះធ្វើតាមស្បែក ទំហំអត្ថបទ និងពុម្ពអក្សររបស់អ្នក។ កូដក្នុងបន្ទាត់ដូចជា %1$s ប្រើពុម្ពអក្សរកូដ។</string>
+    <string name="settings_appearance_preview_description">ការមើលរូបរាងជាមុន៖ %1$s, ស្បែក %2$s, ទំហំអត្ថបទ %3$s, ពុម្ពអក្សរចំណុចប្រទាក់ %4$s, ពុម្ពអក្សរកូដ %5$s, បន្ថយចលនា %6$s។</string>
+    <string name="settings_appearance_text_size">ទំហំអត្ថបទ</string>
+    <string name="settings_appearance_text_size_summary">ធ្វើមាត្រដ្ឋានអត្ថបទទូទាំងកម្មវិធី បន្ថែមលើទំហំពុម្ពអក្សរប្រព័ន្ធរបស់អ្នក។</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">បន្ថយទំហំអត្ថបទ</string>
+    <string name="settings_appearance_text_size_increase">បង្កើនទំហំអត្ថបទ</string>
+    <string name="settings_appearance_text_size_percentage_label">ភាគរយទំហំអត្ថបទ</string>
+    <string name="settings_appearance_ui_font">ពុម្ពអក្សរចំណុចប្រទាក់</string>
+    <string name="settings_appearance_code_font">ពុម្ពអក្សរកូដ</string>
+    <string name="settings_appearance_font_system_default">លំនាំដើមរបស់ប្រព័ន្ធ</string>
+    <string name="settings_appearance_font_system_monospace">ម៉ូណូស្ពេសប្រព័ន្ធ</string>
+    <string name="settings_appearance_reduce_motion">បន្ថយចលនា</string>
+    <string name="settings_appearance_reduce_motion_system">ប្រព័ន្ធ</string>
+    <string name="settings_appearance_reduce_motion_on">បើក</string>
+    <string name="settings_appearance_reduce_motion_off">បិទ</string>
+    <string name="settings_appearance_reduce_motion_footer">ប្រព័ន្ធធ្វើតាមការកំណត់ «លុបចលនា» របស់ Android។</string>
+    <string name="settings_appearance_reset">ស្តាររូបរាងទៅលំនាំដើម</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">ស្បែក</string>
@@ -75,6 +97,12 @@
     <string name="settings_sessions_verbosity_medium_summary">ការប្រើឧបករណ៍នីមួយៗមានបន្ទាត់ផ្ទាល់ខ្លួន។</string>
     <string name="settings_sessions_verbosity_high_summary">ពាក្យបញ្ជាសែល, ការកែសម្រួល និងគំនិត ក៏បង្ហាញព័ត៌មានលម្អិតដែរ។</string>
     <string name="settings_sessions_show_thinking">បង្ហាញការគិត</string>
+    <string name="settings_sessions_wrap_code_blocks">បំបែកប្លុកកូដស្វ័យប្រវត្តិ</string>
+    <string name="settings_sessions_transcript_width">ទទឹងកំណត់ត្រាសន្ទនា</string>
+    <string name="settings_sessions_transcript_width_focused">ផ្តោត</string>
+    <string name="settings_sessions_transcript_width_comfortable">ងាយស្រួល</string>
+    <string name="settings_sessions_transcript_width_wide">មុំទូលាយ</string>
+    <string name="settings_sessions_show_turn_diffs">បង្ហាញភាពខុសគ្នាតាមវេន</string>
     <string name="settings_sessions_new_sessions_header">សម័យថ្មី។</string>
     <string name="settings_sessions_server_default">លំនាំដើមរបស់ម៉ាស៊ីនមេ</string>
     <string name="settings_sessions_default_agent">ភ្នាក់ងារលំនាំដើម</string>

@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">පෙනුම</string>
+    <string name="settings_appearance_section_appearance">පෙනුම</string>
+    <string name="settings_appearance_section_text">පෙළ</string>
+    <string name="settings_appearance_section_motion">චලනය</string>
     <string name="settings_appearance_mode_header">ප්‍රකාරය</string>
     <string name="settings_appearance_theme">තේමාව</string>
+    <string name="settings_appearance_preview_user_message">දැන් සැසි තිරය කියවෙන්නේ කොහොමද?</string>
+    <string name="settings_appearance_preview_assistant_reply">මෙම පෙරදසුන ඔබේ තේමාව, පෙළ ප්‍රමාණය සහ අකුරු අනුගමනය කරයි. පේළිය තුළ ඇති %1$s වැනි කේතය කේත අකුරු භාවිත කරයි.</string>
+    <string name="settings_appearance_preview_description">පෙනුම් පෙරදසුන: %1$s, %2$s තේමාව, %3$s පෙළ ප්‍රමාණය, %4$s UI අකුරු, %5$s කේත අකුරු, චලනය අඩු කිරීම %6$s.</string>
+    <string name="settings_appearance_text_size">පෙළ ප්‍රමාණය</string>
+    <string name="settings_appearance_text_size_summary">ඔබේ පද්ධති අකුරු ප්‍රමාණයට අමතරව යෙදුම පුරා පෙළේ ප්‍රමාණය වෙනස් කරයි.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">පෙළ ප්‍රමාණය අඩු කරන්න</string>
+    <string name="settings_appearance_text_size_increase">පෙළ ප්‍රමාණය වැඩි කරන්න</string>
+    <string name="settings_appearance_text_size_percentage_label">පෙළ ප්‍රමාණයේ ප්‍රතිශතය</string>
+    <string name="settings_appearance_ui_font">UI අකුරු</string>
+    <string name="settings_appearance_code_font">කේත අකුරු</string>
+    <string name="settings_appearance_font_system_default">පද්ධති පෙරනිමිය</string>
+    <string name="settings_appearance_font_system_monospace">පද්ධති මොනොස්පේස්</string>
+    <string name="settings_appearance_reduce_motion">චලනය අඩු කරන්න</string>
+    <string name="settings_appearance_reduce_motion_system">පද්ධතිය</string>
+    <string name="settings_appearance_reduce_motion_on">සක්‍රියයි</string>
+    <string name="settings_appearance_reduce_motion_off">අක්‍රියයි</string>
+    <string name="settings_appearance_reduce_motion_footer">පද්ධතිය Android හි සජීවීකරණ ඉවත් කිරීමේ සැකසුම අනුගමනය කරයි.</string>
+    <string name="settings_appearance_reset">පෙනුම පෙරනිමියට යළි පිහිටුවන්න</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">තේමා</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">සෑම මෙවලම් කැඳවීමකටම වෙනම පේළියක් ලැබේ.</string>
     <string name="settings_sessions_verbosity_high_summary">ෂෙල් විධාන, සංස්කරණ සහ සිතුවිලිවල විස්තරද පෙන්වයි.</string>
     <string name="settings_sessions_show_thinking">සිතීම පෙන්වන්න</string>
+    <string name="settings_sessions_wrap_code_blocks">කේත කොටස් නවන්න</string>
+    <string name="settings_sessions_transcript_width">සංවාද පිටපතේ පළල</string>
+    <string name="settings_sessions_transcript_width_focused">අවධානගත</string>
+    <string name="settings_sessions_transcript_width_comfortable">සුවපහසු</string>
+    <string name="settings_sessions_transcript_width_wide">පුළුල්</string>
+    <string name="settings_sessions_show_turn_diffs">වාර වෙනස්කම් පෙන්වන්න</string>
     <string name="settings_sessions_new_sessions_header">නව සැසි</string>
     <string name="settings_sessions_server_default">සේවාදායක පෙරනිමිය</string>
     <string name="settings_sessions_default_agent">පෙරනිමි නියෝජිතයා</string>

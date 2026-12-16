@@ -6,6 +6,7 @@ import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.drawer.container.clearAndMergeSemantics
 import ai.opencode.feature.drawer.motion.DirectionalPan
 import ai.opencode.feature.drawer.motion.DrawerPanRegions
+import ai.opencode.feature.media.transcriptColumnWidth
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -175,7 +176,7 @@ fun CatchUpStack(
                     top = CatchUpMetrics.headerHeight,
                     bottom = CatchUpMetrics.footerHeight,
                 )
-                .widthIn(max = CatchUpMetrics.cardMaxWidth)
+                .transcriptColumnWidth()
                 .fillMaxSize()
                 .onSizeChanged { size ->
                     val height = size.height / density.density

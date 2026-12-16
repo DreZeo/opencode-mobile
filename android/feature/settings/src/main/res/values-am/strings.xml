@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">መልክ</string>
+    <string name="settings_appearance_section_appearance">መልክ</string>
+    <string name="settings_appearance_section_text">ጽሑፍ</string>
+    <string name="settings_appearance_section_motion">እንቅስቃሴ</string>
     <string name="settings_appearance_mode_header">ሁነታ</string>
     <string name="settings_appearance_theme">ገጽታ</string>
+    <string name="settings_appearance_preview_user_message">የክፍለ ጊዜው ማያ አሁን እንዴት ይነበባል?</string>
+    <string name="settings_appearance_preview_assistant_reply">ይህ ቅድመ እይታ ገጽታዎን፣ የጽሑፍ መጠንዎን እና ቅርጸ-ቁምፊዎችን ይከተላል። እንደ %1$s ያለ በመስመር ውስጥ ኮድ የኮድ ቅርጸ-ቁምፊን ይጠቀማል።</string>
+    <string name="settings_appearance_preview_description">የመልክ ቅድመ እይታ፡ %1$s፣ %2$s ገጽታ፣ %3$s የጽሑፍ መጠን፣ %4$s UI ቅርጸ-ቁምፊ፣ %5$s የኮድ ቅርጸ-ቁምፊ፣ እንቅስቃሴን ቀንስ %6$s።</string>
+    <string name="settings_appearance_text_size">የጽሑፍ መጠን</string>
+    <string name="settings_appearance_text_size_summary">የስርዓትዎን የቅርጸ-ቁምፊ መጠን መሠረት አድርጎ በመተግበሪያው ውስጥ ያለውን ጽሑፍ ያስተካክላል።</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">የጽሑፍ መጠን ቀንስ</string>
+    <string name="settings_appearance_text_size_increase">የጽሑፍ መጠን ጨምር</string>
+    <string name="settings_appearance_text_size_percentage_label">የጽሑፍ መጠን መቶኛ</string>
+    <string name="settings_appearance_ui_font">UI ቅርጸ-ቁምፊ</string>
+    <string name="settings_appearance_code_font">የኮድ ቅርጸ-ቁምፊ</string>
+    <string name="settings_appearance_font_system_default">የስርዓቱ ነባሪ</string>
+    <string name="settings_appearance_font_system_monospace">የስርዓቱ ሞኖስፔስ</string>
+    <string name="settings_appearance_reduce_motion">እንቅስቃሴን ቀንስ</string>
+    <string name="settings_appearance_reduce_motion_system">ስርዓት</string>
+    <string name="settings_appearance_reduce_motion_on">በርቷል</string>
+    <string name="settings_appearance_reduce_motion_off">ጠፍቷል</string>
+    <string name="settings_appearance_reduce_motion_footer">ስርዓት የAndroid የአኒሜሽኖችን አስወግድ ቅንብር ይከተላል።</string>
+    <string name="settings_appearance_reset">መልክን ወደ ነባሪ መልስ</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">ገጽታዎች</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">እያንዳንዱ የመሳሪያ ጥሪ የራሱ መስመር ይኖረዋል።</string>
     <string name="settings_sessions_verbosity_high_summary">የሼል ትዕዛዞች፣ አርትዖቶች እና ሐሳቦች ዝርዝሮቻቸውንም ያሳያሉ።</string>
     <string name="settings_sessions_show_thinking">ማሰብን አሳይ</string>
+    <string name="settings_sessions_wrap_code_blocks">የኮድ ብሎኮችን አጥፍ</string>
+    <string name="settings_sessions_transcript_width">የውይይት ጽሑፍ ስፋት</string>
+    <string name="settings_sessions_transcript_width_focused">ያተኮረ</string>
+    <string name="settings_sessions_transcript_width_comfortable">ምቹ</string>
+    <string name="settings_sessions_transcript_width_wide">ሰፊ</string>
+    <string name="settings_sessions_show_turn_diffs">የዙር ልዩነቶችን አሳይ</string>
     <string name="settings_sessions_new_sessions_header">አዲስ ክፍለ ጊዜዎች</string>
     <string name="settings_sessions_server_default">የአገልጋዩ ነባሪ</string>
     <string name="settings_sessions_default_agent">ነባሪ ወኪል</string>

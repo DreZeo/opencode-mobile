@@ -2,6 +2,7 @@ package ai.opencode.feature.media
 
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
+import ai.opencode.core.sharing.TranscriptWidth
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
 import androidx.compose.ui.geometry.Offset
@@ -20,6 +21,15 @@ class MediaZoomGeometryTests {
     @get:Rule val isolation = TestIsolationRule()
 
     private val page = Size(440f, 956f)
+
+    @Test
+    fun transcriptWidthChoiceMapsToFocusedComfortableAndUncappedColumns() {
+        assertEquals(560f, TranscriptMetrics.columnWidth(TranscriptWidth.Focused)?.value)
+        assertEquals(720f, TranscriptMetrics.columnWidth(TranscriptWidth.Comfortable)?.value)
+        assertEquals(null, TranscriptMetrics.columnWidth(TranscriptWidth.Wide))
+        assertEquals(TranscriptMetrics.focusedColumnWidth, TranscriptMetrics.columnWidth(TranscriptWidth.Focused))
+        assertEquals(TranscriptMetrics.readableColumnWidth, TranscriptMetrics.columnWidth(TranscriptWidth.Comfortable))
+    }
 
     /** CGPoint equality: `-0` equals `0` (Compose's `Offset` compares bits). */
     private fun assertPoint(expected: Offset, actual: Offset) {

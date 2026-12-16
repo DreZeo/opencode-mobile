@@ -202,7 +202,7 @@ private fun ChromeBottom(model: ViewerChromeModel, safe: WindowInsets, onTouch: 
         model.movie?.let { MovieSeekBar(it, onTouch) }
         if (model.count > 1) PageDots(model.index, model.count, Modifier.padding(top = 8.dp, bottom = 4.dp))
         Row(
-            Modifier.widthIn(max = TranscriptMetrics.readableColumnWidth).fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 12.dp),
+            Modifier.transcriptColumnWidth().fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 12.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
         ) {

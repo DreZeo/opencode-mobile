@@ -25,6 +25,23 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">ចម្លងកូដ</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="other">%1$d ឯកសារដែលបានផ្លាស់ប្តូរ</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">បន្ថែម %1$d, លុប %2$d</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">បានបន្ថែម</string>
+    <string name="transcript_turn_diff_file_deleted">បានលុប</string>
+    <string name="transcript_turn_diff_file_modified">បានកែប្រែ</string>
+    <string name="transcript_turn_diff_file_changed">បានផ្លាស់ប្តូរ</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, បន្ថែម %3$d, លុប %4$d</string>
+    <string name="transcript_turn_diff_loading">កំពុងផ្ទុកឯកសារដែលបានផ្លាស់ប្តូរ</string>
+    <string name="transcript_turn_diff_unavailable">មិនមានភាពខុសគ្នា</string>
+    <string name="transcript_turn_diff_show_all">បង្ហាញទាំងអស់</string>
+    <string name="transcript_turn_diff_show_less">បង្ហាញតិច</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">រួចរាល់</string>
     <string name="transcript_task_not_done_description">មិនទាន់រួចរាល់</string>

@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Videz</string>
+    <string name="settings_appearance_section_appearance">Videz</string>
+    <string name="settings_appearance_section_text">Besedilo</string>
+    <string name="settings_appearance_section_motion">Gibanje</string>
     <string name="settings_appearance_mode_header">Način</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_preview_user_message">Kako se zdaj bere zaslon seje?</string>
+    <string name="settings_appearance_preview_assistant_reply">Ta predogled upošteva vašo temo, velikost besedila in pisave. Koda v vrstici, kot je %1$s, uporablja pisavo za kodo.</string>
+    <string name="settings_appearance_preview_description">Predogled videza: %1$s, tema %2$s, velikost besedila %3$s, pisava vmesnika %4$s, pisava kode %5$s, zmanjšaj gibanje %6$s.</string>
+    <string name="settings_appearance_text_size">Velikost besedila</string>
+    <string name="settings_appearance_text_size_summary">Prilagodi velikost besedila po vsej aplikaciji glede na velikost pisave v sistemu.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Zmanjšaj velikost besedila</string>
+    <string name="settings_appearance_text_size_increase">Povečaj velikost besedila</string>
+    <string name="settings_appearance_text_size_percentage_label">Odstotek velikosti besedila</string>
+    <string name="settings_appearance_ui_font">Pisava vmesnika</string>
+    <string name="settings_appearance_code_font">Pisava kode</string>
+    <string name="settings_appearance_font_system_default">Privzeto za sistem</string>
+    <string name="settings_appearance_font_system_monospace">Sistemska monospace</string>
+    <string name="settings_appearance_reduce_motion">Zmanjšaj gibanje</string>
+    <string name="settings_appearance_reduce_motion_system">Sistem</string>
+    <string name="settings_appearance_reduce_motion_on">Vklopljeno</string>
+    <string name="settings_appearance_reduce_motion_off">Izklopljeno</string>
+    <string name="settings_appearance_reduce_motion_footer">Sistem sledi nastavitvi Odstrani animacije v Androidu.</string>
+    <string name="settings_appearance_reset">Ponastavi videz na privzeto</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Teme</string>
@@ -78,6 +100,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Vsak klic orodja ima svojo vrstico.</string>
     <string name="settings_sessions_verbosity_high_summary">Prikažejo se tudi podrobnosti ukazov lupine, urejanj in misli.</string>
     <string name="settings_sessions_show_thinking">Prikaži razmišljanje</string>
+    <string name="settings_sessions_wrap_code_blocks">Prelomi bloke kode</string>
+    <string name="settings_sessions_transcript_width">Širina prepisa</string>
+    <string name="settings_sessions_transcript_width_focused">Osredotočeno</string>
+    <string name="settings_sessions_transcript_width_comfortable">Udobno</string>
+    <string name="settings_sessions_transcript_width_wide">Širokokotni</string>
+    <string name="settings_sessions_show_turn_diffs">Prikaži razlike po korakih</string>
     <string name="settings_sessions_new_sessions_header">Nove seje</string>
     <string name="settings_sessions_server_default">Privzeto za strežnik</string>
     <string name="settings_sessions_default_agent">Privzeti agent</string>

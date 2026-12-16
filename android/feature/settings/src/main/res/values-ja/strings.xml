@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">外観</string>
+    <string name="settings_appearance_section_appearance">外観</string>
+    <string name="settings_appearance_section_text">テキスト</string>
+    <string name="settings_appearance_section_motion">動き</string>
     <string name="settings_appearance_mode_header">モード</string>
     <string name="settings_appearance_theme">テーマ</string>
+    <string name="settings_appearance_preview_user_message">セッション画面は今どう見えますか？</string>
+    <string name="settings_appearance_preview_assistant_reply">このプレビューはテーマ、文字サイズ、フォントに従います。%1$s のようなインラインコードにはコードフォントが使われます。</string>
+    <string name="settings_appearance_preview_description">外観のプレビュー：%1$s、%2$sテーマ、文字サイズ %3$s、UI フォント %4$s、コードフォント %5$s、動きを減らす %6$s。</string>
+    <string name="settings_appearance_text_size">文字サイズ</string>
+    <string name="settings_appearance_text_size_summary">システムのフォントサイズに加えて、アプリ全体の文字サイズを調整します。</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">文字サイズを小さく</string>
+    <string name="settings_appearance_text_size_increase">文字サイズを大きく</string>
+    <string name="settings_appearance_text_size_percentage_label">文字サイズの割合</string>
+    <string name="settings_appearance_ui_font">UI フォント</string>
+    <string name="settings_appearance_code_font">コードフォント</string>
+    <string name="settings_appearance_font_system_default">システムのデフォルト</string>
+    <string name="settings_appearance_font_system_monospace">システムの等幅フォント</string>
+    <string name="settings_appearance_reduce_motion">動きを減らす</string>
+    <string name="settings_appearance_reduce_motion_system">システム</string>
+    <string name="settings_appearance_reduce_motion_on">オン</string>
+    <string name="settings_appearance_reduce_motion_off">オフ</string>
+    <string name="settings_appearance_reduce_motion_footer">システムを選ぶと、Android の「アニメーションを削除」設定に従います。</string>
+    <string name="settings_appearance_reset">外観をデフォルトにリセット</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">テーマ</string>
@@ -75,6 +97,12 @@
     <string name="settings_sessions_verbosity_medium_summary">ツール呼び出しを1行ずつ表示します。</string>
     <string name="settings_sessions_verbosity_high_summary">シェルコマンド、編集、思考の詳細も表示します。</string>
     <string name="settings_sessions_show_thinking">思考を表示</string>
+    <string name="settings_sessions_wrap_code_blocks">コードブロックを折り返す</string>
+    <string name="settings_sessions_transcript_width">会話履歴の幅</string>
+    <string name="settings_sessions_transcript_width_focused">フォーカス</string>
+    <string name="settings_sessions_transcript_width_comfortable">快適</string>
+    <string name="settings_sessions_transcript_width_wide">広め</string>
+    <string name="settings_sessions_show_turn_diffs">ターンの差分を表示</string>
     <string name="settings_sessions_new_sessions_header">新しいセッション</string>
     <string name="settings_sessions_server_default">サーバーのデフォルト</string>
     <string name="settings_sessions_default_agent">デフォルトのエージェント</string>

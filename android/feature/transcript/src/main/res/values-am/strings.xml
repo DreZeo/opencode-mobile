@@ -26,6 +26,24 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">ኮዱን ኮፒ አድርግ</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d የተቀየረ ፋይል</item>
+        <item quantity="other">%1$d የተቀየሩ ፋይሎች</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d ጭማሪዎች፣ %2$d መቀነሶች</string>
+    <string name="transcript_turn_diff_header_description">%1$s፣ %2$s</string>
+    <string name="transcript_turn_diff_file_added">ተጨምሯል</string>
+    <string name="transcript_turn_diff_file_deleted">ተሰርዟል</string>
+    <string name="transcript_turn_diff_file_modified">ተቀይሯል</string>
+    <string name="transcript_turn_diff_file_changed">ተለውጧል</string>
+    <string name="transcript_turn_diff_file_description">%1$s፣ %2$s፣ %3$d ጭማሪዎች፣ %4$d መቀነሶች</string>
+    <string name="transcript_turn_diff_loading">የተቀየሩ ፋይሎችን በመጫን ላይ</string>
+    <string name="transcript_turn_diff_unavailable">ልዩነቱ አይገኝም</string>
+    <string name="transcript_turn_diff_show_all">ሁሉንም አሳይ</string>
+    <string name="transcript_turn_diff_show_less">ያነሰ አሳይ</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">ተጠናቋል</string>
     <string name="transcript_task_not_done_description">አልተጠናቀቀም</string>

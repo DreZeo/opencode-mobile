@@ -25,6 +25,23 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">ສຳເນົາລະຫັດ</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="other">%1$d ໄຟລ໌ທີ່ປ່ຽນແປງ</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">ເພີ່ມ %1$d, ລຶບ %2$d</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">ເພີ່ມ</string>
+    <string name="transcript_turn_diff_file_deleted">ລຶບ</string>
+    <string name="transcript_turn_diff_file_modified">ແກ້ໄຂ</string>
+    <string name="transcript_turn_diff_file_changed">ປ່ຽນແປງ</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, ເພີ່ມ %3$d, ລຶບ %4$d</string>
+    <string name="transcript_turn_diff_loading">ກຳລັງໂຫຼດໄຟລ໌ທີ່ປ່ຽນແປງ</string>
+    <string name="transcript_turn_diff_unavailable">ຄວາມແຕກຕ່າງບໍ່ພ້ອມໃຊ້ງານ</string>
+    <string name="transcript_turn_diff_show_all">ສະແດງທັງໝົດ</string>
+    <string name="transcript_turn_diff_show_less">ສະແດງໜ້ອຍລົງ</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">ສຳເລັດ</string>
     <string name="transcript_task_not_done_description">ຍັງບໍ່ສຳເລັດ</string>

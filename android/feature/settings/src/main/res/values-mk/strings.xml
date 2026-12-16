@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Изглед</string>
+    <string name="settings_appearance_section_appearance">Изглед</string>
+    <string name="settings_appearance_section_text">Текст</string>
+    <string name="settings_appearance_section_motion">Движење</string>
     <string name="settings_appearance_mode_header">Режим</string>
     <string name="settings_appearance_theme">Тема</string>
+    <string name="settings_appearance_preview_user_message">Како се чита екранот на сесијата сега?</string>
+    <string name="settings_appearance_preview_assistant_reply">Овој преглед ја следи твојата тема, големината на текстот и фонтовите. Вградениот код како %1$s го користи фонтот за код.</string>
+    <string name="settings_appearance_preview_description">Преглед на изгледот: %1$s, тема %2$s, големина на текст %3$s, фонт на интерфејсот %4$s, фонт за код %5$s, намали движење %6$s.</string>
+    <string name="settings_appearance_text_size">Големина на текст</string>
+    <string name="settings_appearance_text_size_summary">Ја прилагодува големината на текстот низ апликацијата врз системската големина на фонтот.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Намали ја големината на текстот</string>
+    <string name="settings_appearance_text_size_increase">Зголеми ја големината на текстот</string>
+    <string name="settings_appearance_text_size_percentage_label">Процент на големината на текстот</string>
+    <string name="settings_appearance_ui_font">Фонт на интерфејс</string>
+    <string name="settings_appearance_code_font">Фонт за код</string>
+    <string name="settings_appearance_font_system_default">Стандардно за системот</string>
+    <string name="settings_appearance_font_system_monospace">Системски моноширински</string>
+    <string name="settings_appearance_reduce_motion">Намали движење</string>
+    <string name="settings_appearance_reduce_motion_system">Систем</string>
+    <string name="settings_appearance_reduce_motion_on">Вклучено</string>
+    <string name="settings_appearance_reduce_motion_off">Исклучено</string>
+    <string name="settings_appearance_reduce_motion_footer">Системот го следи поставувањето „Отстрани анимации“ на Android.</string>
+    <string name="settings_appearance_reset">Врати го изгледот на стандардно</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Теми</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Секој повик до алатка добива свој ред.</string>
     <string name="settings_sessions_verbosity_high_summary">Се прикажуваат и деталите за наредбите во школка, уредувањата и мислите.</string>
     <string name="settings_sessions_show_thinking">Прикажи размислување</string>
+    <string name="settings_sessions_wrap_code_blocks">Преломи ги блоковите со код</string>
+    <string name="settings_sessions_transcript_width">Ширина на транскриптот</string>
+    <string name="settings_sessions_transcript_width_focused">Фокусиран</string>
+    <string name="settings_sessions_transcript_width_comfortable">Удобен</string>
+    <string name="settings_sessions_transcript_width_wide">Широкоаголен</string>
+    <string name="settings_sessions_show_turn_diffs">Прикажи разлики по потег</string>
     <string name="settings_sessions_new_sessions_header">Нови сесии</string>
     <string name="settings_sessions_server_default">Стандардно за серверот</string>
     <string name="settings_sessions_default_agent">Стандарден агент</string>

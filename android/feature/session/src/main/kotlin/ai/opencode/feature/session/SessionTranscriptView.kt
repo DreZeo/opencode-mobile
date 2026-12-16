@@ -11,6 +11,8 @@ import ai.opencode.core.motion.MotionRollDirection
 import ai.opencode.core.motion.MotionTransition
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.motion.transitionBlurEffect
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.OpenCodeIcon
@@ -172,6 +174,7 @@ fun SessionTranscriptView(
     val presenter = LocalMediaPresenter.current
     val reducedMotion = rememberReduceMotion()
     val hour24 = remember(context) { DateFormat.is24HourFormat(context) }
+    val showTurnDiffs by remember { shared(SharedKeys.showTurnDiffs).flow }.collectAsState()
     val cache = remember { SessionTranscriptView.ProjectionCache() }
 
     // iOS projects in `body`: here once per state change, off the cache, so a keystroke that
@@ -182,10 +185,11 @@ fun SessionTranscriptView(
         scrollEdgeBridge = scrollEdgeBridge,
         hour24 = hour24,
         holdsWorking = holdsWorking,
+        showTurnDiffs = showTurnDiffs,
     )
-    val projection by remember(store, hour24, holdsWorking) {
+    val projection by remember(store, hour24, holdsWorking, showTurnDiffs) {
         store.states.map(::project).distinctUntilChanged()
-    }.collectAsState(remember(store, hour24, holdsWorking) { project(store.state) })
+    }.collectAsState(remember(store, hour24, holdsWorking, showTurnDiffs) { project(store.state) })
     val latestProjection by rememberUpdatedState(projection)
     val showsMoveToBackground by store.observe { it.showsMoveToBackground }
 
@@ -495,6 +499,7 @@ object SessionTranscriptView {
         now: Double = AgentActivityClock.now(),
         hour24: Boolean? = null,
         holdsWorking: Boolean = false,
+        showTurnDiffs: Boolean = false,
     ): Projection {
         val visibleItems = cache.resolveVisibleItems(
             items = state.items,
@@ -575,6 +580,10 @@ object SessionTranscriptView {
             sendGeneration = state.sendGeneration,
             newMessages = newMessages,
             snapshotRevision = state.perfSnapshotRevision,
+            showTurnDiffs = showTurnDiffs,
+            turnDiffs = state.turnDiffs,
+            turnDiffUnsupported = state.turnDiffUnsupported,
+            turnDiffSteerOrigins = state.turnDiffSteerOrigins,
         )
         return Projection(configuration, working)
     }
@@ -675,6 +684,8 @@ object SessionTranscriptView {
         is TranscriptAction.PendingInputSendNowTapped -> Action.PendingInputSendNowTapped(action.inputID)
         is TranscriptAction.PendingInputMoveToQueueTapped -> Action.PendingInputMoveToQueueTapped(action.inputID)
         is TranscriptAction.PendingInputCancelTapped -> Action.PendingInputCancelTapped(action.inputID)
+        is TranscriptAction.TurnDiffAppeared -> Action.TurnDiffAppeared(action.from)
+        is TranscriptAction.RetryTurnDiffTapped -> Action.RetryTurnDiffTapped(action.from)
         is TranscriptAction.OpenFile, is TranscriptAction.PreviewImage, is TranscriptAction.OpenPastedText -> null
     }
 

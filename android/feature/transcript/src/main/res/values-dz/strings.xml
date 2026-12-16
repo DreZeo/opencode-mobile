@@ -25,6 +25,23 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">ཨང་རྟགས་འདྲ་བཤུས།</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="other">%1$d བསྒྱུར་བཅོས་བྱུང་མི་ཡིག་སྣོད་ཚུ།</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d ཁ་སྐོང་དང་ %2$d བཏོན་གཏང་།</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">ཁ་སྐོང་བརྐྱབ་མི</string>
+    <string name="transcript_turn_diff_file_deleted">བཏོན་གཏང་མི</string>
+    <string name="transcript_turn_diff_file_modified">བསྒྱུར་བཅོས་འབད་མི</string>
+    <string name="transcript_turn_diff_file_changed">བསྒྱུར་བཅོས་བྱུང་མི</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, %3$d ཁ་སྐོང་དང་ %4$d བཏོན་གཏང་།</string>
+    <string name="transcript_turn_diff_loading">བསྒྱུར་བཅོས་བྱུང་མི་ཡིག་སྣོད་ཚུ་མངོན་གསལ་འབད་དོ།</string>
+    <string name="transcript_turn_diff_unavailable">ཁྱད་པར་འཐོབ་མི་ཚུགས།</string>
+    <string name="transcript_turn_diff_show_all">ཆ་མཉམ་སྟོན།</string>
+    <string name="transcript_turn_diff_show_less">ཉུང་སུ་སྟོན།</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">འབད་ཚར།</string>
     <string name="transcript_task_not_done_description">འབད་མ་ཚར།</string>

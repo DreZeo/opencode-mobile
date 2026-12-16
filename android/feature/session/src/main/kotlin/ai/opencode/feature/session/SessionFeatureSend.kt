@@ -619,6 +619,7 @@ internal fun SessionFeature.submit(
     // on the run this send starts.
     next = next.supersedeRunWork()
     val wasRunning = next.isRunning
+    if (wasRunning && delivery == OpenCodeDelivery.Steer) next = next.recordingSteerOrigin(messageID)
     val wasBrowsing = next.browsingWindowStartID != null
     // Sending returns a browsing reader to the end: the window lets go of the rows they were reading
     // in this same update, not one frame into the list's glide back.

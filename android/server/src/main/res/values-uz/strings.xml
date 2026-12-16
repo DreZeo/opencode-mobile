@@ -65,6 +65,7 @@
     <string name="server_error_unreachable">OpenCode serveriga ulanib bo‘lmadi</string>
     <string name="server_error_folder_gone">Jild endi mavjud emas</string>
     <string name="server_error_uploads_unsupported">Bu server fayl biriktirishni qo‘llamaydi. Kompyuteringizdagi OpenCode ilovasini yangilang.</string>
+    <string name="server_error_session_diff_unsupported">Bu server navbat farqlarini qo‘llab-quvvatlamaydi. Kompyuteringizdagi OpenCode’ni yangilang.</string>
     <string name="server_error_archiving_unsupported">Bu server arxivlashni qo‘llab-quvvatlamaydi. Kompyuteringizda OpenCode’ni yangilang.</string>
 
     <!-- LocalNetworkPermission.kt -->

@@ -2,8 +2,35 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Appearance</string>
+    <string name="settings_appearance_section_appearance">Appearance</string>
+    <string name="settings_appearance_section_text">Text</string>
+    <string name="settings_appearance_section_motion">Motion</string>
     <string name="settings_appearance_mode_header">Mode</string>
     <string name="settings_appearance_theme">Theme</string>
+    <string name="settings_appearance_preview_user_message">How does the session screen read now?</string>
+    <string name="settings_appearance_preview_assistant_reply">This preview follows your theme, text size and fonts. Inline code like %1$s uses the code font.</string>
+    <string name="settings_appearance_preview_inline_code" translatable="false">SessionSummary</string>
+    <string name="settings_appearance_preview_code" translatable="false">let summary = SessionSummary()\nsummary.title = "Preview"</string>
+    <string name="settings_appearance_preview_description">Appearance preview: %1$s, %2$s theme, %3$s text size, %4$s UI font, %5$s code font, Reduce Motion %6$s.</string>
+    <string name="settings_appearance_text_size">Text Size</string>
+    <string name="settings_appearance_text_size_summary">Scales text across the app on top of your system font size.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Decrease text size</string>
+    <string name="settings_appearance_text_size_increase">Increase text size</string>
+    <string name="settings_appearance_text_size_percentage_label">Text size percentage</string>
+    <string name="settings_appearance_ui_font">UI Font</string>
+    <string name="settings_appearance_code_font">Code Font</string>
+    <string name="settings_appearance_font_inter" translatable="false">Inter</string>
+    <string name="settings_appearance_font_system_default">System Default</string>
+    <string name="settings_appearance_font_system_monospace">System Monospace</string>
+    <string name="settings_appearance_font_openmono" translatable="false">OpenMono</string>
+    <string name="settings_appearance_font_commit_mono" translatable="false">Commit Mono</string>
+    <string name="settings_appearance_reduce_motion">Reduce Motion</string>
+    <string name="settings_appearance_reduce_motion_system">System</string>
+    <string name="settings_appearance_reduce_motion_on">On</string>
+    <string name="settings_appearance_reduce_motion_off">Off</string>
+    <string name="settings_appearance_reduce_motion_footer">System follows Android’s Remove animations setting.</string>
+    <string name="settings_appearance_reset">Reset Appearance to Defaults</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Themes</string>
@@ -78,6 +105,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Each tool call gets its own line.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell commands, edits and thoughts also show their details.</string>
     <string name="settings_sessions_show_thinking">Show Thinking</string>
+    <string name="settings_sessions_wrap_code_blocks">Wrap Code Blocks</string>
+    <string name="settings_sessions_transcript_width">Transcript Width</string>
+    <string name="settings_sessions_transcript_width_focused">Focused</string>
+    <string name="settings_sessions_transcript_width_comfortable">Comfortable</string>
+    <string name="settings_sessions_transcript_width_wide">Wide</string>
+    <string name="settings_sessions_show_turn_diffs">Show Turn Diffs</string>
     <string name="settings_sessions_new_sessions_header">New Sessions</string>
     <string name="settings_sessions_server_default">Server Default</string>
     <string name="settings_sessions_default_agent">Default Agent</string>

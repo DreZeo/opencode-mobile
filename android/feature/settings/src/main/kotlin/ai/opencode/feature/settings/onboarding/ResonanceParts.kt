@@ -63,6 +63,7 @@ import kotlin.math.roundToInt
 
 /** The onboarding's own type, in sp so font scaling applies. */
 internal object ResonanceText {
+    @Composable @androidx.compose.runtime.ReadOnlyComposable
     private fun style(
         size: Float,
         lineHeight: Float? = null,
@@ -77,23 +78,23 @@ internal object ResonanceText {
         letterSpacing = if (tracking == 0f) TextUnit.Unspecified else tracking.sp,
     )
 
-    val title = style(25f, 31f, FontWeight.SemiBold, -0.72f).copy(lineBreak = LineBreak.Heading)
-    val navTitle = style(16f, 22f, FontWeight.SemiBold)
-    val body = style(15f, 22f)
-    val sub = style(15f, 21f).copy(lineBreak = LineBreak.Heading)
-    val host = style(12.5f, 18f, FontWeight.Medium, mono = true)
-    val stepNumber = style(11.5f, 22f, FontWeight.Medium, mono = true)
-    val command = style(12.5f, 18f, FontWeight.Medium, mono = true)
-    val segment = style(13f, 18f, FontWeight.Medium)
-    val cta = style(16f, 22f, FontWeight.SemiBold)
-    val quiet = style(14.5f, 20f, FontWeight.Medium)
-    val pill = style(15f, 20f, FontWeight.Medium)
-    val sheetButton = style(16f, 22f)
-    val groupHead = style(12.5f, 17f, FontWeight.Medium, 0.125f)
-    val groupHint = style(12.5f, 17.5f)
-    val field = style(15f, 20f)
-    val fieldMono = style(13.5f, 20f, mono = true)
-    val pasteButton = style(13f, 18f, FontWeight.Medium)
+    val title: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(25f, 31f, FontWeight.SemiBold, -0.72f).copy(lineBreak = LineBreak.Heading)
+    val navTitle: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(16f, 22f, FontWeight.SemiBold)
+    val body: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(15f, 22f)
+    val sub: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(15f, 21f).copy(lineBreak = LineBreak.Heading)
+    val host: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(12.5f, 18f, FontWeight.Medium, mono = true)
+    val stepNumber: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(11.5f, 22f, FontWeight.Medium, mono = true)
+    val command: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(12.5f, 18f, FontWeight.Medium, mono = true)
+    val segment: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(13f, 18f, FontWeight.Medium)
+    val cta: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(16f, 22f, FontWeight.SemiBold)
+    val quiet: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(14.5f, 20f, FontWeight.Medium)
+    val pill: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(15f, 20f, FontWeight.Medium)
+    val sheetButton: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(16f, 22f)
+    val groupHead: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(12.5f, 17f, FontWeight.Medium, 0.125f)
+    val groupHint: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(12.5f, 17.5f)
+    val field: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(15f, 20f)
+    val fieldMono: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(13.5f, 20f, mono = true)
+    val pasteButton: TextStyle @Composable @androidx.compose.runtime.ReadOnlyComposable get() = style(13f, 18f, FontWeight.Medium)
 }
 
 /**
@@ -124,6 +125,7 @@ internal fun resonanceRichText(text: String, strong: SpanStyle, code: SpanStyle)
     }
 }
 
+@Composable
 internal fun codeSpan(color: Color): SpanStyle = SpanStyle(fontFamily = OpenCodeFonts.monospace, color = color, fontSize = 0.9.em)
 
 /** A page's words: the title, an optional line under it, and the server's address in mono. */
@@ -146,8 +148,9 @@ internal fun ResonanceMessage(
         )
         if (subtitle != null) {
             val color = if (subtitleIsProblem) palette.problem else palette.fg2
-            val rich = remember(subtitle, color) {
-                resonanceRichText(subtitle, SpanStyle(fontWeight = FontWeight.SemiBold), codeSpan(color))
+            val codeStyle = codeSpan(color)
+            val rich = remember(subtitle, color, codeStyle) {
+                resonanceRichText(subtitle, SpanStyle(fontWeight = FontWeight.SemiBold), codeStyle)
             }
             Text(
                 rich,

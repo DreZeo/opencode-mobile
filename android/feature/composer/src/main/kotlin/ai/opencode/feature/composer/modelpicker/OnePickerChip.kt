@@ -192,7 +192,9 @@ object OnePickerChip {
     }
 }
 
-private val ChipTextStyle: TextStyle get() = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium)
+private val ChipTextStyle: TextStyle
+    @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable
+    get() = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium)
 
 /**
  * The incoming label rolls up from below on the frame the outgoing one rolls away

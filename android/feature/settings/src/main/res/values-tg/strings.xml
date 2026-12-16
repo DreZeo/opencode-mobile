@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Намуди зоҳирӣ</string>
+    <string name="settings_appearance_section_appearance">Намуди зоҳирӣ</string>
+    <string name="settings_appearance_section_text">Матн</string>
+    <string name="settings_appearance_section_motion">Ҳаракат</string>
     <string name="settings_appearance_mode_header">Реҷа</string>
     <string name="settings_appearance_theme">Мавзӯъ</string>
+    <string name="settings_appearance_preview_user_message">Ҳоло экрани сессия чӣ гуна менамояд?</string>
+    <string name="settings_appearance_preview_assistant_reply">Ин пешнамоиш ба мавзӯъ, андозаи матн ва шрифтҳои шумо мутобиқ аст. Коди дохилӣ ба монанди %1$s шрифти кодро истифода мебарад.</string>
+    <string name="settings_appearance_preview_description">Пешнамоиши намуди зоҳирӣ: %1$s, мавзӯъ %2$s, андозаи матн %3$s, шрифти интерфейс %4$s, шрифти код %5$s, кам кардани ҳаракат %6$s.</string>
+    <string name="settings_appearance_text_size">Андозаи матн</string>
+    <string name="settings_appearance_text_size_summary">Матнро дар тамоми барнома илова бар андозаи шрифти системаи шумо калону хурд мекунад.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Андозаи матнро кам кунед</string>
+    <string name="settings_appearance_text_size_increase">Андозаи матнро зиёд кунед</string>
+    <string name="settings_appearance_text_size_percentage_label">Фоизи андозаи матн</string>
+    <string name="settings_appearance_ui_font">Шрифти интерфейс</string>
+    <string name="settings_appearance_code_font">Шрифти код</string>
+    <string name="settings_appearance_font_system_default">Пешфарзи система</string>
+    <string name="settings_appearance_font_system_monospace">Моноспейси система</string>
+    <string name="settings_appearance_reduce_motion">Кам кардани ҳаракат</string>
+    <string name="settings_appearance_reduce_motion_system">Система</string>
+    <string name="settings_appearance_reduce_motion_on">Фаъол</string>
+    <string name="settings_appearance_reduce_motion_off">Хомӯш</string>
+    <string name="settings_appearance_reduce_motion_footer">Система мутобиқи танзими «Нест кардани аниматсияҳо»-и Android кор мекунад.</string>
+    <string name="settings_appearance_reset">Намуди зоҳириро ба пешфарз баргардонед</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Мавзӯъҳо</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Ҳар даъвати абзор сатри алоҳида мегирад.</string>
     <string name="settings_sessions_verbosity_high_summary">Фармонҳои shell, таҳрирҳо ва андешаҳо низ бо тафсилот нишон дода мешаванд.</string>
     <string name="settings_sessions_show_thinking">Андешарониро нишон диҳед</string>
+    <string name="settings_sessions_wrap_code_blocks">Блокҳои кодро шиканед</string>
+    <string name="settings_sessions_transcript_width">Паҳнои матни суҳбат</string>
+    <string name="settings_sessions_transcript_width_focused">Мутамарказ</string>
+    <string name="settings_sessions_transcript_width_comfortable">Бароҳат</string>
+    <string name="settings_sessions_transcript_width_wide">Кунҷи васеъ</string>
+    <string name="settings_sessions_show_turn_diffs">Нишон додани фарқиятҳои навбат</string>
     <string name="settings_sessions_new_sessions_header">Сессияҳои нав</string>
     <string name="settings_sessions_server_default">Пешфарзи сервер</string>
     <string name="settings_sessions_default_agent">Агенти пешфарз</string>

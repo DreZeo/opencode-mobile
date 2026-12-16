@@ -27,6 +27,25 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Copier le code</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d fichier modifié</item>
+        <item quantity="many">%1$d fichiers modifiés</item>
+        <item quantity="other">%1$d fichiers modifiés</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d ajouts, %2$d suppressions</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Ajouté</string>
+    <string name="transcript_turn_diff_file_deleted">Supprimé</string>
+    <string name="transcript_turn_diff_file_modified">Modifié</string>
+    <string name="transcript_turn_diff_file_changed">Modifié</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, %3$d ajouts, %4$d suppressions</string>
+    <string name="transcript_turn_diff_loading">Chargement des fichiers modifiés</string>
+    <string name="transcript_turn_diff_unavailable">Diff indisponible</string>
+    <string name="transcript_turn_diff_show_all">Tout afficher</string>
+    <string name="transcript_turn_diff_show_less">Afficher moins</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Terminé</string>
     <string name="transcript_task_not_done_description">Non terminé</string>

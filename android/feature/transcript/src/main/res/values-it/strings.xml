@@ -27,6 +27,25 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Copia codice</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d file modificato</item>
+        <item quantity="many">%1$d file modificati</item>
+        <item quantity="other">%1$d file modificati</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d aggiunte, %2$d eliminazioni</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Aggiunto</string>
+    <string name="transcript_turn_diff_file_deleted">Eliminato</string>
+    <string name="transcript_turn_diff_file_modified">Modificato</string>
+    <string name="transcript_turn_diff_file_changed">Cambiato</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, %3$d aggiunte, %4$d eliminazioni</string>
+    <string name="transcript_turn_diff_loading">Caricamento file modificati</string>
+    <string name="transcript_turn_diff_unavailable">Differenze non disponibili</string>
+    <string name="transcript_turn_diff_show_all">Mostra tutto</string>
+    <string name="transcript_turn_diff_show_less">Mostra meno</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Fatto</string>
     <string name="transcript_task_not_done_description">Non fatto</string>

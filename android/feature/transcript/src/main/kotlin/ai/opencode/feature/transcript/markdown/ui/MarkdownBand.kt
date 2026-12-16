@@ -135,6 +135,7 @@ fun MarkdownBand(
     bandModifier: Modifier = Modifier,
     action: (@Composable () -> Unit)? = null,
     fillsWidth: Boolean = true,
+    scrolls: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val width = if (fillsWidth) Modifier.fillMaxWidth() else Modifier
@@ -145,20 +146,33 @@ fun MarkdownBand(
     val hairline = with(LocalDensity.current) { 1f.toDp() }
     Column(modifier.then(bandModifier)) {
         val shape = RoundedCornerShape(TranscriptBandStyle.cornerRadius)
-        Box(
-            width
-                .clip(shape)
-                .background(TranscriptBandStyle.fill(colors))
-                .border(hairline, colors.border, shape)
+        val scrollModifier = if (scrolls) {
+            Modifier
                 .drawerPanHorizontalScroller(scroll)
                 .scrollable(
                     scroll,
                     Orientation.Horizontal,
                     overscrollEffect = overscroll,
                     reverseDirection = ScrollableDefaults.reverseDirection(layoutDirection, Orientation.Horizontal, false),
-                ),
+                )
+        } else {
+            Modifier
+        }
+        Box(
+            width
+                .clip(shape)
+                .background(TranscriptBandStyle.fill(colors))
+                .border(hairline, colors.border, shape)
+                .then(scrollModifier),
             contentAlignment = Alignment.CenterStart,
         ) {
+            val contentScroll = if (scrolls) {
+                Modifier
+                    .horizontalOverflowFade(scroll, width = 32.dp)
+                    .horizontalScroll(scroll, overscrollEffect = overscroll, enabled = false)
+            } else {
+                Modifier
+            }
             Box(
                 width
                     .padding(vertical = TranscriptBandStyle.verticalPadding)
@@ -174,8 +188,7 @@ fun MarkdownBand(
                             )
                         }
                     }
-                    .horizontalOverflowFade(scroll, width = 32.dp)
-                    .horizontalScroll(scroll, overscrollEffect = overscroll, enabled = false)
+                    .then(contentScroll)
                     .padding(horizontal = TranscriptBandStyle.horizontalPadding),
             ) { content() }
             if (action != null) {

@@ -3,6 +3,8 @@ package ai.opencode.core.ui
 import ai.opencode.core.motion.OpenCodeMotionScheme
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.shared
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import android.app.Activity
 import android.app.UiModeManager
 import android.content.Context
@@ -65,12 +67,13 @@ fun OpenCodeTheme(
     }
     val colorScheme = remember(colors, dynamicScheme) { dynamicScheme ?: colors.toColorScheme() }
     val motionScheme = remember(reduceMotion) { OpenCodeMotionScheme(reduceMotion) }
+    val typography = LocalOpenCodeTextStyles.current.typography
     CompositionLocalProvider(LocalOpenCodeColors provides colors) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
             motionScheme = motionScheme,
             shapes = OpenCodeShapes,
-            typography = OpenCodeTypography,
+            typography = typography,
             content = content,
         )
     }
@@ -83,8 +86,20 @@ fun OpenCodeTheme(
 @Composable
 fun OpenCodeAppTheme(content: @Composable () -> Unit) {
     val appearance = rememberAppAppearance()
+    val density = LocalDensity.current
+    val scale = remember(appearance.uiFont, appearance.codeFont) {
+        OpenCodeTextScale.forFonts(appearance.uiFont, appearance.codeFont)
+    }
+    val scaledDensity = remember(density, appearance.textSize) {
+        Density(density.density, AppearanceTextSize.effectiveScale(density.fontScale, appearance.textSize))
+    }
     SystemBarAppearance(isDark = appearance.colorScheme.resolveIsDark(isSystemInDarkTheme()))
-    OpenCodeTheme(theme = appearance.theme, appearance = appearance.colorScheme, content = content)
+    CompositionLocalProvider(
+        LocalDensity provides scaledDensity,
+        LocalOpenCodeTextStyles provides scale,
+    ) {
+        OpenCodeTheme(theme = appearance.theme, appearance = appearance.colorScheme, content = content)
+    }
 }
 
 /**
@@ -112,18 +127,40 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
     else -> null
 }
 
-/** The persisted Settings → Appearance choice. */
+/** The persisted Settings → Appearance choices. */
 @Immutable
-data class AppAppearance(val theme: AppTheme, val colorScheme: AppearanceColorScheme)
+data class AppAppearance(
+    val theme: AppTheme,
+    val colorScheme: AppearanceColorScheme,
+    val textSize: Int = AppearanceTextSize.default,
+    val uiFont: AppUIFont = AppUIFont.Inter,
+    val codeFont: AppCodeFont = AppCodeFont.OpenMono,
+    val reduceMotion: ReduceMotionPreference = ReduceMotionPreference.System,
+)
 
 /** Observes [ThemeSharedKeys] (read-only; mutate from the Settings reducer). */
 @Composable
 fun rememberAppAppearance(): AppAppearance {
     val themeShared = remember { shared(ThemeSharedKeys.appTheme) }
     val schemeShared = remember { shared(ThemeSharedKeys.appearanceColorScheme) }
+    val textSizeShared = remember { shared(ThemeSharedKeys.appearanceTextSize) }
+    val uiFontShared = remember { shared(ThemeSharedKeys.appearanceUIFont) }
+    val codeFontShared = remember { shared(ThemeSharedKeys.appearanceCodeFont) }
+    val reduceMotionShared = remember { shared(ThemeSharedKeys.appearanceReduceMotion) }
     val theme: State<AppTheme> = themeShared.flow.collectAsState()
     val scheme: State<AppearanceColorScheme> = schemeShared.flow.collectAsState()
-    return AppAppearance(theme.value, scheme.value)
+    val textSize: State<Int> = textSizeShared.flow.collectAsState()
+    val uiFont: State<AppUIFont> = uiFontShared.flow.collectAsState()
+    val codeFont: State<AppCodeFont> = codeFontShared.flow.collectAsState()
+    val reduceMotion: State<ReduceMotionPreference> = reduceMotionShared.flow.collectAsState()
+    return AppAppearance(
+        theme = theme.value,
+        colorScheme = scheme.value,
+        textSize = AppearanceTextSize.clamp(textSize.value),
+        uiFont = uiFont.value,
+        codeFont = codeFont.value,
+        reduceMotion = reduceMotion.value,
+    )
 }
 
 /**
@@ -178,5 +215,6 @@ object OpenCodeTheme {
     val colorScheme: ColorScheme
         @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme
 
-    val textStyles: OpenCodeTextStyles get() = OpenCodeTextStyles
+    val textStyles: OpenCodeTextScale
+        @Composable @ReadOnlyComposable get() = LocalOpenCodeTextStyles.current
 }

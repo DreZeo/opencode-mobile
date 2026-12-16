@@ -1,7 +1,9 @@
 package ai.opencode.feature.session.header
 
 import ai.opencode.core.ui.OpenCodeTextStyles
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
@@ -205,14 +207,27 @@ data class SessionHeaderStyle(
 enum class HeaderBlurMode { SystemEdge, CustomBlur, Off }
 
 /** The header's title and project text styles. */
-enum class HeaderTextStyle(val textStyle: TextStyle) {
-    Headline(OpenCodeTextStyles.headline),
-    Body(OpenCodeTextStyles.body),
-    Callout(OpenCodeTextStyles.callout),
-    Subheadline(OpenCodeTextStyles.subheadline),
-    Footnote(OpenCodeTextStyles.footnote),
-    Caption(OpenCodeTextStyles.caption1),
-    Caption2(OpenCodeTextStyles.caption2),
+enum class HeaderTextStyle {
+    Headline,
+    Body,
+    Callout,
+    Subheadline,
+    Footnote,
+    Caption,
+    Caption2,
+    ;
+
+    val textStyle: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = when (this) {
+            Headline -> OpenCodeTextStyles.headline
+            Body -> OpenCodeTextStyles.body
+            Callout -> OpenCodeTextStyles.callout
+            Subheadline -> OpenCodeTextStyles.subheadline
+            Footnote -> OpenCodeTextStyles.footnote
+            Caption -> OpenCodeTextStyles.caption1
+            Caption2 -> OpenCodeTextStyles.caption2
+        }
 }
 
 /** The session header's top band, wash and layout, at the shipped defaults. */

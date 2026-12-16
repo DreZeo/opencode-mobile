@@ -18,6 +18,7 @@ import ai.opencode.feature.media.LocalAgentImageViewport
 import ai.opencode.feature.media.LocalLinkPreviewRevision
 import ai.opencode.feature.media.LocalLinkPreviewStore
 import ai.opencode.feature.media.TranscriptMetrics
+import ai.opencode.feature.media.transcriptColumnWidth
 import ai.opencode.feature.transcript.LocalTranscriptLayoutTuning
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
 import ai.opencode.feature.transcript.R
@@ -29,6 +30,7 @@ import ai.opencode.feature.transcript.TranscriptDisclosureState
 import ai.opencode.feature.transcript.TranscriptLayoutTuning
 import ai.opencode.feature.transcript.TranscriptRowContext
 import ai.opencode.feature.transcript.TranscriptTunables
+import ai.opencode.feature.transcript.TurnDiffUiState
 import ai.opencode.feature.transcript.links.LinkPreviewArrivals
 import ai.opencode.feature.transcript.markdown.ui.LocalInlineLinkStyle
 import ai.opencode.feature.transcript.markdown.ui.LocalLinkPreviewRow
@@ -40,6 +42,7 @@ import ai.opencode.feature.transcript.rows.DisclosureMotion
 import ai.opencode.feature.transcript.rows.LocalRowHeightMotion
 import ai.opencode.feature.transcript.rows.NewMessagesDivider
 import ai.opencode.feature.transcript.rows.RowHeightMotion
+import ai.opencode.feature.transcript.rows.TurnDiffCard
 import ai.opencode.feature.transcript.selection.LocalTranscriptReplySelection
 import ai.opencode.feature.transcript.selection.TranscriptReplySelection
 import ai.opencode.feature.transcript.selection.TranscriptReplySelectionMenu
@@ -422,7 +425,7 @@ private fun TranscriptListContent(
     // iOS `TranscriptListViewController+TextSelection`: one selection across a reply's rows.
     val listSelection = remember { TranscriptListSelection(scroller, builder, scope) }
     listSelection.configuration = configuration
-    listSelection.style = MarkdownStyle(layoutTuning, OpenCodeTheme.colors)
+    listSelection.style = MarkdownStyle(layoutTuning, OpenCodeTheme.colors, OpenCodeTheme.textStyles)
     listSelection.density = density
     listSelection.linkStyle = LocalInlineLinkStyle.current
     listSelection.topPadding = with(density) { contentPadding.calculateTopPadding().toPx() }
@@ -677,7 +680,7 @@ private fun TranscriptListContent(
                         val rowModifier = Modifier
                             .fillMaxWidth()
                             .wrapContentWidth()
-                            .widthIn(max = TranscriptMetrics.readableColumnWidth)
+                            .transcriptColumnWidth()
                             .fillMaxWidth()
                             .padding(horizontal = gutter)
                         // Outside the row's clips, so the upper message of a run reaches into the next row whole.
@@ -718,6 +721,21 @@ private fun TranscriptListContent(
                                     } else {
                                         WorkingLineFallback(Modifier.padding(vertical = TranscriptMetrics.flowHalf))
                                     }
+                                }
+                                is TranscriptItemID.TurnDiff -> {
+                                    val diffState = configuration.turnDiffs[item.from]
+                                    val shouldAsk = diffState == null || diffState is TurnDiffUiState.Loading
+                                    LaunchedEffect(item.from, shouldAsk) {
+                                        if (configuration.showTurnDiffs && !configuration.turnDiffUnsupported) {
+                                            currentSend(TranscriptAction.TurnDiffAppeared(item.from))
+                                        }
+                                    }
+                                    TurnDiffCard(
+                                        from = item.from,
+                                        state = diffState,
+                                        onRetry = { currentSend(TranscriptAction.RetryTurnDiffTapped(item.from)) },
+                                        modifier = rowModifier,
+                                    )
                                 }
                                 is TranscriptItemID.Message -> {
                                     val row = snapshot.rows[item.stableID] ?: return@RowArrival

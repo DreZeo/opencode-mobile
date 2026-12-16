@@ -27,6 +27,25 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Копирај код</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d измењена датотека</item>
+        <item quantity="few">%1$d измењене датотеке</item>
+        <item quantity="other">%1$d измењених датотека</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d додавања, %2$d брисања</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Додато</string>
+    <string name="transcript_turn_diff_file_deleted">Избрисано</string>
+    <string name="transcript_turn_diff_file_modified">Измењено</string>
+    <string name="transcript_turn_diff_file_changed">Промењено</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, %3$d додавања, %4$d брисања</string>
+    <string name="transcript_turn_diff_loading">Учитавање измењених датотека</string>
+    <string name="transcript_turn_diff_unavailable">Разлика није доступна</string>
+    <string name="transcript_turn_diff_show_all">Прикажи све</string>
+    <string name="transcript_turn_diff_show_less">Прикажи мање</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Готово</string>
     <string name="transcript_task_not_done_description">Није готово</string>

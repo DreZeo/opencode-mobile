@@ -13,6 +13,8 @@ import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.appFormattingLocale
 import ai.opencode.core.ui.rememberAppAppearance
+import ai.opencode.feature.media.rememberTranscriptColumnWidth
+import ai.opencode.feature.media.transcriptColumnWidth
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
 import androidx.compose.animation.core.RepeatMode
@@ -156,7 +158,7 @@ internal fun AgentFilePage(
                     ) {
                         Box(
                             Modifier
-                                .widthIn(max = TranscriptMetrics.readableColumnWidth)
+                                .transcriptColumnWidth()
                                 .fillMaxWidth()
                                 .padding(horizontal = TranscriptMetrics.contentGutter, vertical = TranscriptMetrics.turn)
                                 .navigationBarsPadding(),
@@ -271,7 +273,11 @@ private fun ExternalDocumentView(reference: AgentFileReference, noAppOpens: Bool
 @Composable
 private fun AgentPdfView(document: AgentPdfDocument, modifier: Modifier) {
     BoxWithConstraints(modifier.fillMaxSize().background(OpenCodeTheme.colors.groupedCanvas)) {
-        val widthPx = with(LocalDensity.current) { minOf(maxWidth - TranscriptMetrics.standard * 2, TranscriptMetrics.readableColumnWidth).roundToPx() }
+        val columnWidth = rememberTranscriptColumnWidth()
+        val widthPx = with(LocalDensity.current) {
+            val available = maxWidth - TranscriptMetrics.standard * 2
+            minOf(available, columnWidth ?: available).roundToPx()
+        }
         LazyColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
@@ -290,7 +296,7 @@ private fun AgentPdfView(document: AgentPdfDocument, modifier: Modifier) {
                 val pageDescription = stringResource(R.string.media_file_pdf_page_description, index + 1, document.pageCount)
                 Box(
                     Modifier
-                        .widthIn(max = TranscriptMetrics.readableColumnWidth)
+                        .transcriptColumnWidth()
                         .fillMaxWidth()
                         .aspectRatio(document.pageAspects[index].coerceAtLeast(0.05f))
                         .background(Color.White)

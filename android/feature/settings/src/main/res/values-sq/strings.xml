@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Pamja e jashtme</string>
+    <string name="settings_appearance_section_appearance">Pamja e jashtme</string>
+    <string name="settings_appearance_section_text">Teksti</string>
+    <string name="settings_appearance_section_motion">Lëvizja</string>
     <string name="settings_appearance_mode_header">Modaliteti</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_preview_user_message">Si lexohet tani ekrani i sesionit?</string>
+    <string name="settings_appearance_preview_assistant_reply">Kjo pamje paraprake ndjek temën, madhësinë e tekstit dhe fontet e tua. Kodi në rresht si %1$s përdor fontin e kodit.</string>
+    <string name="settings_appearance_preview_description">Pamja paraprake e pamjes: %1$s, tema %2$s, madhësia e tekstit %3$s, fonti i ndërfaqes %4$s, fonti i kodit %5$s, Pakëso lëvizjen %6$s.</string>
+    <string name="settings_appearance_text_size">Madhësia e tekstit</string>
+    <string name="settings_appearance_text_size_summary">Shkallëzon tekstin në gjithë aplikacionin mbi madhësinë e fontit të sistemit.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Zvogëlo madhësinë e tekstit</string>
+    <string name="settings_appearance_text_size_increase">Rrit madhësinë e tekstit</string>
+    <string name="settings_appearance_text_size_percentage_label">Përqindja e madhësisë së tekstit</string>
+    <string name="settings_appearance_ui_font">Fonti i ndërfaqes</string>
+    <string name="settings_appearance_code_font">Fonti i kodit</string>
+    <string name="settings_appearance_font_system_default">E paracaktuar nga sistemi</string>
+    <string name="settings_appearance_font_system_monospace">Monospace i sistemit</string>
+    <string name="settings_appearance_reduce_motion">Pakëso lëvizjen</string>
+    <string name="settings_appearance_reduce_motion_system">Sistemi</string>
+    <string name="settings_appearance_reduce_motion_on">Aktivizuar</string>
+    <string name="settings_appearance_reduce_motion_off">Çaktivizuar</string>
+    <string name="settings_appearance_reduce_motion_footer">Sistemi ndjek cilësimin “Hiq animacionet” të Androidit.</string>
+    <string name="settings_appearance_reset">Rivendos pamjen e jashtme në vlerat e paracaktuara</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temat</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Çdo thirrje mjeti ka rreshtin e vet.</string>
     <string name="settings_sessions_verbosity_high_summary">Komandat shell, redaktimet dhe mendimet shfaqin edhe detajet e tyre.</string>
     <string name="settings_sessions_show_thinking">Trego të menduarit</string>
+    <string name="settings_sessions_wrap_code_blocks">Mbështill blloqet e kodit</string>
+    <string name="settings_sessions_transcript_width">Gjerësia e transkriptit</string>
+    <string name="settings_sessions_transcript_width_focused">Fokusuar</string>
+    <string name="settings_sessions_transcript_width_comfortable">Komod</string>
+    <string name="settings_sessions_transcript_width_wide">Kënd i gjerë</string>
+    <string name="settings_sessions_show_turn_diffs">Trego ndryshimet e radhëve</string>
     <string name="settings_sessions_new_sessions_header">Sesione të reja</string>
     <string name="settings_sessions_server_default">I paracaktuar nga serveri</string>
     <string name="settings_sessions_default_agent">Agjenti i paracaktuar</string>

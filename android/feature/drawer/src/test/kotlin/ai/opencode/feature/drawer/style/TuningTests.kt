@@ -1,6 +1,7 @@
 package ai.opencode.feature.drawer.style
 
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.core.ui.OpenCodeTextScale
 import ai.opencode.feature.drawer.motion.DrawerDepth
 import ai.opencode.feature.drawer.motion.DrawerDim
 import ai.opencode.feature.drawer.motion.DrawerMotionTunables
@@ -91,7 +92,10 @@ class DrawerSpacingTests {
         assertEquals(0.86f, DrawerTunables.readOpacity)
         assertEquals(DrawerTextStyle.Subheadline, DrawerTunables.countFont)
         assertEquals(DrawerTextStyle.Title, DrawerTunables.titleFont)
-        assertEquals(DrawerTextStyle.Headline.font, DrawerTextStyle.Headline.heading)
+        assertEquals(
+            DrawerTextStyle.Headline.font(OpenCodeTextScale.Default),
+            DrawerTextStyle.Headline.heading(OpenCodeTextScale.Default),
+        )
 
         // The metrics are those values, the one leading edge among them.
         assertEquals(10.dp, DrawerMetrics.rowEdge)

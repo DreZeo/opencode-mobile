@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Uiterlijk</string>
+    <string name="settings_appearance_section_appearance">Uiterlijk</string>
+    <string name="settings_appearance_section_text">Tekst</string>
+    <string name="settings_appearance_section_motion">Beweging</string>
     <string name="settings_appearance_mode_header">Modus</string>
     <string name="settings_appearance_theme">Thema</string>
+    <string name="settings_appearance_preview_user_message">Hoe leest het sessiescherm nu?</string>
+    <string name="settings_appearance_preview_assistant_reply">Deze voorbeeldweergave volgt je thema, tekstgrootte en lettertypen. Inline-code zoals %1$s gebruikt het codelettertype.</string>
+    <string name="settings_appearance_preview_description">Uiterlijkvoorbeeld: %1$s, thema %2$s, tekstgrootte %3$s, UI-lettertype %4$s, codelettertype %5$s, beweging verminderen %6$s.</string>
+    <string name="settings_appearance_text_size">Tekstgrootte</string>
+    <string name="settings_appearance_text_size_summary">Schaalt de tekst in de hele app bovenop de lettergrootte van je systeem.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Tekstgrootte verkleinen</string>
+    <string name="settings_appearance_text_size_increase">Tekstgrootte vergroten</string>
+    <string name="settings_appearance_text_size_percentage_label">Percentage tekstgrootte</string>
+    <string name="settings_appearance_ui_font">UI-lettertype</string>
+    <string name="settings_appearance_code_font">Codelettertype</string>
+    <string name="settings_appearance_font_system_default">Systeemstandaard</string>
+    <string name="settings_appearance_font_system_monospace">Systeemmonospace</string>
+    <string name="settings_appearance_reduce_motion">Beweging verminderen</string>
+    <string name="settings_appearance_reduce_motion_system">Systeem</string>
+    <string name="settings_appearance_reduce_motion_on">Aan</string>
+    <string name="settings_appearance_reduce_motion_off">Uit</string>
+    <string name="settings_appearance_reduce_motion_footer">Systeem volgt de Android-instelling \'Animaties verwijderen\'.</string>
+    <string name="settings_appearance_reset">Uiterlijk terugzetten naar standaard</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Thema\'s</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Elke hulpmiddelactie krijgt een eigen regel.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell-opdrachten, bewerkingen en gedachten tonen ook details.</string>
     <string name="settings_sessions_show_thinking">Denken tonen</string>
+    <string name="settings_sessions_wrap_code_blocks">Codeblokken afbreken</string>
+    <string name="settings_sessions_transcript_width">Breedte transcriptie</string>
+    <string name="settings_sessions_transcript_width_focused">Gericht</string>
+    <string name="settings_sessions_transcript_width_comfortable">Comfortabel</string>
+    <string name="settings_sessions_transcript_width_wide">Groothoek</string>
+    <string name="settings_sessions_show_turn_diffs">Toon verschillen per beurt</string>
     <string name="settings_sessions_new_sessions_header">Nieuwe sessies</string>
     <string name="settings_sessions_server_default">Serverstandaard</string>
     <string name="settings_sessions_default_agent">Standaardagent</string>

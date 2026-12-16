@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Giao diện</string>
+    <string name="settings_appearance_section_appearance">Giao diện</string>
+    <string name="settings_appearance_section_text">Văn bản</string>
+    <string name="settings_appearance_section_motion">Chuyển động</string>
     <string name="settings_appearance_mode_header">Chế độ</string>
     <string name="settings_appearance_theme">Chủ đề</string>
+    <string name="settings_appearance_preview_user_message">Màn hình phiên hiển thị thế nào bây giờ?</string>
+    <string name="settings_appearance_preview_assistant_reply">Bản xem trước này theo chủ đề, cỡ chữ và phông chữ của bạn. Mã nội tuyến như %1$s dùng phông chữ mã.</string>
+    <string name="settings_appearance_preview_description">Xem trước giao diện: %1$s, chủ đề %2$s, cỡ chữ %3$s, phông chữ giao diện %4$s, phông chữ mã %5$s, giảm chuyển động %6$s.</string>
+    <string name="settings_appearance_text_size">Cỡ chữ</string>
+    <string name="settings_appearance_text_size_summary">Điều chỉnh tỷ lệ chữ trong toàn ứng dụng dựa trên cỡ chữ hệ thống của bạn.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Giảm cỡ chữ</string>
+    <string name="settings_appearance_text_size_increase">Tăng cỡ chữ</string>
+    <string name="settings_appearance_text_size_percentage_label">Tỷ lệ cỡ chữ</string>
+    <string name="settings_appearance_ui_font">Phông chữ giao diện</string>
+    <string name="settings_appearance_code_font">Phông chữ mã</string>
+    <string name="settings_appearance_font_system_default">Mặc định của hệ thống</string>
+    <string name="settings_appearance_font_system_monospace">Monospace hệ thống</string>
+    <string name="settings_appearance_reduce_motion">Giảm chuyển động</string>
+    <string name="settings_appearance_reduce_motion_system">Hệ thống</string>
+    <string name="settings_appearance_reduce_motion_on">Bật</string>
+    <string name="settings_appearance_reduce_motion_off">Tắt</string>
+    <string name="settings_appearance_reduce_motion_footer">Hệ thống tuân theo cài đặt Xóa hoạt ảnh của Android.</string>
+    <string name="settings_appearance_reset">Đặt lại giao diện về mặc định</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Chủ đề</string>
@@ -75,6 +97,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Mỗi lần gọi công cụ nằm trên một dòng riêng.</string>
     <string name="settings_sessions_verbosity_high_summary">Lệnh shell, chỉnh sửa và suy nghĩ cũng hiển thị chi tiết.</string>
     <string name="settings_sessions_show_thinking">Hiện suy luận</string>
+    <string name="settings_sessions_wrap_code_blocks">Tự động xuống dòng khối mã</string>
+    <string name="settings_sessions_transcript_width">Chiều rộng bản chép lời</string>
+    <string name="settings_sessions_transcript_width_focused">Tập trung</string>
+    <string name="settings_sessions_transcript_width_comfortable">Thoải mái</string>
+    <string name="settings_sessions_transcript_width_wide">Góc rộng</string>
+    <string name="settings_sessions_show_turn_diffs">Hiện khác biệt theo lượt</string>
     <string name="settings_sessions_new_sessions_header">Phiên mới</string>
     <string name="settings_sessions_server_default">Mặc định của máy chủ</string>
     <string name="settings_sessions_default_agent">Tác nhân mặc định</string>

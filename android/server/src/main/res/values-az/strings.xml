@@ -65,6 +65,7 @@
     <string name="server_error_unreachable">OpenCode serverinə qoşulmaq alınmadı</string>
     <string name="server_error_folder_gone">Qovluq artıq mövcud deyil</string>
     <string name="server_error_uploads_unsupported">Bu server fayl əlavələrini dəstəkləmir. Kompüterinizdə OpenCode-u yeniləyin.</string>
+    <string name="server_error_session_diff_unsupported">Bu server gediş fərqlərini dəstəkləmir. Kompüterinizdə OpenCode-u yeniləyin.</string>
     <string name="server_error_archiving_unsupported">Bu server arxivləməni dəstəkləmir. Kompüterinizdə OpenCode-u yeniləyin.</string>
 
     <!-- LocalNetworkPermission.kt -->

@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Daş görnüşi</string>
+    <string name="settings_appearance_section_appearance">Daş görnüşi</string>
+    <string name="settings_appearance_section_text">Tekst</string>
+    <string name="settings_appearance_section_motion">Hereket</string>
     <string name="settings_appearance_mode_header">Režim</string>
     <string name="settings_appearance_theme">Mowzuk</string>
+    <string name="settings_appearance_preview_user_message">Sessiýa ekrany häzir nähili okalýar?</string>
+    <string name="settings_appearance_preview_assistant_reply">Bu deslapky syn mowzuguňyza, tekst ölçegiňize we şriftleriňize eýerýär. %1$s ýaly setir içi kodlar kod şriftini ulanýar.</string>
+    <string name="settings_appearance_preview_description">Daş görnüşiniň deslapky syny: %1$s, %2$s mowzugy, %3$s tekst ölçegi, %4$s UI şrifti, %5$s kod şrifti, Hereketi azalt %6$s.</string>
+    <string name="settings_appearance_text_size">Tekst ölçegi</string>
+    <string name="settings_appearance_text_size_summary">Programmadaky tekstiň ölçegini ulgam şrift ölçegiňiziň üstüne masştablaýar.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Tekst ölçegini kiçelt</string>
+    <string name="settings_appearance_text_size_increase">Tekst ölçegini ulalt</string>
+    <string name="settings_appearance_text_size_percentage_label">Tekst ölçeginiň göterimi</string>
+    <string name="settings_appearance_ui_font">UI şrifti</string>
+    <string name="settings_appearance_code_font">Kod şrifti</string>
+    <string name="settings_appearance_font_system_default">Ulgamyň belleneni</string>
+    <string name="settings_appearance_font_system_monospace">Ulgamyň monospace şrifti</string>
+    <string name="settings_appearance_reduce_motion">Hereketi azalt</string>
+    <string name="settings_appearance_reduce_motion_system">Ulgam</string>
+    <string name="settings_appearance_reduce_motion_on">Açyk</string>
+    <string name="settings_appearance_reduce_motion_off">Öçürilen</string>
+    <string name="settings_appearance_reduce_motion_footer">Ulgam Android-iň «Animasiýalary aýyr» sazlamasyna eýerýär.</string>
+    <string name="settings_appearance_reset">Daş görnüşini bellenene dolandyr</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Mowzuklar</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Her gural çagyryşy aýratyn setirde görkezilýär.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell buýruklarynyň, redaktirlemeleriň we pikirleriň jikme-jiklikleri hem görkezilýär.</string>
     <string name="settings_sessions_show_thinking">Pikir ýöretmäni görkez</string>
+    <string name="settings_sessions_wrap_code_blocks">Kod bloklaryndaky setirleri böl</string>
+    <string name="settings_sessions_transcript_width">Ýazgynyň giňligi</string>
+    <string name="settings_sessions_transcript_width_focused">Jemlenen</string>
+    <string name="settings_sessions_transcript_width_comfortable">Oňaýly</string>
+    <string name="settings_sessions_transcript_width_wide">Giň burçly</string>
+    <string name="settings_sessions_show_turn_diffs">Nöwbatdaky tapawutlary görkez</string>
     <string name="settings_sessions_new_sessions_header">Täze sessiýalar</string>
     <string name="settings_sessions_server_default">Serweriň belleneni</string>
     <string name="settings_sessions_default_agent">Bellenen agent</string>

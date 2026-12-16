@@ -2,9 +2,7 @@ package ai.opencode.feature.transcript.markdown.ui
 
 import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.OpenCodeColors
-import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.OpenCodeIcon
-import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.media.SiteIcon
 import ai.opencode.feature.transcript.R
@@ -439,9 +437,9 @@ object MarkdownPresentation {
                 else -> null
             },
             fontStyle = if (run.emphasized) FontStyle.Italic else null,
-            fontFamily = if (run.code) OpenCodeFonts.monospace else null,
+            fontFamily = if (run.code) style.codeFont else null,
             // In a heading it takes the heading's size.
-            fontSize = if (run.code && heading == null) OpenCodeTextStyles.subheadline.fontSize else TextUnit.Unspecified,
+            fontSize = if (run.code && heading == null) style.inlineCodeSize else TextUnit.Unspecified,
             background = if (run.code) colors.inlineCodeFill else Color.Unspecified,
             textDecoration = if (run.strikethrough) TextDecoration.LineThrough else null,
         )
@@ -469,7 +467,7 @@ object MarkdownPresentation {
             append(chipLeadingPad)
             val label = target.label(id).replace(" ", "\u00A0")
             if (target.resolvedTitle == null) {
-                withStyle(SpanStyle(fontFamily = OpenCodeFonts.monospace, fontSize = 15.sp, color = colors.secondaryText)) { append(label) }
+                withStyle(SpanStyle(fontFamily = style.codeFont, fontSize = 15.sp, color = colors.secondaryText)) { append(label) }
             } else {
                 append(label)
             }

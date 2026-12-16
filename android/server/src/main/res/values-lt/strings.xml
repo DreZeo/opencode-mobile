@@ -77,6 +77,7 @@
     <string name="server_error_unreachable">Nepavyko pasiekti OpenCode serverio</string>
     <string name="server_error_folder_gone">Aplanko nebėra</string>
     <string name="server_error_uploads_unsupported">Šis serveris nepalaiko failų priedų. Atnaujinkite OpenCode kompiuteryje.</string>
+    <string name="server_error_session_diff_unsupported">Šis serveris nepalaiko ėjimų skirtumų. Atnaujinkite OpenCode savo kompiuteryje.</string>
     <string name="server_error_archiving_unsupported">Šis serveris nepalaiko archyvavimo. Atnaujinkite OpenCode savo kompiuteryje.</string>
 
     <!-- LocalNetworkPermission.kt -->

@@ -106,6 +106,7 @@ enum class ComposerTextStyle(val rawValue: String) {
     footnote("footnote"), subheadline("subheadline"), callout("callout"), body("body"), headline("headline");
 
     val textStyle: TextStyle
+        @Composable @androidx.compose.runtime.ReadOnlyComposable
         get() = when (this) {
             footnote -> OpenCodeTextStyles.footnote
             subheadline -> OpenCodeTextStyles.subheadline

@@ -26,6 +26,24 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Kód másolása</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d módosított fájl</item>
+        <item quantity="other">%1$d módosított fájl</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">%1$d hozzáadás, %2$d törlés</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Hozzáadva</string>
+    <string name="transcript_turn_diff_file_deleted">Törölve</string>
+    <string name="transcript_turn_diff_file_modified">Módosítva</string>
+    <string name="transcript_turn_diff_file_changed">Változott</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, %3$d hozzáadás, %4$d törlés</string>
+    <string name="transcript_turn_diff_loading">Módosított fájlok betöltése</string>
+    <string name="transcript_turn_diff_unavailable">Az eltérés nem érhető el</string>
+    <string name="transcript_turn_diff_show_all">Összes megjelenítése</string>
+    <string name="transcript_turn_diff_show_less">Mutass kevesebbet</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Kész</string>
     <string name="transcript_task_not_done_description">Nincs kész</string>

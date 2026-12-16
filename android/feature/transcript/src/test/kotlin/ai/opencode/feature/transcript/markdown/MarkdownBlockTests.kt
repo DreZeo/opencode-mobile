@@ -7,7 +7,7 @@ import ai.opencode.core.tuning.TuningStore
 import ai.opencode.core.ui.AppTheme
 import ai.opencode.core.ui.OpenCodeColors
 import ai.opencode.core.ui.OpenCodeFonts
-import ai.opencode.core.ui.OpenCodeTextStyles
+import ai.opencode.core.ui.OpenCodeTextScale
 import ai.opencode.feature.media.MemoryWarningCenter
 import ai.opencode.feature.media.SyntaxHighlighter
 import ai.opencode.feature.transcript.TranscriptFontWeight
@@ -19,6 +19,7 @@ import ai.opencode.feature.transcript.markdown.ui.MarkdownPresentation
 import ai.opencode.feature.transcript.markdown.ui.MarkdownStyle
 import ai.opencode.feature.transcript.markdown.ui.PresentationOptions
 import ai.opencode.feature.transcript.markdown.ui.TranscriptTextReveal
+import ai.opencode.feature.transcript.markdown.ui.codeBlockLayout
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
@@ -315,6 +316,15 @@ class MarkdownBlockTests {
         assertEquals("item one", item.text.text)
     }
 
+    @Test fun codeBlocksScrollByDefaultAndWrapWhenEnabled() {
+        val scrolling = codeBlockLayout(wrapCodeBlocks = false)
+        assertTrue(scrolling.scrolls)
+        assertFalse(scrolling.wraps)
+        val wrapping = codeBlockLayout(wrapCodeBlocks = true)
+        assertFalse(wrapping.scrolls)
+        assertTrue(wrapping.wraps)
+    }
+
     @Test fun nestedListItemsKeepTheirLevel() {
         fun shape(text: String) = OpenCodeMarkdownBlock.blocks(text).map {
             when (val kind = it.kind) {
@@ -464,8 +474,8 @@ class MarkdownBlockTests {
         val style = markdownStyle(standardColors)
         // In prose, inline code is `.subheadline` monospaced.
         val paragraphCode = codeSpans(present(heading.text, style))
-        assertEquals(listOf(OpenCodeFonts.monospace), paragraphCode.map { it.style.fontFamily })
-        assertEquals(listOf(OpenCodeTextStyles.subheadline.fontSize), paragraphCode.map { it.style.fontSize })
+        assertEquals(listOf(OpenCodeFonts.defaultCodeFont), paragraphCode.map { it.style.fontFamily })
+        assertEquals(listOf(OpenCodeTextScale.Default.subheadline.fontSize), paragraphCode.map { it.style.fontSize })
         assertTrue(paragraphCode.all { it.style.fontWeight == null })
 
         // In a heading it takes the heading's size, monospaced and semibold. Headings are the
@@ -475,7 +485,7 @@ class MarkdownBlockTests {
             val codeRuns = codeSpans(present(heading.text, style, headingLevel = level))
             assertEquals(1, codeRuns.size)
             val run = codeRuns.first().style
-            assertEquals(OpenCodeFonts.monospace, run.fontFamily)
+            assertEquals(OpenCodeFonts.defaultCodeFont, run.fontFamily)
             assertEquals(FontWeight.SemiBold, run.fontWeight)
             assertFalse("The heading's size, not .subheadline", run.fontSize.isSpecified)
             assertEquals(standardColors.inlineCodeFill, run.background)
@@ -510,7 +520,7 @@ class MarkdownBlockTests {
         // Inside a heading, file-path inline code also gets the heading's monospaced semibold font and pill fill.
         val headingCodeRuns = codeSpans(present(paragraph, style, headingLevel = 1))
         assertTrue(headingCodeRuns.all { it.style.background == standardColors.inlineCodeFill })
-        assertTrue(headingCodeRuns.all { it.style.fontFamily == OpenCodeFonts.monospace && it.style.fontWeight == FontWeight.SemiBold })
+        assertTrue(headingCodeRuns.all { it.style.fontFamily == OpenCodeFonts.defaultCodeFont && it.style.fontWeight == FontWeight.SemiBold })
         assertNotNull(headingCodeRuns.first().link)
         assertEquals(Color.Unspecified, headingCodeRuns.first().style.color)
     }
@@ -588,7 +598,7 @@ class MarkdownBlockTests {
         assertEquals(14.sp, tuned.listNumberStyle.fontSize)
         assertEquals("tnum", tuned.listNumberStyle.fontFeatureSettings)
         // Code is `.footnote` mono on Android (the desktop's 13 px), so zero leading is footnote's line.
-        assertEquals(OpenCodeTextStyles.footnote.lineHeight, MarkdownStyle.codeTextStyle(tuned.tuning.codeLeading).lineHeight)
+        assertEquals(OpenCodeTextScale.Default.footnote.lineHeight, MarkdownStyle.codeTextStyle(tuned.tuning.codeLeading).lineHeight)
     }
 
     @Test fun quotesAndTablesKeepMainColourPolicyAcrossContrastModes() {
@@ -891,6 +901,6 @@ private fun spans(text: AnnotatedString): List<StyledSpan> = text.spanStyles.map
     StyledSpan(text.text.substring(range.start, range.end), range.item, link)
 }
 
-private fun codeSpans(text: AnnotatedString) = spans(text).filter { it.style.fontFamily == OpenCodeFonts.monospace }
+private fun codeSpans(text: AnnotatedString) = spans(text).filter { it.style.fontFamily == OpenCodeFonts.defaultCodeFont }
 
 private fun boldSpans(text: AnnotatedString) = spans(text).filter { it.style.fontWeight == FontWeight.Bold }

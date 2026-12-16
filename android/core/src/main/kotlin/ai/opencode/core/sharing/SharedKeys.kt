@@ -44,6 +44,15 @@ object SharedKeys {
     /** Settings › Sessions › Verbosity. [TranscriptVerbosity.Low] by default. */
     val transcriptVerbosity = SharedKey.appStorage("transcript-verbosity", TranscriptVerbosity.Low)
 
+    /** Settings › Sessions › Wrap Code Blocks: fenced code wraps instead of scrolling sideways. Off by default. */
+    val wrapCodeBlocks = SharedKey.appStorage("wrap-code-blocks", false)
+
+    /** Settings › Sessions › Transcript Width. [TranscriptWidth.Comfortable] (720 dp) by default. */
+    val transcriptWidth = SharedKey.appStorage("transcript-width", TranscriptWidth.Comfortable)
+
+    /** Settings › Sessions › Show Turn Diffs: completed turns show their changed files. Off by default. */
+    val showTurnDiffs = SharedKey.appStorage("show-turn-diffs", false)
+
     /** Settings › Sessions › Dictation: the composer shows the mic. On by default. */
     val dictation = SharedKey.appStorage("dictation", true)
 

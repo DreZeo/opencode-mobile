@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Útlit</string>
+    <string name="settings_appearance_section_appearance">Útlit</string>
+    <string name="settings_appearance_section_text">Texti</string>
+    <string name="settings_appearance_section_motion">Hreyfing</string>
     <string name="settings_appearance_mode_header">Hamur</string>
     <string name="settings_appearance_theme">Þema</string>
+    <string name="settings_appearance_preview_user_message">Hvernig lítur setuskjárinn út núna?</string>
+    <string name="settings_appearance_preview_assistant_reply">Þessi forskoðun fylgir þemanu þínu, textastærð og leturgerðum. Kóði í texta eins og %1$s notar kóðaleturgerðina.</string>
+    <string name="settings_appearance_preview_description">Forskoðun útlits: %1$s, þema %2$s, textastærð %3$s, viðmótsleturgerð %4$s, kóðaleturgerð %5$s, minnka hreyfingu %6$s.</string>
+    <string name="settings_appearance_text_size">Textastærð</string>
+    <string name="settings_appearance_text_size_summary">Breytir stærð texta í öllu forritinu til viðbótar við kerfisleturstærðina.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Minnka textastærð</string>
+    <string name="settings_appearance_text_size_increase">Stækka textastærð</string>
+    <string name="settings_appearance_text_size_percentage_label">Textastærð í prósentum</string>
+    <string name="settings_appearance_ui_font">Viðmótsleturgerð</string>
+    <string name="settings_appearance_code_font">Kóðaleturgerð</string>
+    <string name="settings_appearance_font_system_default">Sjálfgefið í kerfi</string>
+    <string name="settings_appearance_font_system_monospace">Jafnbreitt kerfisletur</string>
+    <string name="settings_appearance_reduce_motion">Minnka hreyfingu</string>
+    <string name="settings_appearance_reduce_motion_system">Kerfi</string>
+    <string name="settings_appearance_reduce_motion_on">Kveikt</string>
+    <string name="settings_appearance_reduce_motion_off">Slökkt</string>
+    <string name="settings_appearance_reduce_motion_footer">Kerfi fylgir stillingunni „Fjarlægja hreyfingar“ í Android.</string>
+    <string name="settings_appearance_reset">Endurstilla útlit í sjálfgefin gildi</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Þemu</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Hvert verkfærakall fær sína eigin línu.</string>
     <string name="settings_sessions_verbosity_high_summary">Skeljarskipanir, breytingar og hugleiðingar sýna einnig nánari upplýsingar.</string>
     <string name="settings_sessions_show_thinking">Sýna hugsun</string>
+    <string name="settings_sessions_wrap_code_blocks">Skipta línum í kóðablokkum</string>
+    <string name="settings_sessions_transcript_width">Breidd samtalsskráar</string>
+    <string name="settings_sessions_transcript_width_focused">Í fókus</string>
+    <string name="settings_sessions_transcript_width_comfortable">Þægileg</string>
+    <string name="settings_sessions_transcript_width_wide">Víðlinsa</string>
+    <string name="settings_sessions_show_turn_diffs">Sýna breytingar milli umferða</string>
     <string name="settings_sessions_new_sessions_header">Nýjar setur</string>
     <string name="settings_sessions_server_default">Sjálfgefið á netþjóni</string>
     <string name="settings_sessions_default_agent">Sjálfgefinn fulltrúi</string>

@@ -28,6 +28,26 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Kopírovať kód</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d zmenený súbor</item>
+        <item quantity="few">%1$d zmenené súbory</item>
+        <item quantity="many">%1$d zmenených súborov</item>
+        <item quantity="other">%1$d zmenených súborov</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">Pridania: %1$d, odstránenia: %2$d</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Pridané</string>
+    <string name="transcript_turn_diff_file_deleted">Odstránené</string>
+    <string name="transcript_turn_diff_file_modified">Upravené</string>
+    <string name="transcript_turn_diff_file_changed">Zmenené</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, pridania: %3$d, odstránenia: %4$d</string>
+    <string name="transcript_turn_diff_loading">Načítavajú sa zmenené súbory</string>
+    <string name="transcript_turn_diff_unavailable">Diff nie je dostupný</string>
+    <string name="transcript_turn_diff_show_all">Zobraziť všetko</string>
+    <string name="transcript_turn_diff_show_less">Zobraziť menej</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Hotovo</string>
     <string name="transcript_task_not_done_description">Nehotové</string>

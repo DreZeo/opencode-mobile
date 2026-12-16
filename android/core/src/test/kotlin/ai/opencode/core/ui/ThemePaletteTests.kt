@@ -1,6 +1,7 @@
 package ai.opencode.core.ui
 
 import ai.opencode.core.testing.TestIsolationRule
+import androidx.compose.ui.text.font.FontFamily
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -145,5 +146,39 @@ class ThemePaletteTests {
         assertEquals(ThemePalette.tokyonight.dark.surfaceStrong.color, tokyoHighContrast.second)
         assertEquals(ThemePalette.tokyonight.light.canvasWeak.color, tokyoLight.first)
         assertEquals(ThemePalette.tokyonight.light.canvas.color, tokyoLight.second)
+    }
+
+    @Test
+    fun appearanceFontChoicesMapToBundledAndSystemFamilies() {
+        assertEquals(OpenCodeFonts.inter, OpenCodeFonts.uiFamily(AppUIFont.Inter))
+        assertEquals(FontFamily.SansSerif, OpenCodeFonts.uiFamily(AppUIFont.System))
+        assertEquals(OpenCodeFonts.openMono, OpenCodeFonts.uiFamily(AppUIFont.OpenMono))
+        assertEquals(OpenCodeFonts.commitMono, OpenCodeFonts.uiFamily(AppUIFont.CommitMono))
+
+        assertEquals(OpenCodeFonts.openMono, OpenCodeFonts.codeFamily(AppCodeFont.OpenMono))
+        assertEquals(FontFamily.Monospace, OpenCodeFonts.codeFamily(AppCodeFont.System))
+        assertEquals(OpenCodeFonts.commitMono, OpenCodeFonts.codeFamily(AppCodeFont.CommitMono))
+
+        val scale = OpenCodeTextScale.forFonts(AppUIFont.CommitMono, AppCodeFont.System)
+        assertEquals(OpenCodeFonts.commitMono, scale.uiFont)
+        assertEquals(FontFamily.Monospace, scale.codeFont)
+        assertEquals(OpenCodeFonts.commitMono, scale.body.fontFamily)
+        assertEquals(OpenCodeTextScale.Default.body.fontSize, scale.body.fontSize)
+        assertEquals(OpenCodeTextScale.Default.title1.fontWeight, scale.title1.fontWeight)
+        assertEquals(scale.body, scale.typography.bodyLarge)
+        assertEquals(OpenCodeFonts.commitMono, scale.typography.bodyLarge.fontFamily)
+        assertEquals(OpenCodeTextScale.Default.body.fontSize, scale.typography.bodyLarge.fontSize)
+    }
+
+    @Test
+    fun textSizePercentageClampsAndMultipliesSystemScale() {
+        assertEquals(100, AppearanceTextSize.default)
+        assertEquals(80, AppearanceTextSize.clamp(50))
+        assertEquals(140, AppearanceTextSize.clamp(200))
+        assertEquals(112, AppearanceTextSize.clamp(112))
+        assertEquals(1f, AppearanceTextSize.effectiveScale(1f, 100), 0f)
+        assertEquals(1.15f, AppearanceTextSize.effectiveScale(1f, 115), 0f)
+        assertEquals(1.3f * 1.4f, AppearanceTextSize.effectiveScale(1.3f, 200), 0.0001f)
+        assertEquals(1.3f * 0.8f, AppearanceTextSize.effectiveScale(1.3f, 50), 0.0001f)
     }
 }

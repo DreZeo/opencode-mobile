@@ -26,6 +26,24 @@
     <!-- Code blocks -->
     <string name="transcript_code_copy_description">Копиране на кода</string>
 
+    <!-- Turn diffs -->
+    <plurals name="transcript_turn_diff_changed_files">
+        <item quantity="one">%1$d променен файл</item>
+        <item quantity="other">%1$d променени файла</item>
+    </plurals>
+    <string name="transcript_turn_diff_totals">+%1$d −%2$d</string>
+    <string name="transcript_turn_diff_totals_description">Добавени: %1$d, изтрити: %2$d</string>
+    <string name="transcript_turn_diff_header_description">%1$s, %2$s</string>
+    <string name="transcript_turn_diff_file_added">Добавен</string>
+    <string name="transcript_turn_diff_file_deleted">Изтрит</string>
+    <string name="transcript_turn_diff_file_modified">Променен</string>
+    <string name="transcript_turn_diff_file_changed">Изменен</string>
+    <string name="transcript_turn_diff_file_description">%1$s, %2$s, добавени: %3$d, изтрити: %4$d</string>
+    <string name="transcript_turn_diff_loading">Зареждане на променените файлове</string>
+    <string name="transcript_turn_diff_unavailable">Разликите не са налични</string>
+    <string name="transcript_turn_diff_show_all">Покажи всички</string>
+    <string name="transcript_turn_diff_show_less">Покажи по-малко</string>
+
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Готово</string>
     <string name="transcript_task_not_done_description">Не е готово</string>

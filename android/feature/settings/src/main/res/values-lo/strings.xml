@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">ຮູບລັກສະນະ</string>
+    <string name="settings_appearance_section_appearance">ຮູບລັກສະນະ</string>
+    <string name="settings_appearance_section_text">ຂໍ້ຄວາມ</string>
+    <string name="settings_appearance_section_motion">ການເຄື່ອນໄຫວ</string>
     <string name="settings_appearance_mode_header">ໂໝດ</string>
     <string name="settings_appearance_theme">ຫົວຂໍ້</string>
+    <string name="settings_appearance_preview_user_message">ຕອນນີ້ໜ້າຈໍເຊດຊັນອ່ານໄດ້ເປັນແນວໃດ?</string>
+    <string name="settings_appearance_preview_assistant_reply">ຕົວຢ່າງນີ້ໃຊ້ຕາມຫົວຂໍ້, ຂະໜາດຂໍ້ຄວາມ ແລະ ຟອນຂອງເຈົ້າ. ລະຫັດໃນແຖວເຊັ່ນ %1$s ໃຊ້ຟອນລະຫັດ.</string>
+    <string name="settings_appearance_preview_description">ຕົວຢ່າງຮູບລັກສະນະ: %1$s, ຫົວຂໍ້ %2$s, ຂະໜາດຂໍ້ຄວາມ %3$s, ຟອນ UI %4$s, ຟອນລະຫັດ %5$s, ຫຼຸດການເຄື່ອນໄຫວ %6$s.</string>
+    <string name="settings_appearance_text_size">ຂະໜາດຂໍ້ຄວາມ</string>
+    <string name="settings_appearance_text_size_summary">ປັບຂະໜາດຂໍ້ຄວາມໃນແອັບເພີ່ມຈາກຂະໜາດຟອນຂອງລະບົບ.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">ຫຼຸດຂະໜາດຂໍ້ຄວາມ</string>
+    <string name="settings_appearance_text_size_increase">ເພີ່ມຂະໜາດຂໍ້ຄວາມ</string>
+    <string name="settings_appearance_text_size_percentage_label">ເປີເຊັນຂະໜາດຂໍ້ຄວາມ</string>
+    <string name="settings_appearance_ui_font">ຟອນ UI</string>
+    <string name="settings_appearance_code_font">ຟອນລະຫັດ</string>
+    <string name="settings_appearance_font_system_default">ຄ່າເລີ່ມຕົ້ນຂອງລະບົບ</string>
+    <string name="settings_appearance_font_system_monospace">ຟອນ Monospace ຂອງລະບົບ</string>
+    <string name="settings_appearance_reduce_motion">ຫຼຸດການເຄື່ອນໄຫວ</string>
+    <string name="settings_appearance_reduce_motion_system">ລະບົບ</string>
+    <string name="settings_appearance_reduce_motion_on">ເປີດ</string>
+    <string name="settings_appearance_reduce_motion_off">ປິດ</string>
+    <string name="settings_appearance_reduce_motion_footer">ລະບົບຈະປະຕິບັດຕາມການຕັ້ງຄ່າ ເອົາແອນິເມຊັນອອກ ຂອງ Android.</string>
+    <string name="settings_appearance_reset">ຣີເຊັດຮູບລັກສະນະເປັນຄ່າເລີ່ມຕົ້ນ</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">ຫົວຂໍ້</string>
@@ -75,6 +97,12 @@
     <string name="settings_sessions_verbosity_medium_summary">ການເອີ້ນໃຊ້ເຄື່ອງມືແຕ່ລະຄັ້ງຈະມີແຖວຂອງຕົນເອງ.</string>
     <string name="settings_sessions_verbosity_high_summary">ຄຳສັ່ງ shell, ການແກ້ໄຂ ແລະຄວາມຄິດຈະສະແດງລາຍລະອຽດນຳ.</string>
     <string name="settings_sessions_show_thinking">ສະແດງການຄິດ</string>
+    <string name="settings_sessions_wrap_code_blocks">ຕັດແຖວບລັອກລະຫັດ</string>
+    <string name="settings_sessions_transcript_width">ຄວາມກວ້າງບົດຖອດສຽງ</string>
+    <string name="settings_sessions_transcript_width_focused">ແບບສຸມ</string>
+    <string name="settings_sessions_transcript_width_comfortable">ສະບາຍ</string>
+    <string name="settings_sessions_transcript_width_wide">ມຸມກວ້າງ</string>
+    <string name="settings_sessions_show_turn_diffs">ສະແດງຄວາມແຕກຕ່າງແຕ່ລະຮອບ</string>
     <string name="settings_sessions_new_sessions_header">ເຊດຊັນໃໝ່</string>
     <string name="settings_sessions_server_default">ຄ່າເລີ່ມຕົ້ນຂອງເຊີບເວີ</string>
     <string name="settings_sessions_default_agent">ຕົວແທນເລີ່ມຕົ້ນ</string>

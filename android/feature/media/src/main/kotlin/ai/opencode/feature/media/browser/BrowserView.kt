@@ -216,7 +216,7 @@ fun BrowserPage(
             Modifier
                 .align(Alignment.BottomCenter)
                 .windowInsetsPadding(WindowInsets.safeDrawing)
-                .widthIn(max = TranscriptMetrics.readableColumnWidth)
+                .transcriptColumnWidth()
                 .fillMaxWidth()
                 .onSizeChanged { bottomHeight = with(density) { it.height.toDp() } }
                 .padding(horizontal = 16.dp)

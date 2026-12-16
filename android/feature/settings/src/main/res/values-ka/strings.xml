@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">გარეგნობა</string>
+    <string name="settings_appearance_section_appearance">გარეგნობა</string>
+    <string name="settings_appearance_section_text">ტექსტი</string>
+    <string name="settings_appearance_section_motion">მოძრაობა</string>
     <string name="settings_appearance_mode_header">რეჟიმი</string>
     <string name="settings_appearance_theme">თემა</string>
+    <string name="settings_appearance_preview_user_message">როგორ იკითხება სესიის ეკრანი ახლა?</string>
+    <string name="settings_appearance_preview_assistant_reply">ეს გადახედვა მიჰყვება თქვენს თემას, ტექსტის ზომასა და შრიფტებს. ხაზშიდა კოდი, მაგალითად %1$s, კოდის შრიფტს იყენებს.</string>
+    <string name="settings_appearance_preview_description">გარეგნობის გადახედვა: %1$s, თემა — %2$s, ტექსტის ზომა — %3$s, ინტერფეისის შრიფტი — %4$s, კოდის შრიფტი — %5$s, მოძრაობის შემცირება — %6$s.</string>
+    <string name="settings_appearance_text_size">ტექსტის ზომა</string>
+    <string name="settings_appearance_text_size_summary">მასშტაბირებს ტექსტს მთელ აპში სისტემის შრიფტის ზომის დამატებით.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">ტექსტის ზომის შემცირება</string>
+    <string name="settings_appearance_text_size_increase">ტექსტის ზომის გაზრდა</string>
+    <string name="settings_appearance_text_size_percentage_label">ტექსტის ზომის პროცენტი</string>
+    <string name="settings_appearance_ui_font">ინტერფეისის შრიფტი</string>
+    <string name="settings_appearance_code_font">კოდის შრიფტი</string>
+    <string name="settings_appearance_font_system_default">სისტემის ნაგულისხმევი</string>
+    <string name="settings_appearance_font_system_monospace">სისტემის მონოშრიფტი</string>
+    <string name="settings_appearance_reduce_motion">მოძრაობის შემცირება</string>
+    <string name="settings_appearance_reduce_motion_system">სისტემა</string>
+    <string name="settings_appearance_reduce_motion_on">ჩართული</string>
+    <string name="settings_appearance_reduce_motion_off">გამორთული</string>
+    <string name="settings_appearance_reduce_motion_footer">სისტემა მიჰყვება Android-ის პარამეტრს „ანიმაციების წაშლა“.</string>
+    <string name="settings_appearance_reset">გარეგნობის ნაგულისხმევზე დაბრუნება</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">თემები</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">ხელსაწყოს თითოეულ გამოძახებას თავისი სტრიქონი აქვს.</string>
     <string name="settings_sessions_verbosity_high_summary">გარსის ბრძანებების, რედაქტირებისა და აზრების დეტალებიც ჩანს.</string>
     <string name="settings_sessions_show_thinking">ფიქრის ჩვენება</string>
+    <string name="settings_sessions_wrap_code_blocks">კოდის ბლოკების გადატანა</string>
+    <string name="settings_sessions_transcript_width">ტრანსკრიპტის სიგანე</string>
+    <string name="settings_sessions_transcript_width_focused">ფოკუსირებული</string>
+    <string name="settings_sessions_transcript_width_comfortable">კომფორტული</string>
+    <string name="settings_sessions_transcript_width_wide">ფართოკუთხიანი</string>
+    <string name="settings_sessions_show_turn_diffs">სვლების განსხვავებების ჩვენება</string>
     <string name="settings_sessions_new_sessions_header">ახალი სესიები</string>
     <string name="settings_sessions_server_default">სერვერის ნაგულისხმევი</string>
     <string name="settings_sessions_default_agent">ნაგულისხმევი აგენტი</string>

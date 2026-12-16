@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Išvaizda</string>
+    <string name="settings_appearance_section_appearance">Išvaizda</string>
+    <string name="settings_appearance_section_text">Tekstas</string>
+    <string name="settings_appearance_section_motion">Judėjimas</string>
     <string name="settings_appearance_mode_header">Režimas</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_preview_user_message">Kaip dabar skaitosi seanso ekranas?</string>
+    <string name="settings_appearance_preview_assistant_reply">Ši peržiūra atitinka jūsų temą, teksto dydį ir šriftus. Įterptasis kodas, pavyzdžiui, %1$s, naudoja kodo šriftą.</string>
+    <string name="settings_appearance_preview_description">Išvaizdos peržiūra: %1$s; tema – %2$s; teksto dydis – %3$s; sąsajos šriftas – %4$s; kodo šriftas – %5$s; judėjimo sumažinimas – %6$s.</string>
+    <string name="settings_appearance_text_size">Teksto dydis</string>
+    <string name="settings_appearance_text_size_summary">Keičia teksto dydį visoje programoje papildomai prie sistemos šrifto dydžio.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Sumažinti teksto dydį</string>
+    <string name="settings_appearance_text_size_increase">Padidinti teksto dydį</string>
+    <string name="settings_appearance_text_size_percentage_label">Teksto dydis procentais</string>
+    <string name="settings_appearance_ui_font">Sąsajos šriftas</string>
+    <string name="settings_appearance_code_font">Kodo šriftas</string>
+    <string name="settings_appearance_font_system_default">Sistemos numatytoji</string>
+    <string name="settings_appearance_font_system_monospace">Sistemos monofoninis šriftas</string>
+    <string name="settings_appearance_reduce_motion">Sumažinti judėjimą</string>
+    <string name="settings_appearance_reduce_motion_system">Sistema</string>
+    <string name="settings_appearance_reduce_motion_on">Įjungta</string>
+    <string name="settings_appearance_reduce_motion_off">Išjungta</string>
+    <string name="settings_appearance_reduce_motion_footer">Sistema vadovaujasi Android nustatymu „Pašalinti animacijas“.</string>
+    <string name="settings_appearance_reset">Atkurti numatytąją išvaizdą</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temos</string>
@@ -78,6 +100,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Kiekvienas įrankio iškvietimas rodomas atskiroje eilutėje.</string>
     <string name="settings_sessions_verbosity_high_summary">Taip pat rodoma išsami apvalkalo komandų, pataisymų ir minčių informacija.</string>
     <string name="settings_sessions_show_thinking">Rodyti mąstymą</string>
+    <string name="settings_sessions_wrap_code_blocks">Laužyti kodo blokus</string>
+    <string name="settings_sessions_transcript_width">Pokalbio išrašo plotis</string>
+    <string name="settings_sessions_transcript_width_focused">Sutelktas</string>
+    <string name="settings_sessions_transcript_width_comfortable">Patogus</string>
+    <string name="settings_sessions_transcript_width_wide">Plataus kampo</string>
+    <string name="settings_sessions_show_turn_diffs">Rodyti ėjimų pakeitimus</string>
     <string name="settings_sessions_new_sessions_header">Nauji seansai</string>
     <string name="settings_sessions_server_default">Serverio numatytasis</string>
     <string name="settings_sessions_default_agent">Numatytasis agentas</string>

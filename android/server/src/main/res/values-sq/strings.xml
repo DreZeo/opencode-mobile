@@ -65,6 +65,7 @@
     <string name="server_error_unreachable">Nuk u arrit dot serveri OpenCode</string>
     <string name="server_error_folder_gone">Dosja nuk ekziston më</string>
     <string name="server_error_uploads_unsupported">Ky server nuk mbështet bashkëngjitjen e skedarëve. Përditëso OpenCode në kompjuter.</string>
+    <string name="server_error_session_diff_unsupported">Ky server nuk mbështet ndryshimet e kthesave. Përditëso OpenCode në kompjuterin tënd.</string>
     <string name="server_error_archiving_unsupported">Ky server nuk mbështet arkivimin. Përditëso OpenCode në kompjuterin tënd.</string>
 
     <!-- LocalNetworkPermission.kt -->

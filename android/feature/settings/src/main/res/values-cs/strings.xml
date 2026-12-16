@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">Vzhled</string>
+    <string name="settings_appearance_section_appearance">Vzhled</string>
+    <string name="settings_appearance_section_text">Text</string>
+    <string name="settings_appearance_section_motion">Pohyb</string>
     <string name="settings_appearance_mode_header">Režim</string>
     <string name="settings_appearance_theme">Téma</string>
+    <string name="settings_appearance_preview_user_message">Jak se vám teď čte obrazovka relace?</string>
+    <string name="settings_appearance_preview_assistant_reply">Tento náhled se řídí vaším tématem, velikostí textu a písmy. Vložený kód jako %1$s používá písmo pro kód.</string>
+    <string name="settings_appearance_preview_description">Náhled vzhledu: %1$s, téma: %2$s, velikost textu: %3$s, písmo rozhraní: %4$s, písmo kódu: %5$s, omezit pohyb: %6$s.</string>
+    <string name="settings_appearance_text_size">Velikost textu</string>
+    <string name="settings_appearance_text_size_summary">Škáluje text v celé aplikaci nad rámec systémové velikosti písma.</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">Zmenšit velikost textu</string>
+    <string name="settings_appearance_text_size_increase">Zvětšit velikost textu</string>
+    <string name="settings_appearance_text_size_percentage_label">Velikost textu v procentech</string>
+    <string name="settings_appearance_ui_font">Písmo rozhraní</string>
+    <string name="settings_appearance_code_font">Písmo kódu</string>
+    <string name="settings_appearance_font_system_default">Výchozí v systému</string>
+    <string name="settings_appearance_font_system_monospace">Systémové monospace</string>
+    <string name="settings_appearance_reduce_motion">Omezit pohyb</string>
+    <string name="settings_appearance_reduce_motion_system">Systém</string>
+    <string name="settings_appearance_reduce_motion_on">Zapnuto</string>
+    <string name="settings_appearance_reduce_motion_off">Vypnuto</string>
+    <string name="settings_appearance_reduce_motion_footer">Systém se řídí nastavením Androidu „Odebrat animace“.</string>
+    <string name="settings_appearance_reset">Obnovit výchozí vzhled</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Témata</string>
@@ -78,6 +100,12 @@
     <string name="settings_sessions_verbosity_medium_summary">Každé volání nástroje má vlastní řádek.</string>
     <string name="settings_sessions_verbosity_high_summary">U příkazů shellu, úprav a myšlenek se zobrazují i podrobnosti.</string>
     <string name="settings_sessions_show_thinking">Zobrazit myšlení</string>
+    <string name="settings_sessions_wrap_code_blocks">Zalamovat bloky kódu</string>
+    <string name="settings_sessions_transcript_width">Šířka přepisu</string>
+    <string name="settings_sessions_transcript_width_focused">Soustředěný</string>
+    <string name="settings_sessions_transcript_width_comfortable">Komfortní</string>
+    <string name="settings_sessions_transcript_width_wide">Širokoúhlý</string>
+    <string name="settings_sessions_show_turn_diffs">Zobrazit rozdíly po kolech</string>
     <string name="settings_sessions_new_sessions_header">Nové relace</string>
     <string name="settings_sessions_server_default">Výchozí na serveru</string>
     <string name="settings_sessions_default_agent">Výchozí agent</string>

@@ -2,8 +2,30 @@
 <resources>
     <!-- Appearance -->
     <string name="settings_appearance_title">চেহারা</string>
+    <string name="settings_appearance_section_appearance">চেহারা</string>
+    <string name="settings_appearance_section_text">পাঠ্য</string>
+    <string name="settings_appearance_section_motion">গতি</string>
     <string name="settings_appearance_mode_header">মোড</string>
     <string name="settings_appearance_theme">থিম</string>
+    <string name="settings_appearance_preview_user_message">সেশনের স্ক্রিনটা এখন কেমন দেখাচ্ছে?</string>
+    <string name="settings_appearance_preview_assistant_reply">এই পূর্বরূপ আপনার থিম, টেক্সটের আকার ও ফন্ট অনুসরণ করে। %1$s-এর মতো ইনলাইন কোড কোড ফন্ট ব্যবহার করে।</string>
+    <string name="settings_appearance_preview_description">চেহারার পূর্বরূপ: %1$s, %2$s থিম, %3$s টেক্সটের আকার, %4$s UI ফন্ট, %5$s কোড ফন্ট, গতি কমান %6$s।</string>
+    <string name="settings_appearance_text_size">টেক্সটের আকার</string>
+    <string name="settings_appearance_text_size_summary">সিস্টেম ফন্টের আকারের ওপরে পুরো অ্যাপে টেক্সট স্কেল করে।</string>
+    <string name="settings_appearance_text_size_value">%1$d%%</string>
+    <string name="settings_appearance_text_size_decrease">টেক্সটের আকার কমান</string>
+    <string name="settings_appearance_text_size_increase">টেক্সটের আকার বাড়ান</string>
+    <string name="settings_appearance_text_size_percentage_label">টেক্সটের আকারের শতাংশ</string>
+    <string name="settings_appearance_ui_font">UI ফন্ট</string>
+    <string name="settings_appearance_code_font">কোড ফন্ট</string>
+    <string name="settings_appearance_font_system_default">সিস্টেমের ডিফল্ট</string>
+    <string name="settings_appearance_font_system_monospace">সিস্টেম মনোস্পেস</string>
+    <string name="settings_appearance_reduce_motion">গতি কমান</string>
+    <string name="settings_appearance_reduce_motion_system">সিস্টেম</string>
+    <string name="settings_appearance_reduce_motion_on">চালু</string>
+    <string name="settings_appearance_reduce_motion_off">বন্ধ</string>
+    <string name="settings_appearance_reduce_motion_footer">সিস্টেম Android-এর অ্যানিমেশন সরান সেটিং অনুসরণ করে।</string>
+    <string name="settings_appearance_reset">চেহারা ডিফল্টে রিসেট করুন</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">থিম</string>
@@ -76,6 +98,12 @@
     <string name="settings_sessions_verbosity_medium_summary">প্রতিটি টুল কল আলাদা লাইনে দেখায়।</string>
     <string name="settings_sessions_verbosity_high_summary">শেল কমান্ড, সম্পাদনা ও চিন্তাভাবনার বিবরণও দেখায়।</string>
     <string name="settings_sessions_show_thinking">চিন্তা দেখান</string>
+    <string name="settings_sessions_wrap_code_blocks">কোড ব্লক মোড়ান</string>
+    <string name="settings_sessions_transcript_width">ট্রান্সক্রিপ্টের প্রস্থ</string>
+    <string name="settings_sessions_transcript_width_focused">ফোকাসড</string>
+    <string name="settings_sessions_transcript_width_comfortable">আরামদায়ক</string>
+    <string name="settings_sessions_transcript_width_wide">ওয়াইড</string>
+    <string name="settings_sessions_show_turn_diffs">টার্ন ডিফ দেখান</string>
     <string name="settings_sessions_new_sessions_header">নতুন সেশন</string>
     <string name="settings_sessions_server_default">সার্ভারের ডিফল্ট</string>
     <string name="settings_sessions_default_agent">ডিফল্ট এজেন্ট</string>

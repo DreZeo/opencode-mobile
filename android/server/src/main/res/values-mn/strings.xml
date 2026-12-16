@@ -65,6 +65,7 @@
     <string name="server_error_unreachable">OpenCode сервертэй холбогдож чадсангүй</string>
     <string name="server_error_folder_gone">Хавтас байхгүй болсон</string>
     <string name="server_error_uploads_unsupported">Энэ сервер файл хавсаргахыг дэмждэггүй. Компьютер дээрх OpenCode-оо шинэчилнэ үү.</string>
+    <string name="server_error_session_diff_unsupported">Энэ сервер ээлжийн ялгааг дэмждэггүй. Компьютер дээрх OpenCode-ийг шинэчилнэ үү.</string>
     <string name="server_error_archiving_unsupported">Энэ сервер архивлахыг дэмждэггүй. Компьютер дээрх OpenCode-ийг шинэчилнэ үү.</string>
 
     <!-- LocalNetworkPermission.kt -->

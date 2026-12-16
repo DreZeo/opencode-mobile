@@ -65,6 +65,7 @@
     <string name="server_error_unreachable">Ба сервери OpenCode пайваст шудан нашуд</string>
     <string name="server_error_folder_gone">Папка дигар вуҷуд надорад</string>
     <string name="server_error_uploads_unsupported">Ин сервер замимаи файлҳоро дастгирӣ намекунад. OpenCode-ро дар компютератон навсозӣ кунед.</string>
+    <string name="server_error_session_diff_unsupported">Ин сервер фарқиятҳои навбатро дастгирӣ намекунад. OpenCode-ро дар компютери худ навсозӣ кунед.</string>
     <string name="server_error_archiving_unsupported">Ин сервер архивкуниро дастгирӣ намекунад. OpenCode-ро дар компютери худ навсозӣ кунед.</string>
 
     <!-- LocalNetworkPermission.kt -->

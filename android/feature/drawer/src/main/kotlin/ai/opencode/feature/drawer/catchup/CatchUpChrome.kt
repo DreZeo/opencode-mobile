@@ -18,6 +18,7 @@ import ai.opencode.core.ui.accessibilityFocusRequest
 import ai.opencode.core.ui.highContrastForeground
 import ai.opencode.feature.drawer.R
 import androidx.compose.animation.core.animateFloatAsState
+import ai.opencode.feature.media.rememberTranscriptColumnWidth
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -82,6 +83,8 @@ fun CatchUpChrome(
     modifier: Modifier = Modifier,
 ) {
     val reducedMotion = rememberReduceMotion()
+    val columnWidth = rememberTranscriptColumnWidth()
+    val stageMaxWidth = columnWidth?.plus(CatchUpMetrics.sideInset * 2)
     var displayedRemaining by remember { mutableIntStateOf(1) }
     SideEffect { if (remaining > 0) displayedRemaining = remaining }
     val shownRemaining = if (remaining > 0) remaining else displayedRemaining
@@ -99,7 +102,7 @@ fun CatchUpChrome(
                 .fillMaxSize()
                 .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout))
                 .wrapContentWidth()
-                .widthIn(max = CatchUpMetrics.stageMaxWidth)
+                .then(if (stageMaxWidth != null) Modifier.widthIn(max = stageMaxWidth) else Modifier)
                 .fillMaxWidth(),
         ) {
             OpenCodeTopBar(
