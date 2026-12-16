@@ -76,7 +76,7 @@ class SessionWindowTests {
         }
         store.send(Action.TranscriptBrowsingChanged(false)) { it.copy(browsingWindowStartID = null) }
         clock.advance(1.seconds)
-        store.send(Action.TranscriptBrowsingChanged(true)) { it.copy(browsingWindowStartID = "m0") }
+        store.send(Action.TranscriptBrowsingChanged(true)) { it.copy(browsingWindowStartID = "m0", browsingWindowEndID = "m199") }
         clock.advance(5.seconds)
         assertEquals(200, store.state.visibleLimit)
         store.finish()
@@ -183,6 +183,49 @@ class SessionWindowTests {
         store.send(Action.TranscriptBrowsingChanged(false)) { it.copy(browsingWindowStartID = null) }
         store.send(Action.ShowEarlierTapped) { it.copy(visibleLimit = 140) }
         clock.advance(10.seconds)
+        store.finish()
+    }
+
+    @Test fun boundedWindowSlidesOlderAndNewerWithinCap() = sessionTest { h ->
+        val state = h.state { State.session(testServer, session, cachedItems = messages(300)) }.copy(
+            hasRenderedFirstContentFrame = true,
+            visibleLimit = 20,
+            browsingWindowStartID = "m280",
+            browsingWindowEndID = "m299",
+            earlierHistory = State.EarlierHistory.Exhausted,
+        )
+        val store = h.store(state)
+        store.exhaustive = false
+        repeat(9) { store.send(Action.PrefetchEarlierHistory) }
+        assertTrue("window is capped", store.state.visibleItems.size <= SessionFeature.browsingWindowCap)
+        assertEquals("m0", store.state.visibleItems.first().id)
+        assertTrue("newer rows are loaded but outside the window", store.state.hasLaterItems)
+        repeat(9) { store.send(Action.ShowLaterTapped) }
+        assertTrue("window stays capped while shifting newer", store.state.visibleItems.size <= SessionFeature.browsingWindowCap)
+        assertEquals("m299", store.state.visibleItems.last().id)
+        store.finish()
+    }
+
+    @Test fun longSessionPagingKeepsWindowBoundedAndResponsive() = sessionTest { h ->
+        val state = h.state { State.session(testServer, session, cachedItems = messages(2_000)) }.copy(
+            hasRenderedFirstContentFrame = true,
+            visibleLimit = SessionFeature.baseVisibleLimit,
+            browsingWindowStartID = "m1980",
+            browsingWindowEndID = "m1999",
+            earlierHistory = State.EarlierHistory.Exhausted,
+        )
+        val store = h.store(state)
+        store.exhaustive = false
+        repeat(60) {
+            store.send(Action.PrefetchEarlierHistory)
+            assertTrue("rendered window stays capped at ${store.state.visibleItems.size}", store.state.visibleItems.size <= SessionFeature.browsingWindowCap)
+        }
+        assertEquals("m0", store.state.visibleItems.first().id)
+        repeat(60) {
+            store.send(Action.ShowLaterTapped)
+            assertTrue("rendered window stays capped while scrolling newer", store.state.visibleItems.size <= SessionFeature.browsingWindowCap)
+        }
+        assertTrue(store.state.visibleItems.last().id == "m1999")
         store.finish()
     }
 

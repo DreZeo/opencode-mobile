@@ -12,16 +12,52 @@ val State.cacheableItems: List<OpenCodeTranscriptItem> get() = items(optimisticP
 /** Without failed sends' bubbles, which `restoreFailedSends` brings back. */
 val State.itemsWithoutFailedSends: List<OpenCodeTranscriptItem> get() = items(failedSends.ids.toSet())
 
+internal fun List<OpenCodeTranscriptItem>.indexOfItemId(id: String?): Int? {
+    if (id == null) return null
+    val direct = indexOfFirst { it.id == id }
+    if (direct >= 0) return direct
+    return indexOfFirst {
+        val messageID = SessionFeature.messageID(it)
+        messageID == id || id.startsWith("$messageID-")
+    }.takeIf { it >= 0 }
+}
+
 /** The first loaded row the transcript shows. */
 val State.windowStart: Int
     get() {
         val latestStart = maxOf(0, items.size - visibleLimit)
-        val start = minOf(latestStart, browsingStartIndex ?: latestStart)
-        return TranscriptEntry.entryStart(start, items)
+        val browsing = browsingStartIndex
+        val start = if (browsingWindowEndID != null && browsing != null) browsing else minOf(latestStart, browsing ?: latestStart)
+        return TranscriptEntry.entryStart(start.coerceIn(0, items.size), items)
+    }
+
+/** The last item index of the bounded browsing window, or null when no explicit end is set. */
+internal val State.browsingWindowEndIndex: Int?
+    get() {
+        val endID = browsingWindowEndID ?: return null
+        val index = items.indexOfItemId(endID) ?: return null
+        return index.coerceIn(0, maxOf(0, items.size - 1))
     }
 
 val State.visibleItems: List<OpenCodeTranscriptItem>
-    get() = hidingUndone(items.subList(minOf(windowStart, items.size), items.size))
+    get() {
+        if (items.isEmpty()) return emptyList()
+        val start = minOf(windowStart, items.size)
+        var end = browsingWindowEndIndex?.let { maxOf(start, it + 1) } ?: items.size
+        end = end.coerceIn(start, items.size)
+        if (end < items.size && end > start) {
+            while (end < items.size && TranscriptEntry.entryStart(end, items) <= end - 1) end++
+        }
+        return hidingUndone(items.subList(start, end))
+    }
+
+/** Whether rows newer than the bounded browsing window are already loaded on this device. */
+val State.hasLaterItems: Boolean
+    get() {
+        if (browsingWindowStartID == null || browsingWindowEndID == null) return false
+        val end = browsingWindowEndIndex ?: return false
+        return end < items.size - 1
+    }
 
 val State.firstVisibleItemID: String?
     get() {
@@ -104,11 +140,21 @@ fun State.pinBrowsingWindowIfNeeded(): State {
     if (browsingWindowStartID == null) return this
     val start = windowStart
     val nextID = items.getOrNull(start)?.id ?: firstVisibleItemID
-    return if (browsingWindowStartID != nextID) copy(browsingWindowStartID = nextID) else this
+    val nextEndID = if (browsingWindowEndID != null) {
+        val end = browsingWindowEndIndex ?: items.lastIndex
+        items.getOrNull(maxOf(start, end))?.id ?: nextID
+    } else {
+        null
+    }
+    return if (browsingWindowStartID != nextID || (browsingWindowEndID != null && browsingWindowEndID != nextEndID)) {
+        copy(browsingWindowStartID = nextID, browsingWindowEndID = nextEndID)
+    } else {
+        this
+    }
 }
 
 val State.hasEarlierItems: Boolean
-    get() = items.size > visibleLimit ||
+    get() = windowStart > 0 ||
         // A restored cache can be browsed immediately, but do not start the cursor chain from its stale edge.
         (earlierHistory != State.EarlierHistory.Exhausted && !isLoading &&
             ((!hasRenderedFirstContentFrame &&

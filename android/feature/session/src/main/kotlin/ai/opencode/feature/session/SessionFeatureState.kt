@@ -87,6 +87,15 @@ fun State.syncShellToolStatuses(): State {
     return copy(shellToolStatuses = next, subagentToolSessionIDs = nextSubagents)
 }
 
+/** An older page only adds rows: merge its tool statuses instead of rescanning all loaded history. */
+fun State.syncShellToolStatuses(added: List<OpenCodeTranscriptItem>): State {
+    if (added.isEmpty()) return this
+    val next = State.shellToolStatuses(added) + shellToolStatuses
+    val nextSubagents = State.subagentToolSessionIDs(added) + subagentToolSessionIDs
+    if (shellToolStatuses == next && subagentToolSessionIDs == nextSubagents) return this
+    return copy(shellToolStatuses = next, subagentToolSessionIDs = nextSubagents)
+}
+
 /**
  * Shells that outlive their tool call, matching the TUI's shell count minus commands the agent is
  * still waiting on in the foreground.

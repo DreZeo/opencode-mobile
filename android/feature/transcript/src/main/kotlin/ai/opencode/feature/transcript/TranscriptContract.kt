@@ -22,6 +22,10 @@ sealed interface TranscriptAction {
     data class NewMessagesPassed(val generation: Int) : TranscriptAction
     data class NewMessagesFit(val generation: Int) : TranscriptAction
     data object ShowEarlierTapped : TranscriptAction
+    /** Near the oldest edge: reveal local rows and prefetch the next older page. */
+    data object PrefetchEarlierHistory : TranscriptAction
+    /** Near the newer edge of a bounded browsing window: reveal newer already-loaded rows. */
+    data object ShowLaterTapped : TranscriptAction
     data class CopyTextTapped(val text: String) : TranscriptAction
     data class QuoteTextTapped(val text: String) : TranscriptAction
     data class LinkMenu(val action: LinkMenuAction, val url: String) : TranscriptAction
@@ -95,6 +99,8 @@ data class TranscriptConfiguration(
     val historyGeneration: Int = 0,
     val entries: List<TranscriptEntry> = emptyList(),
     val hasEarlierItems: Boolean = false,
+    /** Rows newer than the bounded browsing window are loaded and can be revealed. */
+    val hasLaterItems: Boolean = false,
     val isLoadingEarlier: Boolean = false,
     val earlierHistoryError: String? = null,
     val isLoading: Boolean = false,
@@ -142,6 +148,7 @@ data class TranscriptConfiguration(
         if (sessionID != other.sessionID ||
             historyGeneration != other.historyGeneration ||
             hasEarlierItems != other.hasEarlierItems ||
+            hasLaterItems != other.hasLaterItems ||
             isLoadingEarlier != other.isLoadingEarlier ||
             earlierHistoryError != other.earlierHistoryError ||
             isLoading != other.isLoading ||

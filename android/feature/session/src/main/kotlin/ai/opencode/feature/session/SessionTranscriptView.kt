@@ -303,6 +303,7 @@ object SessionTranscriptView {
             val items: List<OpenCodeTranscriptItem>,
             val visibleLimit: Int,
             val browsingWindowStartID: String?,
+            val browsingWindowEndID: String?,
             val revertMessageID: String?,
         )
 
@@ -345,14 +346,16 @@ object SessionTranscriptView {
             visibleLimit: Int,
             browsingWindowStartID: String?,
             revertMessageID: String?,
+            browsingWindowEndID: String? = null,
             compute: () -> List<OpenCodeTranscriptItem>,
         ): List<OpenCodeTranscriptItem> {
-            val inputs = WindowInputs(items, visibleLimit, browsingWindowStartID, revertMessageID)
+            val inputs = WindowInputs(items, visibleLimit, browsingWindowStartID, browsingWindowEndID, revertMessageID)
             val prev = windowInputs
             // A streaming reply changes only its last item: patch it rather than re-window.
             if (prev != null &&
                 prev.visibleLimit == visibleLimit &&
                 prev.browsingWindowStartID == browsingWindowStartID &&
+                prev.browsingWindowEndID == browsingWindowEndID &&
                 prev.revertMessageID == revertMessageID &&
                 revertMessageID == null &&
                 prev.items.size == items.size &&
@@ -445,12 +448,16 @@ object SessionTranscriptView {
                 // While the Working line plays Failed, it is the failure: the run's error line
                 // takes its place once the flash has played.
                 val items = if (failedFinale) withoutTurnRunError(visibleItems) else visibleItems
-                structuralEntries = TranscriptEntry.build(
+                val built = TranscriptEntry.build(
                     items = items,
                     isRunning = showsWorking,
                     models = models,
                     sessionStartModels = TranscriptEntry.sessionStartModelIDs(allItems),
                 )
+                val previous = structuralEntries.associateBy { it.id }
+                structuralEntries = built.map { entry ->
+                    previous[entry.id]?.takeIf { it == entry } ?: entry
+                }
                 structuralGeneration += 1
             }
             val stampKey = StampInputs(allItems, sentNow, clock, zone.id, locale.toLanguageTag(), hour24)
@@ -501,6 +508,7 @@ object SessionTranscriptView {
             visibleLimit = state.visibleLimit,
             browsingWindowStartID = state.browsingWindowStartID,
             revertMessageID = state.session?.revertMessageID,
+            browsingWindowEndID = state.browsingWindowEndID,
             compute = { state.visibleItems },
         )
         val working = workingActivity(state, visibleItems, scrollEdgeBridge, now, holdsWorking)
@@ -528,6 +536,7 @@ object SessionTranscriptView {
             historyGeneration = state.historyGeneration,
             entries = entries,
             hasEarlierItems = state.hasEarlierItems,
+            hasLaterItems = state.hasLaterItems,
             isLoadingEarlier = state.isLoadingEarlier,
             earlierHistoryError = state.earlierHistoryError,
             isLoading = state.isTranscriptLoading,
@@ -657,6 +666,8 @@ object SessionTranscriptView {
         is TranscriptAction.NewMessagesFit -> Action.NewMessagesFit(action.generation)
         // Since You Left was removed in iOS cd6be7c6; the transcript's action goes with it.
         TranscriptAction.ShowEarlierTapped -> Action.ShowEarlierTapped
+        TranscriptAction.PrefetchEarlierHistory -> Action.PrefetchEarlierHistory
+        TranscriptAction.ShowLaterTapped -> Action.ShowLaterTapped
         is TranscriptAction.CopyTextTapped -> Action.CopyTextTapped(action.text)
         is TranscriptAction.QuoteTextTapped -> Action.QuoteTextTapped(action.text)
         is TranscriptAction.LinkMenu -> Action.LinkMenu(action.action, action.url)
