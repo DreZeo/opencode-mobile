@@ -75,21 +75,36 @@ data class TranscriptListSnapshot(
             supersededQueuedIDs: Set<String>,
             sessionLinkIDsByStableID: Map<String, Set<String>>,
             drawsNewDivider: (NewMessagesPlacement) -> Boolean,
+            previous: TranscriptListSnapshot = TranscriptListSnapshot.empty,
         ): TranscriptListSnapshot {
             val entryRows = configuration.entries.map { entry ->
                 val messageID = entry.userMessageID
-                (entryStableIDs[entry.id] ?: entry.id) to MessageRow.Entry(
-                    entry,
-                    failure = messageID?.let { configuration.failedSends[it] },
-                    note = messageID?.let { configuration.deliveryNotes[it] },
-                )
+                val stableID = entryStableIDs[entry.id] ?: entry.id
+                val failure = messageID?.let { configuration.failedSends[it] }
+                val note = messageID?.let { configuration.deliveryNotes[it] }
+                val previousRow = previous.rows[stableID] as? MessageRow.Entry
+                val row = if (previousRow != null && previousRow.entry == entry && previousRow.failure == failure && previousRow.note == note) {
+                    previousRow
+                } else {
+                    MessageRow.Entry(entry, failure = failure, note = note)
+                }
+                stableID to row
             }
             val queuedRows = configuration.queuedInputs
                 .filter {
                     (it.isCompaction || it.text.isNotEmpty() || it.images.isNotEmpty() || it.files.isNotEmpty()) &&
                         it.id !in supersededQueuedIDs
                 }
-                .map { input -> (queuedStableIDs[input.id] ?: input.id) to MessageRow.Queued(input, configuration.deliveryNotes[input.id]) }
+                .map { input ->
+                    val stableID = queuedStableIDs[input.id] ?: input.id
+                    val previousRow = previous.rows[stableID] as? MessageRow.Queued
+                    val row = if (previousRow != null && previousRow.input == input && previousRow.note == configuration.deliveryNotes[input.id]) {
+                        previousRow
+                    } else {
+                        MessageRow.Queued(input, configuration.deliveryNotes[input.id])
+                    }
+                    stableID to row
+                }
             val rows = LinkedHashMap<String, MessageRow>()
             val props = HashMap<String, RowProps>()
             val growingStableID: String? = if (configuration.isRunning) {
@@ -127,12 +142,15 @@ data class TranscriptListSnapshot(
                             val ids = sessionLinkIDsByStableID[stableID]
                             p = p.copy(sessionLinks = if (ids != null) configuration.sessionLinks.filterKeys { it in ids } else configuration.sessionLinks)
                         }
-                        if (p != RowProps()) props[stableID] = p
+                        val oldProps = previous.props[stableID]
+                        if (p != RowProps()) props[stableID] = if (oldProps == p) oldProps else p
                     }
                     is MessageRow.Queued -> {
                         val input = row.input
                         if (!configuration.isRunning && input.delivery == OpenCodeDelivery.Steer && !input.isCompaction && input.notice == null) {
-                            props[stableID] = RowProps(canSendNow = true)
+                            val p = RowProps(canSendNow = true)
+                            val oldProps = previous.props[stableID]
+                            props[stableID] = if (oldProps == p) oldProps else p
                         }
                     }
                 }
@@ -181,11 +199,15 @@ data class TranscriptListSnapshot(
             // Working closes the transcript; steering messages wait below it.
             if (configuration.isRunning) items += TranscriptItemID.Working
             items += queuedItems
-            return TranscriptListSnapshot(items, queuedItems, rows, props, userRuns(items, rows))
+            return TranscriptListSnapshot(items, queuedItems, rows, props, userRuns(items, rows, previous.runs))
         }
 
-        /** Runs of adjacent user messages (iOS `userRuns(in:rows:)`). */
-        private fun userRuns(items: List<TranscriptItemID>, rows: Map<String, MessageRow>): Map<String, UserMessageRun> {
+        /** Runs of adjacent user messages (iOS `userRuns(in:rows:)`), reusing unchanged run objects. */
+        private fun userRuns(
+            items: List<TranscriptItemID>,
+            rows: Map<String, MessageRow>,
+            previous: Map<String, UserMessageRun>,
+        ): Map<String, UserMessageRun> {
             val members = items.map { item ->
                 val stableID = (item as? TranscriptItemID.Message)?.stableID ?: return@map null
                 rows[stableID]?.let(::runMember)
@@ -193,7 +215,7 @@ data class TranscriptListSnapshot(
             val runs = HashMap<String, UserMessageRun>()
             for ((item, run) in items.zip(UserMessageRun.plan(members))) {
                 val stableID = (item as? TranscriptItemID.Message)?.stableID ?: continue
-                if (run != null) runs[stableID] = run
+                if (run != null) runs[stableID] = previous[stableID]?.takeIf { it == run } ?: run
             }
             return runs
         }
@@ -299,6 +321,7 @@ internal class TranscriptSnapshotBuilder {
             supersededQueuedIDs = supersededQueuedIDs,
             sessionLinkIDsByStableID = emptyMap(),
             drawsNewDivider = { mark -> TranscriptListSnapshot.drawsNewMessagesDivider(mark, fitGeneration, dividerDecision) },
+            previous = snapshot,
         )
         return snapshot
     }

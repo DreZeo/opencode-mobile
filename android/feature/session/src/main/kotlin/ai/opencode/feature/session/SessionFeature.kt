@@ -186,6 +186,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val visibleLimit: Int = SessionFeature.baseVisibleLimit,
         /** The leading edge of the window when the reader leaves the live tail. */
         val browsingWindowStartID: String? = null,
+        /** The trailing edge of the bounded browsing window; null keeps the legacy tail window. */
+        val browsingWindowEndID: String? = null,
         val earlierHistory: EarlierHistory = EarlierHistory.UnknownEdge,
         val earlierHistoryError: String? = null,
         /** An automatic page failed offline; page again quietly once the connection is back. */
@@ -578,6 +580,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** Everything the mark covered fit on screen. */
         data class NewMessagesFit(val generation: Int) : Action
         data object ShowEarlierTapped : Action
+        /** The reader is approaching the oldest rendered rows: reveal local rows and prefetch ahead. */
+        data object PrefetchEarlierHistory : Action
+        /** The reader is approaching the newer edge of a bounded browsing window. */
+        data object ShowLaterTapped : Action
         data object FillEarlierHistory : Action
         data class EarlierHistoryResponse(
             val sessionID: String,
@@ -1043,6 +1049,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         const val firstFrameFetchLimit = 12
         /** The rows a session opens with, and the least a reader back at the end keeps. */
         const val baseVisibleLimit = 20
+        /** The most loaded items the bounded browsing window renders around the viewport. */
+        const val browsingWindowCap = 120
+        /** How many items a prefetch/window step reveals or shifts at a time. */
+        const val windowChunk = 40
         /** A reader back at the end keeps at least this many rows (entries) above it: more than a large tablet's screen even when every row is one line. */
         const val settledWindowEntries = 45
         /** The most rows a settled window reaches back to keep a turn whole. */

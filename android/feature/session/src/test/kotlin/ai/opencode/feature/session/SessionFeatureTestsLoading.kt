@@ -219,7 +219,7 @@ class SessionFeatureTestsLoading {
         store.receive(Action.EarlierHistoryResponse(session.id, 0, null, Result.failure(error)))
         assertEquals(State.EarlierHistory.SeekingOverlap(cursor = null), store.state.earlierHistory)
         assertTrue(store.state.hasEarlierItems)
-        assertEquals(error.message, store.state.earlierHistoryError)
+        assertEquals("Couldn’t load earlier messages", store.state.earlierHistoryError)
         assertFalse(store.state.isLoadingEarlier)
         store.send(Action.ShowEarlierTapped)
         store.receive(Action.EarlierHistoryResponse(session.id, 0, null, Result.failure(error)))
@@ -256,7 +256,7 @@ class SessionFeatureTestsLoading {
     }
 
     @Test
-    fun unreachableEarlierHistoryStaysQuietAndPagesAgainOnReconnect() = sessionTest { h ->
+    fun unreachableEarlierHistoryShowsRetryAndPagesAgainOnReconnect() = sessionTest { h ->
         val session = testSession(id = "ses_history", title = "History", updatedAt = distantPast)
         val items = (0 until 30).map { user("message-$it", "Message $it") }
         val older = user("message-older", "Older")
@@ -274,11 +274,9 @@ class SessionFeatureTestsLoading {
         }
         store.exhaustive = false
 
-        // The automatic page fails because the server is down: no error banner,
-        // just a note to try again when it is back.
         store.send(Action.ShowEarlierTapped)
         store.receive(Action.EarlierHistoryResponse(session.id, 0, null, Result.failure(unreachable)))
-        assertNull(store.state.earlierHistoryError)
+        assertEquals("Couldn’t load earlier messages", store.state.earlierHistoryError)
         assertTrue(store.state.earlierHistoryRetriesOnReconnect)
         assertTrue(store.state.hasEarlierItems)
 
@@ -1033,6 +1031,49 @@ class SessionFeatureTestsLoading {
             it.copy(earlierHistory = State.EarlierHistory.Exhausted, earlierHistoryInsertionID = item.id)
         }
         store.finish()
+    }
+
+    @Test
+    fun prefetchRevealsLocalRowsAheadOfTheEdgeAndKeepsOneRequestInFlight() = sessionTest { h ->
+        val session = testSession(id = "ses_prefetch", title = "Prefetch", updatedAt = distantPast)
+        val items = (0 until 200).map { user("message-$it", "Message $it") }
+        val gate = Gate()
+        val requests = LockIsolated(0)
+        val state = h.makeState(session = session, cachedItems = items).copy(
+            hasRenderedFirstContentFrame = true,
+            initialTranscriptIsFresh = true,
+            visibleLimit = 20,
+            browsingWindowStartID = "message-180",
+            browsingWindowEndID = "message-199",
+            earlierHistory = State.EarlierHistory.Paging("older"),
+        )
+        val store = h.store(state) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                historyPage = { _, _, _ ->
+                    requests.increment()
+                    gate.await()
+                    OpenCodeTranscriptPage(items = emptyList(), next = null)
+                },
+            )
+        }
+        store.exhaustive = false
+        store.send(Action.PrefetchEarlierHistory)
+        assertEquals("message-140", store.state.visibleItems.first().id)
+        assertEquals(0, requests.value)
+        assertFalse(store.state.isLoadingEarlier)
+        repeat(2) { store.send(Action.PrefetchEarlierHistory) }
+        assertEquals("message-60", store.state.visibleItems.first().id)
+        assertEquals(0, requests.value, "Prefetch starts before the oldest loaded rows are reached")
+        store.send(Action.PrefetchEarlierHistory)
+        assertEquals("message-20", store.state.visibleItems.first().id)
+        assertTrue(store.state.isLoadingEarlier)
+        assertEquals(1, requests.value)
+        store.send(Action.PrefetchEarlierHistory)
+        assertEquals(1, requests.value, "Only one history request is in flight")
+        gate.finish()
+        store.receive(Action.EarlierHistoryResponse::class)
+        assertFalse(store.state.isLoadingEarlier)
+        h.skipInFlightEffects()
     }
 
     private val page = SessionFeature.AuthoritativeRefresh.Scope.Page

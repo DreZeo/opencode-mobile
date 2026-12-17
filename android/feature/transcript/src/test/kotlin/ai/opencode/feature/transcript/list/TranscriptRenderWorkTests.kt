@@ -4,6 +4,8 @@ import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.transcript.markdown.ui.InlineMath
 import ai.opencode.feature.transcript.markdown.ui.MathRenderer
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -35,6 +37,17 @@ class TranscriptRenderWorkTests {
      * A formula drawn in the text is typeset once: asking whether it typesets (building the
      * selection's text) reads that render, at any size.
      */
+    @Test
+    fun earlierHistoryPrefetchTriggersBeforeTheOldestEdge() {
+        assertFalse(earlierHistoryPrefetchDue(totalItemsCount = 100, lastVisibleIndex = 50, visibleAverageHeight = 60f, visibleHeight = 800))
+        assertTrue("Row fallback", earlierHistoryPrefetchDue(totalItemsCount = 100, lastVisibleIndex = 90, visibleAverageHeight = 200f, visibleHeight = 800))
+        assertTrue("About 1.5 screens of rows", earlierHistoryPrefetchDue(totalItemsCount = 100, lastVisibleIndex = 75, visibleAverageHeight = 40f, visibleHeight = 800))
+        assertFalse(earlierHistoryPrefetchDue(totalItemsCount = 100, lastVisibleIndex = 50, visibleAverageHeight = 40f, visibleHeight = 800))
+        assertTrue("Oldest row visible", earlierHistoryPrefetchDue(totalItemsCount = 100, lastVisibleIndex = 99, visibleAverageHeight = 400f, visibleHeight = 800))
+        assertTrue("Newer edge shift", newerHistoryPrefetchDue(firstVisibleIndex = 0, visibleAverageHeight = 60f, visibleHeight = 800))
+        assertFalse(newerHistoryPrefetchDue(firstVisibleIndex = 50, visibleAverageHeight = 60f, visibleHeight = 800))
+    }
+
     @Test
     fun aFormulaIsTypesetOnce() {
         val n = Random.nextInt(10_000, 100_000)

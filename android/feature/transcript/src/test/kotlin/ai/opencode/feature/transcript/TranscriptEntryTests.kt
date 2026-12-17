@@ -13,6 +13,7 @@ import ai.opencode.server.model.OpenCodeTranscriptItem
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -573,6 +574,37 @@ class TranscriptEntryTests {
                 .items
                 .none { it is TranscriptItemID.TurnDiff },
         )
+    }
+
+    @Test
+    fun snapshotBuilderReusesUnchangedRowsAndPropsAcrossAPrepend() {
+        val baseEntries = TranscriptEntry.build(
+            listOf(
+                OpenCodeTranscriptItem.UserText("m1", "One"),
+                reply("a1"),
+            ),
+        )
+        val olderEntries = TranscriptEntry.build(
+            listOf(
+                OpenCodeTranscriptItem.UserText("m0", "Older"),
+                OpenCodeTranscriptItem.UserText("m1", "One"),
+                reply("a1"),
+            ),
+        )
+        fun build(entries: List<TranscriptEntry>, previous: TranscriptListSnapshot) = TranscriptListSnapshot.build(
+            configuration = TranscriptConfiguration(entries = entries),
+            entryStableIDs = entries.associate { it.id to it.id },
+            queuedStableIDs = emptyMap(),
+            supersededQueuedIDs = emptySet(),
+            sessionLinkIDsByStableID = emptyMap(),
+            drawsNewDivider = { false },
+            previous = previous,
+        )
+        val first = build(baseEntries, TranscriptListSnapshot.empty)
+        val second = build(olderEntries, first)
+        assertSame(first.rows["a1"], second.rows["a1"])
+        assertSame(first.rows["reply-end-a1"], second.rows["reply-end-a1"])
+        assertEquals(first.items.size + 1, second.items.size)
     }
 
     private fun reply(id: String): OpenCodeTranscriptItem = OpenCodeTranscriptItem.AssistantMarkdown(id, "Reply $id")

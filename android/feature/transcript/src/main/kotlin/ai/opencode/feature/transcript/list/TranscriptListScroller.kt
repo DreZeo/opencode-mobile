@@ -65,6 +65,7 @@ internal class TranscriptListScroller(
     }
 
     fun scrollToEnd() {
+        releaseLanding()
         if (selection.isSelected) selection.clear()
         selectionHoldsEnd = false
         userDetached = false
@@ -226,6 +227,7 @@ internal class TranscriptListScroller(
     var keys: () -> List<Any> = { emptyList() }
 
     fun scrollToTop(): Boolean {
+        releaseLanding()
         cancelBorrowedDrag()
         userDetached = true
         val last = state.layoutInfo.totalItemsCount - 1
@@ -409,20 +411,41 @@ internal class TranscriptListScroller(
     private fun visualTop(info: LazyListLayoutInfo, item: LazyListItemInfo): Int =
         info.viewportSize.height - info.beforeContentPadding - item.offset - item.size
 
-    fun showRowTop(index: Int): Job = scope.launch {
+    private var landing: Job? = null
+
+    private fun releaseLanding() {
+        landing?.cancel()
+        landing = null
+        holdsEarlierHistory = false
+    }
+
+    fun showRowTop(index: Int): Job {
+        releaseLanding()
         holdsEarlierHistory = true
         userDetached = true
-        snapshotFlow { state.layoutInfo }.drop(1).first()
-        if (state.layoutInfo.visibleItemsInfo.none { it.index == index }) {
-            if (index >= state.layoutInfo.totalItemsCount) return@launch
-            state.scrollToItem(index)
+        val job = scope.launch {
+            try {
+                snapshotFlow { state.layoutInfo }.drop(1).first()
+                if (state.layoutInfo.visibleItemsInfo.none { it.index == index }) {
+                    if (index >= state.layoutInfo.totalItemsCount) return@launch
+                    state.scrollToItem(index)
+                }
+                val info = state.layoutInfo
+                val row = info.visibleItemsInfo.firstOrNull { it.index == index } ?: return@launch
+                val visibleHeight = info.viewportSize.height - info.beforeContentPadding - info.afterContentPadding
+                // Offsets count up from the bottom.
+                val distance = (row.offset + row.size - visibleHeight).toFloat()
+                if (reduceMotion) state.scrollBy(distance) else state.animateScrollBy(distance)
+            } finally {
+                holdsEarlierHistory = false
+            }
         }
-        val info = state.layoutInfo
-        val row = info.visibleItemsInfo.firstOrNull { it.index == index } ?: return@launch
-        val visibleHeight = info.viewportSize.height - info.beforeContentPadding - info.afterContentPadding
-        // Offsets count up from the bottom.
-        val distance = (row.offset + row.size - visibleHeight).toFloat()
-        if (reduceMotion) state.scrollBy(distance) else state.animateScrollBy(distance)
+        landing = job
+        job.invokeOnCompletion {
+            if (landing === job) landing = null
+            holdsEarlierHistory = false
+        }
+        return job
     }
 
     fun selectionActiveChanged(active: Boolean, byReader: Boolean) {
@@ -450,9 +473,9 @@ internal class TranscriptListScroller(
 
     val nestedScrollConnection = object : NestedScrollConnection {
         override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+            if (available.y != 0f && holdsEarlierHistory) releaseLanding()
             if (source == NestedScrollSource.UserInput) {
                 selectionHoldsEnd = false
-                holdsEarlierHistory = false
                 pressY = null
                 glide?.cancel()
                 // A reader's scroll wins over any in-flight hold: stop re-pinning rows under their finger.
@@ -512,11 +535,11 @@ internal class TranscriptListScroller(
             borrowedHeld = true
             return null
         }
+        releaseLanding()
         glide?.cancel()
         resizeHold?.cancel()
         resizeHold = null
         selectionHoldsEnd = false
-        holdsEarlierHistory = false
         val run = BorrowedDragRun()
         borrowed = run
         run.job = scope.launch {

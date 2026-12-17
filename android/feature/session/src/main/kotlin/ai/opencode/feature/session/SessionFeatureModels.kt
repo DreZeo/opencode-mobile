@@ -387,6 +387,7 @@ private fun SessionFeature.familyPicked(id: String, state: State): Reduced<State
         activePicker = null,
         visibleLimit = SessionFeature.baseVisibleLimit,
         browsingWindowStartID = null,
+        browsingWindowEndID = null,
         earlierHistory = State.EarlierHistory.UnknownEdge,
         earlierHistoryInsertionID = null,
         earlierHistoryError = null,
