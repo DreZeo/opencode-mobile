@@ -60,6 +60,7 @@
     <string name="server_error_folder_gone">フォルダが見つかりません</string>
     <string name="server_error_uploads_unsupported">このサーバーはファイルの添付に対応していません。パソコンのOpenCodeを更新してください。</string>
     <string name="server_error_session_diff_unsupported">このサーバーはターンの差分に対応していません。コンピューターのOpenCodeを更新してください。</string>
+    <string name="server_error_folder_management_unsupported">このサーバーはフォルダ管理に対応していません。コンピューター上のOpenCodeを更新してください。</string>
     <string name="server_error_archiving_unsupported">このサーバーはアーカイブに対応していません。コンピューターのOpenCodeを更新してください。</string>
 
     <!-- LocalNetworkPermission.kt -->

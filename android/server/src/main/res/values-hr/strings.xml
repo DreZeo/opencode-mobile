@@ -72,6 +72,7 @@
     <string name="server_error_folder_gone">Mapa više ne postoji</string>
     <string name="server_error_uploads_unsupported">Ovaj poslužitelj ne podržava privitke. Ažurirajte OpenCode na računalu.</string>
     <string name="server_error_session_diff_unsupported">Ovaj poslužitelj ne podržava razlike među izmjenama. Ažurirajte OpenCode na svom računalu.</string>
+    <string name="server_error_folder_management_unsupported">Ovaj poslužitelj ne podržava upravljanje mapama. Ažurirajte OpenCode na računalu.</string>
     <string name="server_error_archiving_unsupported">Ovaj poslužitelj ne podržava arhiviranje. Ažurirajte OpenCode na svom računalu.</string>
 
     <!-- LocalNetworkPermission.kt -->

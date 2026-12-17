@@ -60,6 +60,7 @@
     <string name="server_error_folder_gone">ថតនេះលែងមានហើយ</string>
     <string name="server_error_uploads_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រឯកសារភ្ជាប់ទេ។ សូមធ្វើបច្ចុប្បន្នភាព OpenCode នៅលើកុំព្យូទ័ររបស់អ្នក។</string>
     <string name="server_error_session_diff_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រភាពខុសគ្នានៃវេនទេ។ សូមធ្វើបច្ចុប្បន្នភាព OpenCode នៅលើកុំព្យូទ័ររបស់អ្នក។</string>
+    <string name="server_error_folder_management_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រការគ្រប់គ្រងថតទេ។ ធ្វើបច្ចុប្បន្នភាព OpenCode លើកុំព្យូទ័ររបស់អ្នក។</string>
     <string name="server_error_archiving_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រការដាក់ក្នុងបណ្ណសារទេ។ សូមធ្វើបច្ចុប្បន្នភាព OpenCode លើកុំព្យូទ័ររបស់អ្នក។</string>
 
     <!-- LocalNetworkPermission.kt -->

@@ -251,6 +251,61 @@ internal suspend fun requestListDirectory(server: OpenCodeServer, path: String?)
     return directoryListing(payload.location.directory, path, payload.data.map { it.path to it.type })
 }
 
+internal suspend fun requestFolderManagementSupported(server: OpenCodeServer): Boolean = try {
+    request<InfoPayload>("/api/info", server = server).capabilities?.fsManagement == true
+} catch (_: OpenCodeClientError) {
+    false
+}
+
+@kotlinx.serialization.Serializable
+private data class FolderPathPayload(val path: String)
+
+internal suspend fun requestCreateFolder(server: OpenCodeServer, parentPath: String, name: String): String =
+    folderMutationPath(
+        "/api/fs/mkdir",
+        query = listOf("path" to childPath(parentPath, name)),
+        server = server,
+    )
+
+internal suspend fun requestRenameFolder(server: OpenCodeServer, path: String, name: String): String =
+    folderMutationPath(
+        "/api/fs/rename",
+        query = listOf("path" to path, "name" to name),
+        server = server,
+    )
+
+internal suspend fun requestDeleteFolder(server: OpenCodeServer, path: String) {
+    try {
+        perform(
+            "/api/fs/delete",
+            query = listOf("path" to path, "recursive" to "true"),
+            method = "DELETE",
+            server = server,
+        )
+    } catch (error: OpenCodeClientError) {
+        throw error.asFolderManagementError()
+    }
+}
+
+private suspend fun folderMutationPath(
+    route: String,
+    query: List<Pair<String, String>>,
+    server: OpenCodeServer,
+): String = try {
+    request<DataPayload<FolderPathPayload>>(route, query = query, method = "POST", server = server).data.path
+} catch (error: OpenCodeClientError) {
+    throw error.asFolderManagementError()
+}
+
+private fun OpenCodeClientError.asFolderManagementError(): OpenCodeClientError =
+    if (isBareRouteMiss) OpenCodeClientError.folderManagementUnsupported.copy(statusCode = statusCode) else this
+
+private fun childPath(parent: String, name: String): String {
+    val separator = if ('\\' in parent && '/' !in parent) '\\' else '/'
+    val base = parent.trimEnd('/', '\\')
+    return (if (base.isEmpty()) separator.toString() else base + separator) + name
+}
+
 /** Entry paths are relative to the location. Folders sort by name, hidden ones after the rest. */
 internal fun directoryListing(location: String, path: String?, entries: List<Pair<String, String>>): OpenCodeDirectoryListing {
     val base = File(location)

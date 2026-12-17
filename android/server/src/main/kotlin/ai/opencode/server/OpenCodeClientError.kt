@@ -138,6 +138,11 @@ data class OpenCodeClientError(
             isUnsupported = true,
         )
 
+        val folderManagementUnsupported: OpenCodeClientError get() = OpenCodeClientError(
+            localized(R.string.server_error_folder_management_unsupported),
+            isUnsupported = true,
+        )
+
         /**
          * A proxy in front of the server couldn't get an answer from it: 502 and 504, and
          * Cloudflare's origin errors (520–527 and 530).

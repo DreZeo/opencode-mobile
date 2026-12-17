@@ -72,6 +72,7 @@
     <string name="server_error_folder_gone">Фасцикла више не постоји</string>
     <string name="server_error_uploads_unsupported">Овај сервер не подржава прилагање датотека. Ажурирајте OpenCode на рачунару.</string>
     <string name="server_error_session_diff_unsupported">Овај сервер не подржава разлике између корака. Ажурирај OpenCode на свом рачунару.</string>
+    <string name="server_error_folder_management_unsupported">Овај сервер не подржава управљање фасциклама. Ажурирајте OpenCode на рачунару.</string>
     <string name="server_error_archiving_unsupported">Овај сервер не подржава архивирање. Ажурирајте OpenCode на свом рачунару.</string>
 
     <!-- LocalNetworkPermission.kt -->

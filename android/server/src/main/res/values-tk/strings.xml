@@ -66,6 +66,7 @@
     <string name="server_error_folder_gone">Papka indi ýok</string>
     <string name="server_error_uploads_unsupported">Bu serwer faýl goşundylaryny goldamaýar. Kompýuteriňizdäki OpenCode programmasyny täzeläň.</string>
     <string name="server_error_session_diff_unsupported">Bu serwer öwrümleriň tapawutlaryny goldamaýar. Kompýuteriňizdäki OpenCode-y täzeläň.</string>
+    <string name="server_error_folder_management_unsupported">Bu serwer papkalary dolandyrmagy goldamaýar. Kompýuteriňizdäki OpenCode-y täzeläň.</string>
     <string name="server_error_archiving_unsupported">Bu serwer arhiwlemegi goldamaýar. Kompýuteriňizdäki OpenCode-y täzeläň.</string>
 
     <!-- LocalNetworkPermission.kt -->

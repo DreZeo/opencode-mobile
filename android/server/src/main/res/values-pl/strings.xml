@@ -78,6 +78,7 @@
     <string name="server_error_folder_gone">Folder już nie istnieje</string>
     <string name="server_error_uploads_unsupported">Ten serwer nie obsługuje załączników. Zaktualizuj OpenCode na komputerze.</string>
     <string name="server_error_session_diff_unsupported">Ten serwer nie obsługuje diffów dla tur. Zaktualizuj OpenCode na komputerze.</string>
+    <string name="server_error_folder_management_unsupported">Ten serwer nie obsługuje zarządzania folderami. Zaktualizuj OpenCode na komputerze.</string>
     <string name="server_error_archiving_unsupported">Ten serwer nie obsługuje archiwizacji. Zaktualizuj OpenCode na swoim komputerze.</string>
 
     <!-- LocalNetworkPermission.kt -->

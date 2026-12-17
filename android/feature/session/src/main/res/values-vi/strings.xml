@@ -62,6 +62,23 @@
     <string name="session_folder_empty_title">Không có thư mục</string>
     <string name="session_folder_search_empty_title">Không có kết quả cho “%1$s”</string>
     <string name="session_folder_search_empty_message">Kiểm tra chính tả hoặc thử tìm từ khác.</string>
+    <string name="session_folder_new">Thư mục mới</string>
+    <string name="session_folder_create">Tạo</string>
+    <string name="session_folder_rename_title">Đổi tên thư mục</string>
+    <string name="session_folder_name">Tên</string>
+    <string name="session_folder_name_required">Nhập tên thư mục.</string>
+    <string name="session_folder_name_invalid">Nhập tên thư mục hợp lệ.</string>
+    <string name="session_folder_name_conflict">Đã có thư mục cùng tên.</string>
+    <string name="session_folder_create_failed">Không thể tạo thư mục.</string>
+    <string name="session_folder_rename_failed">Không thể đổi tên thư mục.</string>
+    <string name="session_folder_delete_title">Xóa thư mục?</string>
+    <string name="session_folder_delete_message">Xóa “%1$s” và mọi thứ bên trong? Bạn không thể hoàn tác thao tác này.</string>
+    <string name="session_folder_delete_failed">Không thể xóa thư mục.</string>
+    <string name="session_folder_management_unsupported">Máy chủ này không hỗ trợ quản lý thư mục. Hãy cập nhật OpenCode trên máy tính của bạn.</string>
+    <string name="session_folder_new_description">Thư mục mới</string>
+    <string name="session_folder_manage_description">Quản lý thư mục %1$s</string>
+    <string name="session_folder_rename_description">Đổi tên thư mục %1$s</string>
+    <string name="session_folder_delete_description">Xóa thư mục %1$s</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Chỉnh sửa máy chủ…</string>
     <!-- Starter prompts -->

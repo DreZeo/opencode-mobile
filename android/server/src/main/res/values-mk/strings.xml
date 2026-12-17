@@ -66,6 +66,7 @@
     <string name="server_error_folder_gone">Папката повеќе не постои</string>
     <string name="server_error_uploads_unsupported">Овој сервер не поддржува приложување датотеки. Ажурирај го OpenCode на компјутерот.</string>
     <string name="server_error_session_diff_unsupported">Овој сервер не поддржува разлики по одделни чекори. Ажурирај OpenCode на твојот компјутер.</string>
+    <string name="server_error_folder_management_unsupported">Овој сервер не поддржува управување со папки. Ажурирај го OpenCode на твојот компјутер.</string>
     <string name="server_error_archiving_unsupported">Овој сервер не поддржува архивирање. Ажурирај OpenCode на твојот компјутер.</string>
 
     <!-- LocalNetworkPermission.kt -->

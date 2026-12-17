@@ -62,6 +62,23 @@
     <string name="session_folder_empty_title">საქაღალდეები არ არის</string>
     <string name="session_folder_search_empty_title">„%1$s“ — შედეგები არ არის</string>
     <string name="session_folder_search_empty_message">შეამოწმეთ მართლწერა ან სცადეთ სხვა საძიებო სიტყვა.</string>
+    <string name="session_folder_new">ახალი საქაღალდე</string>
+    <string name="session_folder_create">შექმნა</string>
+    <string name="session_folder_rename_title">საქაღალდის გადარქმევა</string>
+    <string name="session_folder_name">სახელი</string>
+    <string name="session_folder_name_required">შეიყვანეთ საქაღალდის სახელი.</string>
+    <string name="session_folder_name_invalid">შეიყვანეთ საქაღალდის სწორი სახელი.</string>
+    <string name="session_folder_name_conflict">ამ სახელის საქაღალდე უკვე არსებობს.</string>
+    <string name="session_folder_create_failed">საქაღალდის შექმნა ვერ მოხერხდა.</string>
+    <string name="session_folder_rename_failed">საქაღალდის გადარქმევა ვერ მოხერხდა.</string>
+    <string name="session_folder_delete_title">წაიშალოს საქაღალდე?</string>
+    <string name="session_folder_delete_message">წაიშალოს „%1$s“ და ყველაფერი მასში? ამ მოქმედებას ვერ გააუქმებთ.</string>
+    <string name="session_folder_delete_failed">საქაღალდის წაშლა ვერ მოხერხდა.</string>
+    <string name="session_folder_management_unsupported">ამ სერვერს საქაღალდეების მართვა არ აქვს. განაახლეთ OpenCode კომპიუტერზე.</string>
+    <string name="session_folder_new_description">ახალი საქაღალდე</string>
+    <string name="session_folder_manage_description">საქაღალდის მართვა: %1$s</string>
+    <string name="session_folder_rename_description">%1$s საქაღალდის გადარქმევა</string>
+    <string name="session_folder_delete_description">%1$s საქაღალდის წაშლა</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">სერვერის რედაქტირება…</string>
     <!-- Starter prompts -->

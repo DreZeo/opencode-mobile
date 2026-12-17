@@ -66,6 +66,7 @@
     <string name="server_error_folder_gone">ফোল্ডারটি আর নেই</string>
     <string name="server_error_uploads_unsupported">এই সার্ভার ফাইল সংযুক্তি সমর্থন করে না। কম্পিউটারে OpenCode আপডেট করুন।</string>
     <string name="server_error_session_diff_unsupported">এই সার্ভার টার্ন ডিফ সমর্থন করে না। আপনার কম্পিউটারে OpenCode আপডেট করুন।</string>
+    <string name="server_error_folder_management_unsupported">এই সার্ভার ফোল্ডার পরিচালনা সমর্থন করে না। আপনার কম্পিউটারে OpenCode আপডেট করুন।</string>
     <string name="server_error_archiving_unsupported">এই সার্ভারে সংরক্ষণাগারে রাখা যায় না। আপনার কম্পিউটারে OpenCode আপডেট করুন।</string>
 
     <!-- LocalNetworkPermission.kt -->

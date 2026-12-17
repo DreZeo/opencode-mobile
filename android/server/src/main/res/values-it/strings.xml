@@ -72,6 +72,7 @@
     <string name="server_error_folder_gone">La cartella non esiste più</string>
     <string name="server_error_uploads_unsupported">Questo server non supporta i file allegati. Aggiorna OpenCode sul computer.</string>
     <string name="server_error_session_diff_unsupported">Questo server non supporta i diff dei turni. Aggiorna OpenCode sul tuo computer.</string>
+    <string name="server_error_folder_management_unsupported">Questo server non supporta la gestione delle cartelle. Aggiorna OpenCode sul tuo computer.</string>
     <string name="server_error_archiving_unsupported">Questo server non supporta l’archiviazione. Aggiorna OpenCode sul tuo computer.</string>
 
     <!-- LocalNetworkPermission.kt -->

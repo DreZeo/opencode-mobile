@@ -60,6 +60,7 @@
     <string name="server_error_folder_gone">資料夾已不存在</string>
     <string name="server_error_uploads_unsupported">此伺服器不支援檔案附件。請更新電腦上的 OpenCode。</string>
     <string name="server_error_session_diff_unsupported">此伺服器不支援回合差異。請更新電腦上的 OpenCode。</string>
+    <string name="server_error_folder_management_unsupported">此伺服器不支援資料夾管理。請更新電腦上的 OpenCode。</string>
     <string name="server_error_archiving_unsupported">此伺服器不支援封存。請更新電腦上的 OpenCode。</string>
 
     <!-- LocalNetworkPermission.kt -->

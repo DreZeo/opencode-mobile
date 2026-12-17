@@ -66,6 +66,7 @@
     <string name="server_error_folder_gone">A mappa már nem létezik</string>
     <string name="server_error_uploads_unsupported">Ez a kiszolgáló nem támogatja a fájlmellékleteket. Frissítse az OpenCode-ot a számítógépén.</string>
     <string name="server_error_session_diff_unsupported">Ez a kiszolgáló nem támogatja a körök közötti eltéréseket. Frissítse az OpenCode-ot a számítógépén.</string>
+    <string name="server_error_folder_management_unsupported">Ez a kiszolgáló nem támogatja a mappakezelést. Frissítse az OpenCode-ot a számítógépén.</string>
     <string name="server_error_archiving_unsupported">Ez a kiszolgáló nem támogatja az archiválást. Frissítse az OpenCode-ot a számítógépén.</string>
 
     <!-- LocalNetworkPermission.kt -->

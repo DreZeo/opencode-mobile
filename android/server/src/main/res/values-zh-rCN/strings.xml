@@ -60,6 +60,7 @@
     <string name="server_error_folder_gone">文件夹已不存在</string>
     <string name="server_error_uploads_unsupported">此服务器不支持文件附件。请更新电脑上的 OpenCode。</string>
     <string name="server_error_session_diff_unsupported">此服务器不支持轮次差异。请更新你电脑上的 OpenCode。</string>
+    <string name="server_error_folder_management_unsupported">此服务器不支持文件夹管理。请更新电脑上的 OpenCode。</string>
     <string name="server_error_archiving_unsupported">此服务器不支持归档。请更新电脑上的 OpenCode。</string>
 
     <!-- LocalNetworkPermission.kt -->

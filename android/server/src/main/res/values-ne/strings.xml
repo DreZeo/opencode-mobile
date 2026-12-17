@@ -66,6 +66,7 @@
     <string name="server_error_folder_gone">फोल्डर अब छैन</string>
     <string name="server_error_uploads_unsupported">यो सर्भरले फाइल संलग्नकहरू समर्थन गर्दैन। कम्प्युटरमा OpenCode अपडेट गर्नुहोस्।</string>
     <string name="server_error_session_diff_unsupported">यो सर्भरले टर्न diff समर्थन गर्दैन। आफ्नो कम्प्युटरमा OpenCode अपडेट गर्नुहोस्।</string>
+    <string name="server_error_folder_management_unsupported">यो सर्भरले फोल्डर व्यवस्थापन समर्थन गर्दैन। आफ्नो कम्प्युटरमा OpenCode अपडेट गर्नुहोस्।</string>
     <string name="server_error_archiving_unsupported">यो सर्भरले अभिलेख राख्न समर्थन गर्दैन। आफ्नो कम्प्युटरमा OpenCode अपडेट गर्नुहोस्।</string>
 
     <!-- LocalNetworkPermission.kt -->

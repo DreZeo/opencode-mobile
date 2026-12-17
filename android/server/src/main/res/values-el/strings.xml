@@ -66,6 +66,7 @@
     <string name="server_error_folder_gone">Ο φάκελος δεν υπάρχει πια</string>
     <string name="server_error_uploads_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει συνημμένα αρχεία. Ενημερώστε το OpenCode στον υπολογιστή σας.</string>
     <string name="server_error_session_diff_unsupported">Ο διακομιστής δεν υποστηρίζει διαφορές ανά γύρο. Ενημερώστε το OpenCode στον υπολογιστή σας.</string>
+    <string name="server_error_folder_management_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει τη διαχείριση φακέλων. Ενημερώστε το OpenCode στον υπολογιστή σας.</string>
     <string name="server_error_archiving_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει αρχειοθέτηση. Ενημερώστε το OpenCode στον υπολογιστή σας.</string>
 
     <!-- LocalNetworkPermission.kt -->

@@ -78,6 +78,7 @@
     <string name="server_error_folder_gone">Папки більше немає</string>
     <string name="server_error_uploads_unsupported">Цей сервер не підтримує вкладення файлів. Оновіть OpenCode на комп’ютері.</string>
     <string name="server_error_session_diff_unsupported">Цей сервер не підтримує різниці ходів. Оновіть OpenCode на своєму комп’ютері.</string>
+    <string name="server_error_folder_management_unsupported">Цей сервер не підтримує керування папками. Оновіть OpenCode на своєму комп’ютері.</string>
     <string name="server_error_archiving_unsupported">Цей сервер не підтримує архівування. Оновіть OpenCode на комп’ютері.</string>
 
     <!-- LocalNetworkPermission.kt -->

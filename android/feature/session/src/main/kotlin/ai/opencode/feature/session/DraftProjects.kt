@@ -1,8 +1,13 @@
 package ai.opencode.feature.session
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.ui.AlertTextFields
+import ai.opencode.core.ui.OpenCodeAlertDialog
 import ai.opencode.core.ui.OpenCodeContentUnavailable
+import ai.opencode.core.ui.OpenCodeIconButton
+import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodeSearchField
+import ai.opencode.core.ui.OpenCodeTextField
 import ai.opencode.core.motion.transitionBlur
 
 import ai.opencode.core.motion.Motion
@@ -50,6 +55,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -70,6 +77,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
@@ -86,6 +95,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import java.text.Normalizer
@@ -561,6 +571,7 @@ fun FolderBrowserView(store: StoreOf<FolderBrowserFeature.State, FolderBrowserFe
     val selectFolderDescription = stringResource(R.string.session_folder_select_description)
     val pathDescription = stringResource(R.string.session_folder_path_description)
     LaunchedEffect(route) { store.send(FolderBrowserFeature.Action.FolderAppeared(route)) }
+    LaunchedEffect(Unit) { store.send(FolderBrowserFeature.Action.CapabilityCheckRequested) }
     Column(Modifier.fillMaxWidth()) {
         var menuOpen by remember { mutableStateOf(false) }
         SheetTitleBar(
@@ -586,14 +597,24 @@ fun FolderBrowserView(store: StoreOf<FolderBrowserFeature.State, FolderBrowserFe
                 TextButton(onClick = { store.send(FolderBrowserFeature.Action.RoutesChanged(state.routes.dropLast(1))) }) { Text(stringResource(CoreR.string.common_back)) }
             },
             trailing = {
-                TextButton(
-                    onClick = { store.send(FolderBrowserFeature.Action.SelectTapped(route)) },
-                    enabled = state.canSelect(route),
-                    modifier = Modifier.semantics {
-                        contentDescription = selectFolderDescription
-                        stateDescription = directory ?: ""
-                    },
-                ) { Text(stringResource(R.string.session_folder_select), fontWeight = FontWeight.SemiBold) }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (state.management == FolderBrowserFeature.Management.Supported && directory != null) {
+                        OpenCodeIconButton(
+                            symbol = SFSymbol.FolderBadgePlus,
+                            contentDescription = stringResource(R.string.session_folder_new_description),
+                            onClick = { store.send(FolderBrowserFeature.Action.NewFolderTapped) },
+                            style = OpenCodeIconButtonStyle.Standard,
+                        )
+                    }
+                    TextButton(
+                        onClick = { store.send(FolderBrowserFeature.Action.SelectTapped(route)) },
+                        enabled = state.canSelect(route),
+                        modifier = Modifier.semantics {
+                            contentDescription = selectFolderDescription
+                            stateDescription = directory ?: ""
+                        },
+                    ) { Text(stringResource(R.string.session_folder_select), fontWeight = FontWeight.SemiBold) }
+                }
             },
         )
         SearchField(filter, { filter = it })
@@ -617,6 +638,10 @@ fun FolderBrowserView(store: StoreOf<FolderBrowserFeature.State, FolderBrowserFe
             val folders = loaded?.folders?.let { visibleFolders(it, filter) }.orEmpty()
             LazyColumn(Modifier.fillMaxWidth(), contentPadding = WindowInsets.navigationBars.asPaddingValues()) {
                 items(folders, key = { it }) { folder ->
+                    val folderName = FolderBrowserFeature.name(folder)
+                    val renameDescription = stringResource(R.string.session_folder_rename_description, folderName)
+                    val deleteDescription = stringResource(R.string.session_folder_delete_description, folderName)
+                    var rowMenuOpen by remember(folder) { mutableStateOf(false) }
                     Row(
                         Modifier
                             .fillMaxWidth()
@@ -629,8 +654,39 @@ fun FolderBrowserView(store: StoreOf<FolderBrowserFeature.State, FolderBrowserFe
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         OpenCodeIcon(SFSymbol.Folder, contentDescription = null, size = 22.dp, tint = OpenCodeTheme.colors.accent)
-                        Text(FolderBrowserFeature.name(folder), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(folderName, style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         OpenCodeIcon(SFSymbol.ChevronRight, contentDescription = null, size = 16.dp, tint = OpenCodeTheme.colors.tertiaryText)
+                        if (state.management == FolderBrowserFeature.Management.Supported) {
+                            Box {
+                                OpenCodeIconButton(
+                                    symbol = SFSymbol.Ellipsis,
+                                    contentDescription = stringResource(R.string.session_folder_manage_description, folderName),
+                                    onClick = { rowMenuOpen = true },
+                                    style = OpenCodeIconButtonStyle.Standard,
+                                    iconSize = 20.dp,
+                                )
+                                DropdownMenu(expanded = rowMenuOpen, onDismissRequest = { rowMenuOpen = false }) {
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(CoreR.string.common_rename)) },
+                                        leadingIcon = { OpenCodeIcon(SFSymbol.Pencil, contentDescription = null, size = 20.dp) },
+                                        onClick = {
+                                            rowMenuOpen = false
+                                            store.send(FolderBrowserFeature.Action.RenameTapped(folder))
+                                        },
+                                        modifier = Modifier.semantics { contentDescription = renameDescription },
+                                    )
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(CoreR.string.common_delete), color = OpenCodeTheme.colors.destructive) },
+                                        leadingIcon = { OpenCodeIcon(SFSymbol.Trash, contentDescription = null, size = 20.dp, tint = OpenCodeTheme.colors.destructive) },
+                                        onClick = {
+                                            rowMenuOpen = false
+                                            store.send(FolderBrowserFeature.Action.DeleteTapped(folder))
+                                        },
+                                        modifier = Modifier.semantics { contentDescription = deleteDescription },
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -648,6 +704,108 @@ fun FolderBrowserView(store: StoreOf<FolderBrowserFeature.State, FolderBrowserFe
                     if (filter.isEmpty()) OpenCodeContentUnavailable(SFSymbol.Folder, stringResource(R.string.session_folder_empty_title), Modifier.fillMaxSize()) else SearchUnavailable(filter)
                 }
             }
+        }
+    }
+    state.dialog?.let { dialog ->
+        FolderBrowserDialog(
+            dialog = dialog,
+            busy = state.busy,
+            onDraftChange = { store.send(FolderBrowserFeature.Action.DialogDraftChanged(it)) },
+            onSubmit = { store.send(FolderBrowserFeature.Action.DialogSubmitted) },
+            onDismiss = { store.send(FolderBrowserFeature.Action.DialogDismissed) },
+        )
+    }
+}
+
+@Composable
+private fun FolderBrowserDialog(
+    dialog: FolderBrowserFeature.FolderDialog,
+    busy: Boolean,
+    onDraftChange: (String) -> Unit,
+    onSubmit: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    when (dialog) {
+        is FolderBrowserFeature.FolderDialog.Create,
+        is FolderBrowserFeature.FolderDialog.Rename -> {
+            val isCreate = dialog is FolderBrowserFeature.FolderDialog.Create
+            val draft = when (dialog) {
+                is FolderBrowserFeature.FolderDialog.Create -> dialog.draft
+                is FolderBrowserFeature.FolderDialog.Rename -> dialog.draft
+                is FolderBrowserFeature.FolderDialog.Delete -> ""
+            }
+            val error = when (dialog) {
+                is FolderBrowserFeature.FolderDialog.Create -> dialog.error
+                is FolderBrowserFeature.FolderDialog.Rename -> dialog.error
+                is FolderBrowserFeature.FolderDialog.Delete -> null
+            }
+            val focus = remember { FocusRequester() }
+            LaunchedEffect(Unit) { focus.requestFocus() }
+            OpenCodeAlertDialog(
+                onDismissRequest = { if (!busy) onDismiss() },
+                title = {
+                    Text(stringResource(if (isCreate) R.string.session_folder_new else R.string.session_folder_rename_title))
+                },
+                text = {
+                    OpenCodeTextField(
+                        value = draft,
+                        onValueChange = onDraftChange,
+                        label = stringResource(R.string.session_folder_name),
+                        trailingIcon = AlertTextFields.clearButton(draft) { onDraftChange("") },
+                        singleLine = true,
+                        enabled = !busy,
+                        isError = error != null,
+                        supportingText = error,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { if (!busy) onSubmit() }),
+                        modifier = Modifier.fillMaxWidth().focusRequester(focus),
+                    )
+                },
+                confirmButton = {
+                    TextButton(onClick = onSubmit, enabled = !busy && draft.isNotBlank()) {
+                        if (busy) {
+                            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                        } else {
+                            Text(stringResource(if (isCreate) R.string.session_folder_create else CoreR.string.common_rename))
+                        }
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = onDismiss, enabled = !busy) {
+                        Text(stringResource(CoreR.string.common_cancel))
+                    }
+                },
+            )
+        }
+        is FolderBrowserFeature.FolderDialog.Delete -> {
+            OpenCodeAlertDialog(
+                onDismissRequest = { if (!busy) onDismiss() },
+                title = {
+                    Text(stringResource(R.string.session_folder_delete_title), modifier = Modifier.semantics { heading() })
+                },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(stringResource(R.string.session_folder_delete_message, FolderBrowserFeature.name(dialog.path)))
+                        dialog.error?.let { message ->
+                            Text(message, color = OpenCodeTheme.colors.destructive)
+                        }
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = onSubmit, enabled = !busy) {
+                        if (busy) {
+                            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                        } else {
+                            Text(stringResource(CoreR.string.common_delete), color = OpenCodeTheme.colors.destructive)
+                        }
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = onDismiss, enabled = !busy) {
+                        Text(stringResource(CoreR.string.common_cancel))
+                    }
+                },
+            )
         }
     }
 }
